@@ -11,7 +11,7 @@ export async function POST(req) {
   await fetch(`${process.env.NEXT_PUBLIC_SUPABASE_URL}/rest/v1/rpc/cps_zalo_incoming`, {
     method: 'POST',
     headers: { apikey: process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY, 'Content-Type': 'application/json' },
-    body: JSON.stringify({ p_secret: secret, p_chat_id: String(chatId), p_name: m?.from?.display_name || m?.from?.name || null, p_text: m?.text || '' }),
+    body: JSON.stringify({ p_secret: secret, p_chat_id: String(chatId), p_name: m?.from?.display_name || m?.from?.name || null, p_text: m?.text || m?.caption || '', p_raw: body }),
     cache: 'no-store',
   }).catch(() => {});
   return Response.json({ ok: true });
