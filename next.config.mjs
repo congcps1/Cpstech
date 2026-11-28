@@ -32,6 +32,14 @@ const nextConfig = {
       { source: '/tag/:tag{/}?', destination: '/tin-tuc/', permanent: true },
       { source: '/author/:name{/}?', destination: '/gioi-thieu-cpstech/', permanent: true },
       { source: '/tai-khoan/:path*', destination: '/lien-he/', permanent: true },
+      // Đường dẫn kiểu WooCommerce cũ → đường dẫn gốc
+      { source: '/danh-muc-san-pham/:a/:b{/}?', destination: '/:b/', permanent: true },
+      { source: '/danh-muc-san-pham/:slug{/}?', destination: '/:slug/', permanent: true },
+      { source: '/product/:slug{/}?', destination: '/:slug/', permanent: true },
+      { source: '/san-pham/:slug{/}?', destination: '/:slug/', permanent: true },
+      { source: '/san-pham{/}?', destination: '/cua-hang/', permanent: true },
+      { source: '/gio-hang{/}?', destination: '/lien-he/', permanent: true },
+      { source: '/thanh-toan{/}?', destination: '/lien-he/', permanent: true },
       // Old media library → Vercel Blob copy
       { source: '/wp-content/uploads/:path*', destination: `${STORAGE}/:path*`, permanent: true },
       { source: '/template/uploads/:path*', destination: `${STORAGE}/:path*`, permanent: true },
