@@ -243,7 +243,9 @@ h1 { font-size: clamp(1.7rem, 3.5vw, 2.4rem); }
 .thumbs button { width: 64px; height: 64px; padding: 4px; border: 2px solid var(--line); border-radius: 8px; background: #fff; cursor: pointer; }
 .thumbs button.active { border-color: var(--accent); }
 .thumbs img { width: 100%; height: 100%; object-fit: contain; }
-.pagination { display: flex; justify-content: space-between; align-items: center; margin-top: 28px; }
+.pagination { display: flex; justify-content: center; align-items: center; flex-wrap: wrap; gap: 6px; margin-top: 28px; }
+.pagination .chip { min-width: 40px; text-align: center; }
+.pagination .pg-gap { padding: 0 4px; color: var(--muted, #6b7280); }
 
 /* Video */
 .video-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }

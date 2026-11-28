@@ -33,7 +33,7 @@ export default async function SearchPage({ searchParams }) {
           <>
             <p className="muted">{total} sản phẩm{hasNext || page > 1 ? ` · Trang ${page}` : ''}</p>
             <div className="product-grid">{items.map((p) => <ProductCard key={p.slug} p={p} />)}</div>
-            <Pagination base={`/tim-kiem/?q=${encodeURIComponent(q)}`} page={page} hasNext={hasNext} />
+            <Pagination base={`/tim-kiem/?q=${encodeURIComponent(q)}`} page={page} hasNext={hasNext} pages={total ? Math.ceil(total / 24) : undefined} />
           </>
         ) : (
           <div className="card empty">

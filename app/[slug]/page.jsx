@@ -137,7 +137,7 @@ export default async function SlugPage({ params, searchParams }) {
     const catSlugs = descendants(all, cat.slug);
     const brands = await getCategoryBrands(catSlugs);
     const brand = brands.find((b) => b.key === sp.hang) || null;
-    const { items, hasNext, page } = await getCategoryProductsPage(catSlugs, sp.trang, filter, brand?.name || null);
+    const { items, hasNext, page, pages } = await getCategoryProductsPage(catSlugs, sp.trang, filter, brand?.name || null);
     const trail = trailOf(all, cat.slug);
     const base = href(cat.slug);
     const filtered = filter || brand;
@@ -176,7 +176,7 @@ export default async function SlugPage({ params, searchParams }) {
           <>
             <h2 className="sr-only">Sản phẩm {brand ? `${cat.name} ${brand.name}` : filter ? filter.label : cat.name}</h2>
             <div className="product-grid">{items.map((p) => <ProductCard key={p.slug} p={p} />)}</div>
-            <Pagination base={brand ? `${base}?hang=${brand.key}` : filter ? `${base}?loai=${filter.key}` : base} page={page} hasNext={hasNext} />
+            <Pagination base={brand ? `${base}?hang=${brand.key}` : filter ? `${base}?loai=${filter.key}` : base} page={page} hasNext={hasNext} pages={pages} />
           </>
         ) : (
           <div className="empty card">
@@ -272,7 +272,7 @@ export default async function SlugPage({ params, searchParams }) {
 
   if (r.type === 'postcat') {
     const c = r.pcat;
-    const { items, hasNext, page } = await getPostsPage(sp.trang, c.slug);
+    const { items, hasNext, page, pages } = await getPostsPage(sp.trang, c.slug);
     return (
       <div className="container page">
         <JsonLd data={breadcrumb([{ slug: c.slug, name: c.name }])} />
@@ -283,7 +283,7 @@ export default async function SlugPage({ params, searchParams }) {
         ) : (
           <>
             <div className="project-grid">{items.map((p) => <PostCard key={p.slug} p={p} excerpt />)}</div>
-            <Pagination base={href(c.slug)} page={page} hasNext={hasNext} />
+            <Pagination base={href(c.slug)} page={page} hasNext={hasNext} pages={pages} />
           </>
         )}
       </div>

@@ -16,7 +16,7 @@ export async function generateMetadata({ searchParams }) {
 
 export default async function News({ searchParams }) {
   const sp = (await searchParams) || {};
-  const { items, hasNext, page } = await getPostsPage(sp.trang);
+  const { items, hasNext, page, pages } = await getPostsPage(sp.trang);
   return (
     <div className="container page">
       <h1>Tin tức &amp; hướng dẫn</h1>
@@ -27,7 +27,7 @@ export default async function News({ searchParams }) {
           <div className="project-grid">
             {items.map((p) => <PostCard key={p.slug} p={p} excerpt />)}
           </div>
-          <Pagination base="/tin-tuc" page={page} hasNext={hasNext} />
+          <Pagination base="/tin-tuc" page={page} hasNext={hasNext} pages={pages} />
         </>
       )}
     </div>
