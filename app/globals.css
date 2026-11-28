@@ -464,3 +464,5 @@ h1 { font-size: clamp(1.7rem, 3.5vw, 2.4rem); }
 /* Form báo giá cuối bài viết */
 .post-quote { margin: 32px 0; border-top: 4px solid var(--accent, #c9381e); }
 .post-quote .hero-cta .btn { flex: 1 1 160px; text-align: center; }
+.chip .chip-n { opacity: .6; font-size: .8em; margin-left: 2px; }
+.chip.chip-on .chip-n { opacity: .85; }

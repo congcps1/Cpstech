@@ -7,7 +7,7 @@ import Gallery from '@/components/Gallery';
 import Pagination from '@/components/Pagination';
 import JsonLd from '@/components/JsonLd';
 import {
-  getCategories, getCategory, getProduct, getCategoryProductsPage, getRelatedProducts,
+  getCategories, getCategory, getProduct, getCategoryProductsPage, getCategoryBrands, getRelatedProducts,
   getPost, getPage, getLatestPosts, getPostCategory, getPostsPage, getRedirect, guessSlug, descendants,
 } from '@/lib/db';
 import { SITE, formatVND, href, CATEGORY_FILTERS } from '@/lib/site';
@@ -62,7 +62,7 @@ export async function generateMetadata({ params, searchParams }) {
     const all = await getCategories();
     const { items } = await getCategoryProductsPage(descendants(all, c.slug), 1);
     return {
-      robots: items.length && !sp?.loai ? undefined : { index: false, follow: true },
+      robots: items.length && !sp?.loai && !sp?.hang ? undefined : { index: false, follow: true },
       title: paged(titleOf(c.seo_title, c.name)),
       description: c.seo_description || c.description || `${c.name} chính hãng tại CPSTECH. Tư vấn, lắp đặt, bảo hành tận nơi. Hotline ${SITE.hotline}.`,
       alternates: { canonical },
@@ -134,9 +134,13 @@ export default async function SlugPage({ params, searchParams }) {
     const children = all.filter((c) => c.parent_slug === cat.slug);
     const filters = CATEGORY_FILTERS[cat.slug] || [];
     const filter = filters.find((f) => f.key === sp.loai) || null;
-    const { items, hasNext, page } = await getCategoryProductsPage(descendants(all, cat.slug), sp.trang, filter);
+    const catSlugs = descendants(all, cat.slug);
+    const brands = await getCategoryBrands(catSlugs);
+    const brand = brands.find((b) => b.key === sp.hang) || null;
+    const { items, hasNext, page } = await getCategoryProductsPage(catSlugs, sp.trang, filter, brand?.name || null);
     const trail = trailOf(all, cat.slug);
     const base = href(cat.slug);
+    const filtered = filter || brand;
     return (
       <div className="container page">
         <JsonLd data={breadcrumb(trail)} />
@@ -157,11 +161,22 @@ export default async function SlugPage({ params, searchParams }) {
             ))}
           </nav>
         )}
+        {brands.length > 1 && (
+          <nav className="filter-bar" aria-label="Lọc theo hãng">
+            <span className="filter-label">Lọc theo hãng:</span>
+            <Link href={base} className={`chip ${!brand ? 'chip-on' : ''}`} scroll={false}>Tất cả</Link>
+            {brands.map((b) => (
+              <Link key={b.key} href={`${base}?hang=${b.key}`} className={`chip ${brand?.key === b.key ? 'chip-on' : ''}`} scroll={false} rel="nofollow">
+                {b.name} <span className="chip-n">{b.n}</span>
+              </Link>
+            ))}
+          </nav>
+        )}
         {items.length ? (
           <>
-            <h2 className="sr-only">Sản phẩm {filter ? filter.label : cat.name}</h2>
+            <h2 className="sr-only">Sản phẩm {brand ? `${cat.name} ${brand.name}` : filter ? filter.label : cat.name}</h2>
             <div className="product-grid">{items.map((p) => <ProductCard key={p.slug} p={p} />)}</div>
-            <Pagination base={filter ? `${base}?loai=${filter.key}` : base} page={page} hasNext={hasNext} />
+            <Pagination base={brand ? `${base}?hang=${brand.key}` : filter ? `${base}?loai=${filter.key}` : base} page={page} hasNext={hasNext} />
           </>
         ) : (
           <div className="empty card">
@@ -169,10 +184,10 @@ export default async function SlugPage({ params, searchParams }) {
             <a className="btn" href={`tel:${SITE.hotlineTel}`}>Gọi {SITE.hotline}</a>
           </div>
         )}
-        {page === 1 && !filter && cat.content_html && (
+        {page === 1 && !filtered && cat.content_html && (
           <section className="card prose cat-content" dangerouslySetInnerHTML={{ __html: cat.content_html }} />
         )}
-        {page === 1 && !filter && Array.isArray(cat.faq) && cat.faq.length > 0 && (
+        {page === 1 && !filtered && Array.isArray(cat.faq) && cat.faq.length > 0 && (
           <section className="card cat-faq">
             <JsonLd data={faqPage(cat.faq)} />
             <h2>Câu hỏi thường gặp về {cat.name.toLowerCase()}</h2>
