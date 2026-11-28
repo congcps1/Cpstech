@@ -304,6 +304,15 @@ export default async function SlugPage({ params, searchParams }) {
       <h1>{post.title}</h1>
       <p className="muted"><time dateTime={post.published_at}>{new Date(post.published_at).toLocaleDateString('vi-VN')}</time></p>
       <div className="prose" dangerouslySetInnerHTML={{ __html: post.content || '' }} />
+      <section className="card post-quote" id="bao-gia">
+        <h2 className="h3">Nhận tư vấn &amp; báo giá miễn phí</h2>
+        <p className="muted">Để lại số điện thoại, kỹ thuật viên CPSTECH gọi lại tư vấn giải pháp và báo giá phù hợp với công trình của bạn.</p>
+        <ContactForm sourceNote={`Từ bài viết: ${SITE.url}/${post.slug}/`} />
+        <div className="hero-cta" style={{ marginTop: 12 }}>
+          <a className="btn btn-ghost-dark" href={`tel:${SITE.hotlineTel}`}>Gọi {SITE.hotline}</a>
+          <a className="btn btn-ghost-dark" href={SITE.zalo} target="_blank" rel="noopener">Chat Zalo</a>
+        </div>
+      </section>
       {latest.length > 0 && (
         <section className="section-tight">
           <h2 className="section-title">Bài viết mới</h2>

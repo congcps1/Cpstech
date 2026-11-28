@@ -2,7 +2,7 @@
 import { useState } from 'react';
 import { SITE } from '@/lib/site';
 
-export default function ContactForm({ productSlug = null, compact = false }) {
+export default function ContactForm({ productSlug = null, compact = false, sourceNote = null }) {
   const [state, setState] = useState('idle'); // idle | sending | ok | error
   const [error, setError] = useState('');
 
@@ -13,7 +13,7 @@ export default function ContactForm({ productSlug = null, compact = false }) {
       name: String(f.get('name') || '').trim(),
       phone: String(f.get('phone') || '').replace(/[^\d+]/g, ''),
       email: String(f.get('email') || '').trim() || null,
-      message: String(f.get('message') || '').trim() || null,
+      message: [String(f.get('message') || '').trim(), sourceNote].filter(Boolean).join('\n') || null,
       product_slug: productSlug,
     };
     if (!body.name || body.phone.length < 8) {
