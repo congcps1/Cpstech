@@ -61,7 +61,7 @@ export default async function Home() {
             <h1>Hệ thống kiểm soát ra vào, máy chấm công &amp; khóa cửa điện tử thông minh</h1>
             <p>Giải pháp an ninh trọn gói cho gia đình, văn phòng, nhà xưởng và khách sạn — tư vấn, lắp đặt, bảo hành tận nơi tại Hà Nội và TP.HCM.</p>
             <div className="hero-cta">
-              <Link href="/cua-hang/" className="btn">Xem sản phẩm</Link>
+              <Link href="/khoa-tu-ca-nhan-locker-thong-minh/" className="btn">Xem khóa tủ locker</Link>
               <a href={`tel:${SITE.hotlineTel}`} className="btn btn-ghost">Hotline {SITE.hotline}</a>
             </div>
           </div>
@@ -88,7 +88,7 @@ export default async function Home() {
         <div className="container">
           <div className="section-head">
             <h2 className="section-title">Sản phẩm nổi bật</h2>
-            <Link href="/cua-hang/">Xem tất cả →</Link>
+            <Link href="/khoa-tu-ca-nhan-locker-thong-minh/">Xem khóa tủ locker →</Link>
           </div>
           <div className="product-grid">
             {featured.map((p) => <ProductCard key={p.slug} p={p} />)}

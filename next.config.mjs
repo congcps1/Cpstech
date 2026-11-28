@@ -27,8 +27,8 @@ const nextConfig = {
       { source: '/comments/feed{/}?', destination: '/tin-tuc/', permanent: true },
       { source: '/:slug/feed{/}?', destination: '/:slug/', permanent: true },
       // WooCommerce product tags and taxonomies
-      { source: '/tu-khoa-san-pham/:tag{/}?', destination: '/cua-hang/', permanent: true },
-      { source: '/tu-khoa-san-pham/:tag/page/:n{/}?', destination: '/cua-hang/', permanent: true },
+      { source: '/tu-khoa-san-pham/:tag{/}?', destination: '/', permanent: true },
+      { source: '/tu-khoa-san-pham/:tag/page/:n{/}?', destination: '/', permanent: true },
       { source: '/tag/:tag{/}?', destination: '/tin-tuc/', permanent: true },
       { source: '/author/:name{/}?', destination: '/gioi-thieu-cpstech/', permanent: true },
       { source: '/tai-khoan/:path*', destination: '/lien-he/', permanent: true },
@@ -37,7 +37,9 @@ const nextConfig = {
       { source: '/danh-muc-san-pham/:slug{/}?', destination: '/:slug/', permanent: true },
       { source: '/product/:slug{/}?', destination: '/:slug/', permanent: true },
       { source: '/san-pham/:slug{/}?', destination: '/:slug/', permanent: true },
-      { source: '/san-pham{/}?', destination: '/cua-hang/', permanent: true },
+      { source: '/san-pham{/}?', destination: '/', permanent: true },
+      { source: '/cua-hang{/}?', destination: '/', permanent: true },
+      { source: '/cua-hang/page/:n{/}?', destination: '/', permanent: true },
       { source: '/gio-hang{/}?', destination: '/lien-he/', permanent: true },
       { source: '/thanh-toan{/}?', destination: '/lien-he/', permanent: true },
       // Old media library → Vercel Blob copy
