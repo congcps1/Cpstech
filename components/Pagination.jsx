@@ -16,7 +16,7 @@ export default function Pagination({ base, page, hasNext, pages }) {
       {nums.map((n, i) =>
         n === '…' ? <span key={`e${i}`} className="pg-gap">…</span>
           : n === page ? <span key={n} className="chip chip-on" aria-current="page">{n}</span>
-            : <Link key={n} href={href(n)} className="chip">{n}</Link>
+            : <Link key={n} href={href(n)} className={`chip ${Math.abs(n - page) === 2 && n !== 1 && n !== last ? 'pg-far' : ''}`}>{n}</Link>
       )}
       {page < last && <Link href={href(page + 1)} className="chip" aria-label="Trang sau">→</Link>}
     </nav>
