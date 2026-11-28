@@ -1,12 +1,16 @@
 // URL structure mirrors the old WordPress site (cpstech.vn): every page ends with "/".
-const STORAGE = 'https://grrgzgncwzvidwuyycdv.supabase.co/storage/v1/object/public/cpstech';
+// Ảnh lưu trên Vercel Blob từ 28/11/2026 (bản gốc vẫn còn trên Supabase Storage).
+const STORAGE = 'https://4hahhr1qlrehla11.public.blob.vercel-storage.com/cpstech';
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   trailingSlash: true,
   images: {
     formats: ['image/avif', 'image/webp'],
-    remotePatterns: [{ protocol: 'https', hostname: 'grrgzgncwzvidwuyycdv.supabase.co', pathname: '/storage/v1/object/public/**' }],
+    remotePatterns: [
+      { protocol: 'https', hostname: '4hahhr1qlrehla11.public.blob.vercel-storage.com', pathname: '/**' },
+      { protocol: 'https', hostname: 'grrgzgncwzvidwuyycdv.supabase.co', pathname: '/storage/v1/object/public/**' },
+    ],
     minimumCacheTTL: 2678400,
   },
   async redirects() {
@@ -28,7 +32,7 @@ const nextConfig = {
       { source: '/tag/:tag{/}?', destination: '/tin-tuc/', permanent: true },
       { source: '/author/:name{/}?', destination: '/gioi-thieu-cpstech/', permanent: true },
       { source: '/tai-khoan/:path*', destination: '/lien-he/', permanent: true },
-      // Old media library → Supabase Storage copy
+      // Old media library → Vercel Blob copy
       { source: '/wp-content/uploads/:path*', destination: `${STORAGE}/:path*`, permanent: true },
       { source: '/template/uploads/:path*', destination: `${STORAGE}/:path*`, permanent: true },
     ];
