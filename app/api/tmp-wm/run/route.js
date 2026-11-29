@@ -81,6 +81,7 @@ async function one(url, debug = false) {
   const lb = clampBox(g.x1 - Wn, g.y0, Wn, H, w, h);
   comps.push({ input: lab, left: lb.left, top: lb.top });
   const out = await sharp(buf).rotate().composite(comps).webp({ quality: 84 }).toBuffer();
+  { const chk = await sharp(out).removeAlpha().raw().toBuffer({ resolveWithObject: true }); if (findOld(chk.data, chk.info.width, chk.info.height)) return { url, status: 'verify_fail' }; }
   if (debug) {
     const crop = (b) => sharp(b).rotate().extract(clampBox(g.x0 - 60, g.y0 - 40, Wold + 90, H + 60, w, h)).png().toBuffer();
     return { url, status: 'debug', before: (await crop(buf)).toString('base64'), after: (await crop(out)).toString('base64'), white };
