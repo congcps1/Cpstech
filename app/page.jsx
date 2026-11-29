@@ -3,7 +3,7 @@ import Link from 'next/link';
 import ProductCard from '@/components/ProductCard';
 import ContactForm from '@/components/ContactForm';
 import VideoGrid from '@/components/VideoGrid';
-import { getFeaturedProducts, getLatestPosts, getCategoryShowcase, getRandomLockers, getPostsBySlugs } from '@/lib/db';
+import { getFeaturedProducts, getLatestPosts, getCategoryShowcase, getRandomLockers, getPostsPage } from '@/lib/db';
 import { getVideos, YT_CHANNEL_URL } from '@/lib/youtube';
 import { SITE, STATIC_SEO } from '@/lib/site';
 import JsonLd from '@/components/JsonLd';
@@ -30,18 +30,12 @@ const STATS = [
   ['55+', 'Nhà cung cấp uy tín'],
 ];
 
-// Công trình tiêu biểu: lấy từ bài viết thật (ảnh + link).
-const PROJECT_SLUGS = [
-  'thi-cong-lap-khoa-cua-van-tay-cho-12-co-so-tieng-anh-hoa-toeic',
-  'thi-cong-khoa-cua-van-tay-tai-chung-cu-vinhomes-hung-yen',
-  'thi-cong-khoa-cua-van-tay-quan-pho-10-ly-quoc-su',
-];
 
 export default async function Home() {
   const [featuredAll, lockers, projects, faceTA, posts, videos] = await Promise.all([
     getFeaturedProducts(8),
     getRandomLockers(4),
-    getPostsBySlugs(PROJECT_SLUGS),
+    getPostsPage(1, 'cong-trinh-da-thi-cong').then((r) => r.items.slice(0, 3)), // 3 công trình mới nhất
     getCategoryShowcase('may-cham-cong-bang-khuon-mat', 8, ['suprema']),
     getLatestPosts(3),
     getVideos(4),
