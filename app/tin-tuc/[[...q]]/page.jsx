@@ -3,10 +3,15 @@ import Link from 'next/link';
 import Pagination from '@/components/Pagination';
 import { getPostsPage } from '@/lib/db';
 import { STATIC_SEO } from '@/lib/site';
+import { parseQ } from '@/lib/qparams';
+import { notFound } from 'next/navigation';
 
-export const revalidate = 300;
-export async function generateMetadata({ searchParams }) {
-  const n = Math.max(1, Number((await searchParams)?.trang) || 1);
+export const revalidate = 3600;
+export const dynamicParams = true;
+export async function generateStaticParams() { return [{ q: [] }]; }
+export async function generateMetadata({ params }) {
+  const { sp } = parseQ((await params).q);
+  const n = Math.max(1, Number(sp.trang) || 1);
   return {
     title: { absolute: STATIC_SEO.news.title + (n > 1 ? ` – Trang ${n}` : '') },
     description: STATIC_SEO.news.description,
@@ -14,8 +19,9 @@ export async function generateMetadata({ searchParams }) {
   };
 }
 
-export default async function News({ searchParams }) {
-  const sp = (await searchParams) || {};
+export default async function News({ params }) {
+  const { ok, sp } = parseQ((await params).q);
+  if (!ok) notFound();
   const { items, hasNext, page, pages } = await getPostsPage(sp.trang);
   return (
     <div className="container page">

@@ -11,9 +11,12 @@ import {
   getPost, getPage, getLatestPosts, getPostCategory, getPostsPage, getRedirect, guessSlug, descendants,
 } from '@/lib/db';
 import { SITE, formatVND, href, CATEGORY_FILTERS } from '@/lib/site';
+import { parseQ } from '@/lib/qparams';
 import { breadcrumb, product as productLd, article as articleLd , faqPage } from '@/lib/schema';
 
-export const revalidate = 300;
+export const revalidate = 3600;
+export const dynamicParams = true;
+export async function generateStaticParams() { return []; }
 
 const clean = (s) => { try { return decodeURIComponent(s); } catch { return s; } };
 const strip = (h = '') => h.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
@@ -28,17 +31,15 @@ const POST_CAT_NAMES = {
 };
 
 async function resolve(slug) {
-  const redirect = await getRedirect(slug);
+  // Tra cứu song song thay vì lần lượt (trước đây tới 6 truy vấn nối tiếp cho 1 bài viết).
+  const [redirect, cat, product, post, pcat, page] = await Promise.all([
+    getRedirect(slug), getCategory(slug), getProduct(slug), getPost(slug), getPostCategory(slug), getPage(slug),
+  ]);
   if (redirect) return { type: 'redirect', to: redirect };
-  const cat = await getCategory(slug);
   if (cat) return { type: 'category', cat };
-  const product = await getProduct(slug);
   if (product) return { type: 'product', product };
-  const post = await getPost(slug);
   if (post) return { type: 'post', post };
-  const pcat = await getPostCategory(slug);
   if (pcat) return { type: 'postcat', pcat };
-  const page = await getPage(slug);
   if (page) return { type: 'page', page };
   const guess = await guessSlug(slug);
   if (guess) return { type: 'redirect', to: href(guess) };
@@ -47,9 +48,10 @@ async function resolve(slug) {
 
 const titleOf = (seo, fallback) => (seo ? { absolute: seo } : fallback);
 
-export async function generateMetadata({ params, searchParams }) {
-  const { slug: raw } = await params;
-  const sp = (await searchParams) || {};
+export async function generateMetadata({ params }) {
+  const { slug: raw, q } = await params;
+  const { ok, sp } = parseQ(q);
+  if (!ok) return { title: 'Không tìm thấy trang', robots: { index: false } };
   const slug = clean(raw);
   const r = await resolve(slug);
   if (!r || r.type === 'redirect') return { title: 'Không tìm thấy trang', robots: { index: false } };
@@ -120,9 +122,10 @@ function trailOf(all, slug) {
   return out;
 }
 
-export default async function SlugPage({ params, searchParams }) {
-  const { slug: raw } = await params;
-  const sp = (await searchParams) || {};
+export default async function SlugPage({ params }) {
+  const { slug: raw, q } = await params;
+  const { ok, sp } = parseQ(q);
+  if (!ok) notFound();
   const slug = clean(raw);
   const r = await resolve(slug);
   if (!r) notFound();

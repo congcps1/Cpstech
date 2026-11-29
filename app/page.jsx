@@ -9,7 +9,7 @@ import { SITE, STATIC_SEO } from '@/lib/site';
 import JsonLd from '@/components/JsonLd';
 import { organization, website } from '@/lib/schema';
 
-export const revalidate = 300;
+export const revalidate = 3600;
 export const metadata = {
   title: { absolute: STATIC_SEO.home.title },
   description: STATIC_SEO.home.description,

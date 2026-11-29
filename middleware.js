@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server';
 
 const PRIMARY = 'cpstech.vn';
+const RESERVED = new Set(['api', 'tim-kiem', 'lien-he', 'video', 'quan-tri', '_next']);
 
 export function middleware(req) {
   const host = (req.headers.get('host') || '').toLowerCase().split(':')[0];
@@ -18,6 +19,18 @@ export function middleware(req) {
   const sp = req.nextUrl.searchParams;
   if (sp.has('p') || sp.has('page_id') || sp.has('post_type')) {
     return NextResponse.redirect(new URL('/', req.url), 301);
+  }
+
+  // ?trang= / ?hang= / ?loai= → đường dẫn ẩn để trang danh mục/tin tức được cache (ISR).
+  const m = req.nextUrl.pathname.match(/^\/([^/]+)\/$/);
+  if (m && !RESERVED.has(m[1]) && (sp.has('trang') || sp.has('hang') || sp.has('loai'))) {
+    const seg = (k) => encodeURIComponent((sp.get(k) || '-').slice(0, 60)) || '-';
+    const url = req.nextUrl.clone();
+    url.pathname = `/${m[1]}/_/${seg('trang')}/${seg('hang')}/${seg('loai')}/`;
+    url.search = '';
+    const res = NextResponse.rewrite(url);
+    if (host !== PRIMARY) res.headers.set('X-Robots-Tag', 'noindex, nofollow');
+    return res;
   }
 
   const res = NextResponse.next();
