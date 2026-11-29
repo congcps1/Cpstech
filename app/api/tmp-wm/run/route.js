@@ -57,7 +57,7 @@ function whiteRing(px, w, h, g, pad = 6) {
 }
 const clampBox = (l, t, wd, ht, w, h) => { const L = Math.max(0, Math.round(l)), T = Math.max(0, Math.round(t)); return { left: L, top: T, width: Math.max(1, Math.min(Math.round(wd), w - L)), height: Math.max(1, Math.min(Math.round(ht), h - T)) }; };
 
-async function one(url) {
+async function one(url, debug = false) {
   const res = await fetch(url, { cache: 'no-store' });
   if (!res.ok) return { url, status: 'http' + res.status };
   const buf = Buffer.from(await res.arrayBuffer());
@@ -81,6 +81,10 @@ async function one(url) {
   const lb = clampBox(g.x1 - Wn, g.y0, Wn, H, w, h);
   comps.push({ input: lab, left: lb.left, top: lb.top });
   const out = await sharp(buf).rotate().composite(comps).webp({ quality: 84 }).toBuffer();
+  if (debug) {
+    const crop = (b) => sharp(b).rotate().extract(clampBox(g.x0 - 60, g.y0 - 40, Wold + 90, H + 60, w, h)).png().toBuffer();
+    return { url, status: 'debug', before: (await crop(buf)).toString('base64'), after: (await crop(out)).toString('base64'), white };
+  }
   const rel = new URL(url).pathname.replace(/^\/cpstech\//, '').toLowerCase().replace(/\.[a-z0-9]+$/, '').replace(/[^a-z0-9\-_.\/]+/g, '-');
   const blob = await put(`cpstech/wm3/${rel}.webp`, out, { access: 'public', addRandomSuffix: false, allowOverwrite: true, contentType: 'image/webp', cacheControlMaxAge: 31536000 });
   return { url, new_url: blob.url, status: white ? 'white' : 'photo' };
@@ -89,6 +93,8 @@ async function one(url) {
 export async function GET(req) {
   const sp = new URL(req.url).searchParams;
   const secret = sp.get('k') || '';
+  const dbg = sp.get('debug');
+  if (dbg) { const ok = await rpc('tmp_wm3_list', { p_secret: secret }); if (!Array.isArray(ok)) return Response.json({ error: 'forbidden' }, { status: 403 }); return Response.json(await one(dbg, true)); }
   const n = Math.min(40, Math.max(1, Number(sp.get('n')) || 15));
   const list = await rpc('tmp_wm3_list', { p_secret: secret });
   if (!Array.isArray(list)) return Response.json({ error: 'forbidden' }, { status: 403 });
