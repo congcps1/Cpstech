@@ -37,7 +37,7 @@ export default async function Home() {
     getRandomLockers(4),
     getPostsPage(1, 'cong-trinh-da-thi-cong').then((r) => r.items.slice(0, 3)), // 3 công trình mới nhất
     getCategoryShowcase('may-cham-cong-bang-khuon-mat', 8, ['suprema']),
-    getLatestPosts(3),
+    getLatestPosts(3, 'cong-trinh-da-thi-cong'), // tin tức: không lặp lại bài công trình ở mục Dự án
     getVideos(4),
   ]);
   // 4 ô đầu: khóa tủ locker ngẫu nhiên; 4 ô sau: sản phẩm nổi bật.
