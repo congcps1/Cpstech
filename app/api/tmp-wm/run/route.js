@@ -12,15 +12,15 @@ const SB = process.env.NEXT_PUBLIC_SUPABASE_URL;
 const KEY = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
 const rpc = (fn, body) => fetch(`${SB}/rest/v1/rpc/${fn}`, { method: 'POST', headers: { apikey: KEY, 'Content-Type': 'application/json' }, body: JSON.stringify(body), cache: 'no-store' }).then((r) => r.json());
 
-function findOld(px, w, h) {
-  const y0 = Math.floor(h * 0.8), x0 = Math.floor(w * 0.45);
-  const rw = w - x0, rh = h - y0;
+function findOld(px, w, h, reg = null) {
+  const y0 = reg ? reg.y0 : Math.floor(h * 0.8), x0 = reg ? reg.x0 : Math.floor(w * 0.45);
+  const rw = (reg ? reg.x1 : w) - x0, rh = (reg ? reg.y1 : h) - y0;
   const m = new Uint8Array(rw * rh);
   for (let y = 0; y < rh; y++) for (let x = 0; x < rw; x++) {
     const i = ((y0 + y) * w + x0 + x) * 3, R = px[i], G = px[i + 1], B = px[i + 2];
     if (R > 165 && G < 130 && B < 110 && R - G > 80 && R - B > 90) m[y * rw + x] = 1;
   }
-  const seen = new Uint8Array(rw * rh); let best = null;
+  const seen = new Uint8Array(rw * rh); const cands = [];
   for (let s = 0; s < m.length; s++) {
     if (!m[s] || seen[s]) continue;
     const st = [s]; seen[s] = 1; let n = 0, minx = 1e9, miny = 1e9, maxx = -1, maxy = -1;
@@ -32,9 +32,13 @@ function findOld(px, w, h) {
     const bw = maxx - minx + 1, bh = maxy - miny + 1;
     if (bh < 14 || bh > 90 || Math.abs(bh - bw) > Math.max(3, bh * 0.12)) continue;
     if (n / (bw * bh) < 0.55) continue;
-    if (!best || bw * bh > best.bw * best.bh) best = { bx: x0 + minx, by: y0 + miny, bw, bh };
+    cands.push({ bx: x0 + minx, by: y0 + miny, bw, bh });
   }
-  if (!best) return null;
+  cands.sort((a, b) => (b.bx + b.bw + b.by + b.bh) - (a.bx + a.bw + a.by + a.bh));
+  for (const c of cands) { const r = textEnd(px, w, h, c); if (r) return r; }
+  return null;
+}
+function textEnd(px, w, h, best) {
   const { bx, by, bw, bh } = best; const s = bh / 34;
   const yc = by + (bh >> 1); let last = -1;
   for (let x = bx + bw; x < Math.min(w, bx + bw + 9 * bh); x++) {
@@ -81,7 +85,7 @@ async function one(url, debug = false) {
   const lb = clampBox(g.x1 - Wn, g.y0, Wn, H, w, h);
   comps.push({ input: lab, left: lb.left, top: lb.top });
   const out = await sharp(buf).rotate().composite(comps).webp({ quality: 84 }).toBuffer();
-  { const chk = await sharp(out).removeAlpha().raw().toBuffer({ resolveWithObject: true }); if (findOld(chk.data, chk.info.width, chk.info.height)) return { url, status: 'verify_fail' }; }
+  { const chk = await sharp(out).removeAlpha().raw().toBuffer({ resolveWithObject: true }); if (findOld(chk.data, chk.info.width, chk.info.height, { x0: Math.max(0, g.x0 - 4), y0: Math.max(0, g.y0 - 4), x1: Math.min(w, g.x1 + 4), y1: Math.min(h, g.y1 + 4) })) return { url, status: 'verify_fail' }; }
   if (debug) {
     const crop = (b) => sharp(b).rotate().extract(clampBox(g.x0 - 60, g.y0 - 40, Wold + 90, H + 60, w, h)).png().toBuffer();
     return { url, status: 'debug', before: (await crop(buf)).toString('base64'), after: (await crop(out)).toString('base64'), white };
