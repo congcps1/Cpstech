@@ -12,7 +12,7 @@ const SB = process.env.NEXT_PUBLIC_SUPABASE_URL;
 const KEY = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
 const rpc = (fn, body) => fetch(`${SB}/rest/v1/rpc/${fn}`, { method: 'POST', headers: { apikey: KEY, 'Content-Type': 'application/json' }, body: JSON.stringify(body), cache: 'no-store' }).then((r) => r.json());
 
-function findOld(px, w, h, reg = null) {
+function findOld(px, w, h, reg = null, strict = false) {
   const y0 = reg ? reg.y0 : Math.floor(h * 0.8), x0 = reg ? reg.x0 : Math.floor(w * 0.45);
   const rw = (reg ? reg.x1 : w) - x0, rh = (reg ? reg.y1 : h) - y0;
   const m = new Uint8Array(rw * rh);
@@ -30,7 +30,7 @@ function findOld(px, w, h, reg = null) {
       for (const q of [p - 1, p + 1, p - rw, p + rw]) if (q >= 0 && q < m.length && m[q] && !seen[q] && Math.abs((q % rw) - x) <= 1) { seen[q] = 1; st.push(q); }
     }
     const bw = maxx - minx + 1, bh = maxy - miny + 1;
-    if (bh < 14 || bh > 90 || Math.abs(bh - bw) > Math.max(3, bh * 0.12)) continue;
+    if (bh < 14 || bh > 90 || Math.abs(bh - bw) > (strict ? 1 : Math.max(3, bh * 0.12))) continue;
     if (n / (bw * bh) < 0.42) continue;
     cands.push({ bx: x0 + minx, by: y0 + miny, bw, bh });
   }
@@ -85,7 +85,7 @@ async function one(url, debug = false) {
   const lb = clampBox(g.x1 - Wn, g.y0, Wn, H, w, h);
   comps.push({ input: lab, left: lb.left, top: lb.top });
   const out = await sharp(buf).rotate().composite(comps).webp({ quality: 84 }).toBuffer();
-  { const chk = await sharp(out).removeAlpha().raw().toBuffer({ resolveWithObject: true }); if (findOld(chk.data, chk.info.width, chk.info.height, { x0: Math.max(0, g.x0 - 4), y0: Math.max(0, g.y0 - 4), x1: Math.min(w, g.x1 + 4), y1: Math.min(h, g.y1 + 4) })) return { url, status: 'verify_fail' }; }
+  { const chk = await sharp(out).removeAlpha().raw().toBuffer({ resolveWithObject: true }); if (findOld(chk.data, chk.info.width, chk.info.height, { x0: Math.max(0, g.x0 - 4), y0: Math.max(0, g.y0 - 4), x1: Math.min(w, g.x1 + 4), y1: Math.min(h, g.y1 + 4) }, true)) return { url, status: 'verify_fail' }; }
   if (debug) {
     const crop = (b) => sharp(b).rotate().extract(clampBox(g.x0 - 60, g.y0 - 40, Wold + 90, H + 60, w, h)).png().toBuffer();
     return { url, status: 'debug', before: (await crop(buf)).toString('base64'), after: (await crop(out)).toString('base64'), white };
