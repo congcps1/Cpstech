@@ -125,7 +125,12 @@ function trailOf(all, slug) {
 export default async function SlugPage({ params }) {
   const { slug: raw, q } = await params;
   const { ok, sp } = parseQ(q);
-  if (!ok) notFound();
+  if (!ok) {
+    // Link cũ WordPress dạng /bai-viet/ten-anh-dinh-kem/ hoặc /bai-viet/amp/ → chuyển về trang gốc nếu trang gốc tồn tại
+    const base = await resolve(clean(raw));
+    if (base) permanentRedirect(base.type === 'redirect' ? base.to : href(clean(raw)));
+    notFound();
+  }
   const slug = clean(raw);
   const r = await resolve(slug);
   if (!r) notFound();
