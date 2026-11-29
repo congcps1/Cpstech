@@ -9,6 +9,7 @@ import JsonLd from '@/components/JsonLd';
 import {
   getCategories, getCategory, getProduct, getCategoryProductsPage, getCategoryBrands, getRelatedProducts,
   getPost, getPage, getLatestPosts, getPostCategory, getPostsPage, getRedirect, guessSlug, descendants,
+  getAllPageSlugs,
 } from '@/lib/db';
 import { SITE, formatVND, href, CATEGORY_FILTERS } from '@/lib/site';
 import { parseQ } from '@/lib/qparams';
@@ -16,7 +17,12 @@ import { breadcrumb, product as productLd, article as articleLd , faqPage } from
 
 export const revalidate = 3600;
 export const dynamicParams = true;
-export async function generateStaticParams() { return []; }
+// Dựng sẵn mọi trang sản phẩm, danh mục, bài viết khi deploy để trang luôn trả về nhanh (không chờ dựng lần đầu).
+// Trang lọc/phân trang (?trang=, ?hang=, ?loai=) vẫn dựng khi có người vào rồi được cache.
+export async function generateStaticParams() {
+  const slugs = await getAllPageSlugs();
+  return slugs.map((slug) => ({ slug, q: [] }));
+}
 
 const clean = (s) => { try { return decodeURIComponent(s); } catch { return s; } };
 const strip = (h = '') => h.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();

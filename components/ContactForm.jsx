@@ -37,7 +37,7 @@ export default function ContactForm({ productSlug = null, compact = false, sourc
       });
       if (!res.ok) throw new Error(await res.text());
       setState('ok');
-      try { window.gtag?.('event', 'generate_lead', { form: sourceNote || 'lien-he', page_path: location.pathname }); } catch {}
+      try { let land = {}; try { land = JSON.parse(sessionStorage.getItem('cps_landing') || '{}') || {}; } catch {} window.gtag?.('event', 'generate_lead', { form: sourceNote || 'lien-he', page_path: location.pathname, landing_page: land.page, landing_source: land.src }); } catch {}
       e.target.reset();
     } catch (err) {
       console.error(err);
