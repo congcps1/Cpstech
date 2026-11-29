@@ -31,7 +31,7 @@ function findOld(px, w, h, reg = null) {
     }
     const bw = maxx - minx + 1, bh = maxy - miny + 1;
     if (bh < 14 || bh > 90 || Math.abs(bh - bw) > Math.max(3, bh * 0.12)) continue;
-    if (n / (bw * bh) < 0.55) continue;
+    if (n / (bw * bh) < 0.42) continue;
     cands.push({ bx: x0 + minx, by: y0 + miny, bw, bh });
   }
   cands.sort((a, b) => (b.bx + b.bw + b.by + b.bh) - (a.bx + a.bw + a.by + a.bh));
