@@ -1,3 +1,4 @@
+import LogoMark from '@/components/LogoMark';
 import Link from 'next/link';
 import { SITE } from '@/lib/site';
 
@@ -7,8 +8,8 @@ export default function Footer() {
       <div className="container footer-grid">
         <div>
           <div className="logo logo-light">
-            <span className="logo-mark">CPS</span>
-            <span className="logo-text"><strong>CPSTECH</strong><small>{SITE.tagline}</small></span>
+            <LogoMark inverse size={40} />
+            <span className="logo-text"><strong><span className="lw-a">CPS</span><span className="lw-b">TECH</span></strong><small>{SITE.tagline}</small></span>
           </div>
           <p className="muted-light">{SITE.description}</p>
           <p className="footer-social">

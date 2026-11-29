@@ -1,5 +1,6 @@
 'use client';
 import Link from 'next/link';
+import LogoMark from '@/components/LogoMark';
 import { usePathname } from 'next/navigation';
 import { useEffect, useState } from 'react';
 import { SITE, MAIN_MENU } from '@/lib/site';
@@ -26,9 +27,9 @@ export default function Header() {
       </div>
       <div className="container nav-row">
         <Link href="/" className="logo" aria-label="CPSTECH – Trang chủ">
-          <span className="logo-mark">CPS</span>
+          <LogoMark />
           <span className="logo-text">
-            <strong>CPSTECH</strong>
+            <strong><span className="lw-a">CPS</span><span className="lw-b">TECH</span></strong>
             <small>{SITE.tagline}</small>
           </span>
         </Link>
