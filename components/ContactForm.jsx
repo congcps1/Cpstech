@@ -37,6 +37,7 @@ export default function ContactForm({ productSlug = null, compact = false, sourc
       });
       if (!res.ok) throw new Error(await res.text());
       setState('ok');
+      try { window.gtag?.('event', 'generate_lead', { form: sourceNote || 'lien-he', page_path: location.pathname }); } catch {}
       e.target.reset();
     } catch (err) {
       console.error(err);
