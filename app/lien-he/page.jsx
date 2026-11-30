@@ -1,10 +1,11 @@
 import ContactForm from '@/components/ContactForm';
-import { SITE, STATIC_SEO } from '@/lib/site';
+import { SITE, STATIC_SEO, og } from '@/lib/site';
 
 export const metadata = {
   title: { absolute: STATIC_SEO.contact.title },
   description: STATIC_SEO.contact.description,
   alternates: { canonical: '/lien-he/' },
+  openGraph: og('/lien-he/'),
 };
 
 export default function Contact() {

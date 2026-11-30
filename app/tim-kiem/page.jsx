@@ -4,7 +4,7 @@ import PostCard from '@/components/PostCard';
 import Pagination from '@/components/Pagination';
 import SearchBox from '@/components/SearchBox';
 import { searchProducts, searchPosts } from '@/lib/db';
-import { SITE } from '@/lib/site';
+import { SITE, og } from '@/lib/site';
 
 export const dynamic = 'force-dynamic';
 
@@ -14,6 +14,7 @@ export async function generateMetadata({ searchParams }) {
     title: q ? `Tìm kiếm “${q}”` : 'Tìm kiếm sản phẩm',
     robots: { index: false, follow: true },
     alternates: { canonical: '/tim-kiem/' },
+    openGraph: og('/tim-kiem/'),
   };
 }
 

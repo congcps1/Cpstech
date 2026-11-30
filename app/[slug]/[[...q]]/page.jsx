@@ -11,9 +11,10 @@ import {
   getPost, getPage, getLatestPosts, getPostCategory, getPostsPage, getRedirect, guessSlug, descendants,
   getAllPageSlugs,
 } from '@/lib/db';
-import { SITE, formatVND, href, CATEGORY_FILTERS } from '@/lib/site';
+import { SITE, formatVND, href, CATEGORY_FILTERS, og, absUrl } from '@/lib/site';
+import { PER_PAGE } from '@/lib/db';
 import { parseQ } from '@/lib/qparams';
-import { breadcrumb, product as productLd, article as articleLd , faqPage } from '@/lib/schema';
+import { breadcrumb, product as productLd, article as articleLd , faqPage, itemList } from '@/lib/schema';
 
 export const revalidate = 3600;
 export const dynamicParams = true;
@@ -74,6 +75,7 @@ export async function generateMetadata({ params }) {
       title: paged(titleOf(c.seo_title, c.name)),
       description: c.seo_description || c.description || `${c.name} chính hãng tại CPSTECH. Tư vấn, lắp đặt, bảo hành tận nơi. Hotline ${SITE.hotline}.`,
       alternates: { canonical },
+      openGraph: og(canonical),
     };
   }
   if (r.type === 'product') {
@@ -82,7 +84,7 @@ export async function generateMetadata({ params }) {
       title: titleOf(p.seo_title, p.name),
       description: p.seo_description || (p.summary || `${p.name} – chính hãng, đổi mới trong 1 tuần. Liên hệ CPSTECH ${SITE.hotline}.`).slice(0, 300),
       alternates: { canonical },
-      openGraph: { type: 'website', images: p.image_url ? [p.image_url] : undefined },
+      openGraph: og(canonical, { images: p.image_url ? [p.image_url] : undefined }),
     };
   }
   if (r.type === 'post') {
@@ -91,7 +93,7 @@ export async function generateMetadata({ params }) {
       title: titleOf(p.seo_title, p.title),
       description: p.seo_description || (p.excerpt || '').slice(0, 300),
       alternates: { canonical },
-      openGraph: { type: 'article', publishedTime: p.published_at, modifiedTime: p.updated_at || undefined, images: p.cover_url ? [p.cover_url] : undefined },
+      openGraph: og(canonical, { type: 'article', publishedTime: p.published_at, modifiedTime: p.updated_at || undefined, images: p.cover_url ? [p.cover_url] : undefined }),
     };
   }
   if (r.type === 'postcat') {
@@ -100,6 +102,7 @@ export async function generateMetadata({ params }) {
       title: paged(titleOf(c.seo_title, c.name)),
       description: c.seo_description || c.description || `${c.name} – bài viết từ CPSTECH, chuyên thiết bị an ninh, máy chấm công, kiểm soát ra vào.`,
       alternates: { canonical },
+      openGraph: og(canonical),
     };
   }
   const pg = r.page;
@@ -107,6 +110,7 @@ export async function generateMetadata({ params }) {
     title: titleOf(pg.seo_title, pg.title),
     description: pg.seo_description || strip(pg.content).slice(0, 300),
     alternates: { canonical },
+    openGraph: og(canonical),
   };
 }
 
@@ -158,6 +162,7 @@ export default async function SlugPage({ params }) {
     return (
       <div className="container page">
         <JsonLd data={breadcrumb(trail)} />
+        {!filtered && <JsonLd data={itemList(cat.name, absUrl(base + (page > 1 ? `?trang=${page}` : '')), items, (page - 1) * PER_PAGE)} />}
         <Breadcrumb trail={trail} />
         <h1>{cat.name}</h1>
         {cat.description && <p className="lead">{cat.description}</p>}

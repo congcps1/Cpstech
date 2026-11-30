@@ -1,3 +1,4 @@
+import { og } from '@/lib/site';
 import VideoGrid from '@/components/VideoGrid';
 import { getVideos, YT_CHANNEL_URL } from '@/lib/youtube';
 
@@ -6,6 +7,7 @@ export const metadata = {
   title: 'Video',
   description: 'Video hướng dẫn lắp đặt, sử dụng, sửa lỗi máy chấm công, khóa vân tay, kiểm soát ra vào từ CPSTECH.',
   alternates: { canonical: '/video/' },
+  openGraph: og('/video/'),
 };
 
 export default async function VideoPage() {

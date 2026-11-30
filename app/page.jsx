@@ -5,7 +5,7 @@ import ContactForm from '@/components/ContactForm';
 import VideoGrid from '@/components/VideoGrid';
 import { getFeaturedProducts, getLatestPosts, getCategoryShowcase, getRandomLockers, getPostsPage } from '@/lib/db';
 import { getVideos, YT_CHANNEL_URL } from '@/lib/youtube';
-import { SITE, STATIC_SEO } from '@/lib/site';
+import { SITE, STATIC_SEO, og } from '@/lib/site';
 import JsonLd from '@/components/JsonLd';
 import { organization, website } from '@/lib/schema';
 
@@ -14,6 +14,7 @@ export const metadata = {
   title: { absolute: STATIC_SEO.home.title },
   description: STATIC_SEO.home.description,
   alternates: { canonical: '/' },
+  openGraph: og('/'),
 };
 
 const PERKS = [

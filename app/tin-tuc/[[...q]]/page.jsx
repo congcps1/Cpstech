@@ -2,7 +2,7 @@ import PostCard from '@/components/PostCard';
 import Link from 'next/link';
 import Pagination from '@/components/Pagination';
 import { getPostsPage } from '@/lib/db';
-import { STATIC_SEO } from '@/lib/site';
+import { STATIC_SEO, og } from '@/lib/site';
 import { parseQ } from '@/lib/qparams';
 import { notFound } from 'next/navigation';
 
@@ -16,6 +16,7 @@ export async function generateMetadata({ params }) {
     title: { absolute: STATIC_SEO.news.title + (n > 1 ? ` – Trang ${n}` : '') },
     description: STATIC_SEO.news.description,
     alternates: { canonical: '/tin-tuc/' + (n > 1 ? `?trang=${n}` : '') },
+    openGraph: og('/tin-tuc/' + (n > 1 ? `?trang=${n}` : '')),
   };
 }
 
