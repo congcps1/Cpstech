@@ -1,5 +1,5 @@
 'use client';
-import { useRouter, usePathname } from 'next/navigation';
+import { useRouter, usePathname, useSearchParams } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
 import { formatVND, href } from '@/lib/site';
 
@@ -13,6 +13,7 @@ const thumb = (src) => `/_next/image/?url=${encodeURIComponent(src)}&w=96&q=70`;
 export default function SearchBox({ defaultValue = '', autoFocus = false, onDone }) {
   const router = useRouter();
   const pathname = usePathname();
+  const sp = useSearchParams();
   const ref = useRef(null);
   const box = useRef(null);
   const seq = useRef(0);
@@ -24,6 +25,8 @@ export default function SearchBox({ defaultValue = '', autoFocus = false, onDone
 
   useEffect(() => { if (autoFocus) ref.current?.focus(); }, [autoFocus]);
   useEffect(() => { setOpen(false); }, [pathname]);
+  // Trên trang kết quả tìm kiếm: điền sẵn từ khóa khách vừa tìm
+  useEffect(() => { if (pathname?.startsWith('/tim-kiem')) setQ(sp?.get('q') || ''); }, [pathname, sp]);
 
   useEffect(() => {
     const term = q.trim();

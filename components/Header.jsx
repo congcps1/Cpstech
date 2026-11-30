@@ -2,7 +2,7 @@
 import Link from 'next/link';
 import LogoMark from '@/components/LogoMark';
 import { usePathname } from 'next/navigation';
-import { useEffect, useState } from 'react';
+import { Suspense, useEffect, useState } from 'react';
 import { SITE, MAIN_MENU } from '@/lib/site';
 import SearchBox from './SearchBox';
 
@@ -78,7 +78,20 @@ export default function Header() {
       </div>
       {/* Ô tìm kiếm luôn hiện (giống idmart), có gợi ý khi gõ */}
       <div className="search-panel">
-        <div className="container"><SearchBox /></div>
+        <div className="container">
+          <Suspense fallback={
+            <form role="search" className="search-box-wrap" action="/tim-kiem/">
+              <div className="search-box">
+                <input type="search" name="q" placeholder="Tìm sản phẩm: khóa vân tay, máy chấm công, khóa tủ…" aria-label="Tìm sản phẩm" />
+                <button type="submit" aria-label="Tìm kiếm">
+                  <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" strokeWidth="2.2" /><path d="M20 20l-4-4" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" /></svg>
+                </button>
+              </div>
+            </form>
+          }>
+            <SearchBox />
+          </Suspense>
+        </div>
       </div>
     </header>
   );

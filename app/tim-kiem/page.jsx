@@ -2,7 +2,6 @@ import Link from 'next/link';
 import ProductCard from '@/components/ProductCard';
 import PostCard from '@/components/PostCard';
 import Pagination from '@/components/Pagination';
-import SearchBox from '@/components/SearchBox';
 import { searchProducts, searchPosts } from '@/lib/db';
 import { SITE, og } from '@/lib/site';
 
@@ -28,7 +27,6 @@ export default async function SearchPage({ searchParams }) {
   return (
     <div className="container page">
       <h1>{q ? <>Kết quả tìm kiếm: “{q}”</> : 'Tìm kiếm sản phẩm'}</h1>
-      <div className="search-page-box"><SearchBox defaultValue={q} autoFocus={!q} /></div>
       {q && (
         items.length ? (
           <>
