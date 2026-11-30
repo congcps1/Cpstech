@@ -5,6 +5,8 @@ import { formatVND, href } from '@/lib/site';
 
 const SB_URL = process.env.NEXT_PUBLIC_SUPABASE_URL;
 const SB_KEY = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
+// Ảnh thu nhỏ qua bộ tối ưu ảnh của Next (ảnh gốc 500–800px quá nặng cho ô 44px)
+const thumb = (src) => `/_next/image/?url=${encodeURIComponent(src)}&w=96&q=70`;
 
 // Ô tìm kiếm có gợi ý ngay khi gõ: danh mục, sản phẩm (ảnh + giá), bài viết.
 // Không phân biệt dấu, hiểu viết tắt (mcc, kvt, ksrv), gõ sai chính tả vẫn ra gợi ý gần đúng (hàm cps_search_suggest).
@@ -133,7 +135,7 @@ export default function SearchBox({ defaultValue = '', autoFocus = false, onDone
             <div className="sg-group">
               <div className="sg-label">Sản phẩm</div>
               {prods.map((p) => row(p, ordered.indexOf(p), <>
-                {p.img ? <img src={p.img} alt="" width="44" height="44" loading="lazy" /> : <span className="sg-noimg" />}
+                {p.img ? <img src={thumb(p.img)} alt="" width="44" height="44" loading="lazy" /> : <span className="sg-noimg" />}
                 <span className="sg-name">{p.name}</span>
                 <span className="sg-price">{p.price ? formatVND(p.price) : 'Liên hệ'}</span>
               </>, 'sg-prod'))}
