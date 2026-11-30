@@ -154,7 +154,10 @@ h1 { font-size: clamp(1.7rem, 3.5vw, 2.4rem); }
 .empty { text-align: center; padding: 40px; }
 .product-detail { display: grid; grid-template-columns: 1fr 1.1fr; grid-template-areas: "g i" "p i"; grid-template-rows: auto 1fr; gap: 24px 40px; margin-bottom: 32px; }
 .pd-gallery { grid-area: g; min-width: 0; }
-.pd-info { grid-area: i; min-width: 0; }
+.pd-info { grid-area: i; min-width: 0; display: flex; flex-direction: column; }
+.pd-quote { margin-top: 24px; flex: 1 0 auto; display: flex; flex-direction: column; }
+.pd-quote .form { flex: 1; display: flex; flex-direction: column; }
+.pd-quote .form textarea { flex: 1; min-height: 64px; }
 .pd-perks { grid-area: p; align-self: start; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
 .pd-perk { display: flex; gap: 12px; align-items: flex-start; padding: 14px; border: 1px solid var(--line); border-radius: var(--radius); background: #fbfcfd; }
 .pd-perk-ico { flex: none; width: 40px; height: 40px; border-radius: 10px; display: grid; place-items: center; background: #fdf0ec; font-size: 1.2rem; }
@@ -243,7 +246,9 @@ h1 { font-size: clamp(1.7rem, 3.5vw, 2.4rem); }
 .prose h2 { font-size: 1.35rem; margin-top: 1.4em; }
 .prose h3 { font-size: 1.15rem; margin-top: 1.2em; }
 .prose a { color: var(--accent); }
-.prose.short { color: var(--muted); }
+.prose.short { color: var(--muted); margin: 4px 0 18px; font-size: .98rem; line-height: 1.6; }
+.prose.short ul { margin: .3em 0; padding-left: 1.2em; }
+.prose.short li { margin: .15em 0; }
 .prose.short p { margin: .25em 0; }
 .thumbs { display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap; }
 .thumbs button { width: 64px; height: 64px; padding: 4px; border: 2px solid var(--line); border-radius: 8px; background: #fff; cursor: pointer; }

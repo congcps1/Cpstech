@@ -252,7 +252,7 @@ export default async function SlugPage({ params }) {
               <a className="btn" href={`tel:${SITE.hotlineTel}`}>Gọi đặt hàng {SITE.hotline}</a>
               <a className="btn btn-ghost-dark" href={SITE.zalo} target="_blank" rel="noopener">Chat Zalo</a>
             </div>
-            <div className="card" style={{ marginTop: 24 }}>
+            <div className="card pd-quote">
               <h2 className="h3">Yêu cầu báo giá sản phẩm này</h2>
               <ContactForm productSlug={p.slug} compact />
             </div>
