@@ -21,6 +21,9 @@ export const metadata = {
 export default function RootLayout({ children }) {
   return (
     <html lang="vi">
+      <head>
+        <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png" />
+      </head>
       <body>
         <Header />
         <main>{children}</main>
