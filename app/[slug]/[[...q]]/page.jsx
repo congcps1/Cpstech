@@ -1,4 +1,3 @@
-import Image from 'next/image';
 import Link from 'next/link';
 import { notFound, permanentRedirect } from 'next/navigation';
 import PostCard from '@/components/PostCard';
@@ -8,7 +7,7 @@ import Gallery from '@/components/Gallery';
 import Pagination from '@/components/Pagination';
 import JsonLd from '@/components/JsonLd';
 import {
-  getCategories, getCategory, getProduct, getPostProducts, getCategoryProductsPage, getCategoryBrands, getRelatedProducts,
+  getCategories, getCategory, getProduct, getPostProducts, getRelatedPosts, getCategoryProductsPage, getCategoryBrands, getRelatedProducts,
   getPost, getPage, getLatestPosts, getPostCategory, getPostsPage, getRedirect, guessSlug, descendants,
   getAllPageSlugs,
 } from '@/lib/db';
@@ -328,100 +327,56 @@ export default async function SlugPage({ params }) {
   }
 
   const post = r.post;
-  const [latestAll, recsAll] = await Promise.all([getLatestPosts(4), getPostProducts(post.slug, 10)]);
-  const latest = latestAll.filter((x) => x.slug !== post.slug).slice(0, 3);
+  const [recsAll, relPosts] = await Promise.all([getPostProducts(post.slug, 4), getRelatedPosts(post.slug, 6)]);
   const recCat = recsAll.find((x) => x.cat_slug);
-  const sideRecs = recsAll.slice(0, 4);
-  const recs = recsAll.length > 6 ? recsAll.slice(4, 10) : recsAll.slice(0, 6);
   const catSlug = post.category_slugs?.[0] || 'tin-tuc';
   const trail = [{ slug: catSlug, name: POST_CAT_NAMES[catSlug] || 'Tin tức' }];
-  const { html: bodyHtml, toc } = withHeadingIds(post.content || '');
+  const fmt = (d) => new Date(d).toLocaleDateString('vi-VN');
+  const updated = post.updated_at && fmt(post.updated_at) !== fmt(post.published_at) ? fmt(post.updated_at) : null;
   return (
-    <article className="container page post-layout">
+    <div className="post-bg"><div className="container page">
       <JsonLd data={articleLd(post)} />
       <JsonLd data={breadcrumb([...trail, { slug: post.slug, name: post.title }])} />
-      <div className="post-main">
-        <Breadcrumb trail={trail} />
-        <h1>{post.title}</h1>
-        <p className="muted"><time dateTime={post.published_at}>{new Date(post.published_at).toLocaleDateString('vi-VN')}</time></p>
-        <div className="prose" dangerouslySetInnerHTML={{ __html: bodyHtml }} />
-        {recs.length > 0 && (
-          <section className="section-tight post-recs" aria-labelledby="sp-goi-y">
-            <div className="post-recs-head">
-              <h2 className="section-title" id="sp-goi-y">Sản phẩm gợi ý cho bạn</h2>
-              {recCat && <Link className="post-recs-all" href={href(recCat.cat_slug)}>Xem tất cả {recCat.cat_name.toLowerCase()} →</Link>}
-            </div>
-            <div className="product-grid">{recs.map((x) => <ProductCard key={x.slug} p={x} />)}</div>
-          </section>
-        )}
-        <section className="card post-quote" id="bao-gia">
-          <h2 className="h3">Nhận tư vấn &amp; báo giá miễn phí</h2>
-          <p className="muted">Để lại số điện thoại, kỹ thuật viên CPSTECH gọi lại tư vấn giải pháp và báo giá phù hợp với công trình của bạn.</p>
-          <ContactForm sourceNote={`Từ bài viết: ${SITE.url}/${post.slug}/`} />
-          <div className="hero-cta" style={{ marginTop: 12 }}>
-            <a className="btn btn-ghost-dark" href={`tel:${SITE.hotlineTel}`}>Gọi {SITE.hotline}</a>
-            <a className="btn btn-ghost-dark" href={SITE.zalo} target="_blank" rel="noopener">Chat Zalo</a>
+      <Breadcrumb trail={trail} />
+      <div className="post-layout">
+        <article className="card post-main">
+          <h1>{post.title}</h1>
+          <p className="muted post-meta">
+            Đăng ngày <time dateTime={post.published_at}>{fmt(post.published_at)}</time>
+            {updated && <> · Cập nhật <time dateTime={post.updated_at}>{updated}</time></>}
+          </p>
+          <div className="prose" dangerouslySetInnerHTML={{ __html: post.content || '' }} />
+          {recsAll.length > 0 && (
+            <section className="post-recs" aria-labelledby="sp-lien-quan">
+              <div className="post-recs-head">
+                <h2 id="sp-lien-quan">Sản phẩm liên quan</h2>
+                {recCat && <Link className="post-recs-all" href={href(recCat.cat_slug)}>Xem tất cả {recCat.cat_name.toLowerCase()} ›</Link>}
+              </div>
+              <div className="product-grid">{recsAll.map((x) => <ProductCard key={x.slug} p={x} />)}</div>
+            </section>
+          )}
+          <div className="post-cta-row">
+            <a className="btn" href={`tel:${SITE.hotlineTel}`}>📞 Gọi {SITE.hotline}</a>
+            <a className="btn btn-zalo" href={SITE.zalo} target="_blank" rel="noopener">💬 Chat Zalo</a>
+            <a className="btn btn-ghost-dark" href="#bao-gia">📝 Yêu cầu báo giá</a>
           </div>
-        </section>
-        {latest.length > 0 && (
-          <section className="section-tight">
-            <h2 className="section-title">Bài viết mới</h2>
-            <div className="project-grid">{latest.map((x) => <PostCard key={x.slug} p={x} />)}</div>
-          </section>
-        )}
-      </div>
-      <aside className="post-side" aria-label="Thông tin thêm">
-        <div className="post-side-in">
-          {toc.length >= 2 && (
-            <nav className="card side-box side-toc" aria-label="Mục lục">
-              <div className="side-title">Mục lục</div>
-              <ol>{toc.map((t) => <li key={t.id}><a href={`#${t.id}`}>{t.text}</a></li>)}</ol>
+        </article>
+        <aside className="post-side" aria-label="Tư vấn và bài viết liên quan">
+          <div className="card side-box side-quote" id="bao-gia">
+            <h2 className="side-title">Cần tư vấn giải pháp?</h2>
+            <p className="muted">Để lại thông tin, kỹ thuật viên CPSTECH sẽ gọi lại tư vấn và gửi báo giá miễn phí.</p>
+            <ContactForm sourceNote={`Từ bài viết: ${SITE.url}/${post.slug}/`} />
+          </div>
+          {relPosts.length > 0 && (
+            <nav className="card side-box side-related" aria-label="Bài viết liên quan">
+              <h2 className="side-title">Bài viết liên quan</h2>
+              <ul>{relPosts.map((x) => <li key={x.slug}><Link href={href(x.slug)}>{x.title.replace(/&#8230;/g, '…').replace(/&#8211;/g, '–')}</Link></li>)}</ul>
             </nav>
           )}
-          {sideRecs.length > 0 && (
-            <div className="card side-box side-prods">
-              <div className="side-title">{recCat ? recCat.cat_name : 'Sản phẩm nổi bật'}</div>
-              {sideRecs.map((x) => (
-                <Link key={x.slug} href={href(x.slug)} className="side-prod">
-                  {x.image_url && <Image src={x.image_url} alt={x.name} width={64} height={64} sizes="64px" />}
-                  <span><span className="side-prod-name">{x.name}</span><strong>{x.sale_price || x.price ? formatVND(x.sale_price || x.price) : 'Liên hệ'}</strong></span>
-                </Link>
-              ))}
-              {recCat && <Link className="side-link" href={href(recCat.cat_slug)}>Xem tất cả →</Link>}
-            </div>
-          )}
-          <div className="card side-box side-cta">
-            <div className="side-title">Cần tư vấn, báo giá?</div>
-            <p className="muted">Tư vấn miễn phí, khảo sát và lắp đặt tận nơi.</p>
-            <a className="btn" href={`tel:${SITE.hotlineTel}`}>Gọi {SITE.hotline}</a>
-            <a className="btn btn-ghost-dark" href={SITE.zalo} target="_blank" rel="noopener">Chat Zalo</a>
-            <a className="side-link" href="#bao-gia">Gửi yêu cầu báo giá →</a>
-          </div>
-        </div>
-      </aside>
-    </article>
+        </aside>
+      </div>
+    </div></div>
   );
 }
 
-function headingId(text, used) {
-  let base = text.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd').replace(/Đ/g, 'D')
-    .toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 60) || 'muc';
-  let id = base, i = 2;
-  while (used.has(id)) id = `${base}-${i++}`;
-  used.add(id);
-  return id;
-}
 
-function withHeadingIds(html) {
-  const used = new Set(['bao-gia', 'sp-goi-y']);
-  const toc = [];
-  const out = html.replace(/<h2([^>]*)>([\s\S]*?)<\/h2>/gi, (m, attrs, inner) => {
-    const text = inner.replace(/<[^>]+>/g, '').replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/&#8211;/g, '–').replace(/\s+/g, ' ').trim();
-    if (!text) return m;
-    const has = attrs.match(/\sid=["']([^"']+)["']/i);
-    const id = has ? has[1] : headingId(text, used);
-    toc.push({ id, text });
-    return has ? m : `<h2${attrs} id="${id}">${inner}</h2>`;
-  });
-  return { html: out, toc };
-}
