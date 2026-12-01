@@ -327,7 +327,7 @@ export default async function SlugPage({ params }) {
   }
 
   const post = r.post;
-  const [latestAll, recs] = await Promise.all([getLatestPosts(4), getPostProducts(post.slug)]);
+  const [latestAll, recs] = await Promise.all([getLatestPosts(4), getPostProducts(post.slug, 6)]);
   const latest = latestAll.filter((x) => x.slug !== post.slug).slice(0, 3);
   const recCat = recs.find((x) => x.cat_slug);
   const catSlug = post.category_slugs?.[0] || 'tin-tuc';

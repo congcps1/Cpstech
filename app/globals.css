@@ -524,3 +524,5 @@ h1 { font-size: clamp(1.7rem, 3.5vw, 2.4rem); }
 .post-recs-head .section-title { margin-bottom: 12px; }
 .post-recs-all { color: var(--accent); font-weight: 600; font-size: .95rem; white-space: nowrap; }
 .post-recs-all:hover { text-decoration: underline; }
+.post-recs .product-grid { grid-template-columns: repeat(3, 1fr); }
+@media (max-width: 560px) { .post-recs .product-grid { grid-template-columns: repeat(2, 1fr); } }
