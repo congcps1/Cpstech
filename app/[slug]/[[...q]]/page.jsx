@@ -378,13 +378,6 @@ export default async function SlugPage({ params }) {
               <ol>{toc.map((t) => <li key={t.id}><a href={`#${t.id}`}>{t.text}</a></li>)}</ol>
             </nav>
           )}
-          <div className="card side-box side-cta">
-            <div className="side-title">Cần tư vấn, báo giá?</div>
-            <p className="muted">Tư vấn miễn phí, khảo sát và lắp đặt tận nơi.</p>
-            <a className="btn" href={`tel:${SITE.hotlineTel}`}>Gọi {SITE.hotline}</a>
-            <a className="btn btn-ghost-dark" href={SITE.zalo} target="_blank" rel="noopener">Chat Zalo</a>
-            <a className="side-link" href="#bao-gia">Gửi yêu cầu báo giá →</a>
-          </div>
           {sideRecs.length > 0 && (
             <div className="card side-box side-prods">
               <div className="side-title">{recCat ? recCat.cat_name : 'Sản phẩm nổi bật'}</div>
@@ -397,6 +390,13 @@ export default async function SlugPage({ params }) {
               {recCat && <Link className="side-link" href={href(recCat.cat_slug)}>Xem tất cả →</Link>}
             </div>
           )}
+          <div className="card side-box side-cta">
+            <div className="side-title">Cần tư vấn, báo giá?</div>
+            <p className="muted">Tư vấn miễn phí, khảo sát và lắp đặt tận nơi.</p>
+            <a className="btn" href={`tel:${SITE.hotlineTel}`}>Gọi {SITE.hotline}</a>
+            <a className="btn btn-ghost-dark" href={SITE.zalo} target="_blank" rel="noopener">Chat Zalo</a>
+            <a className="side-link" href="#bao-gia">Gửi yêu cầu báo giá →</a>
+          </div>
         </div>
       </aside>
     </article>
