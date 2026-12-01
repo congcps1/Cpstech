@@ -327,7 +327,7 @@ export default async function SlugPage({ params }) {
   }
 
   const post = r.post;
-  const [recsAll, relPosts] = await Promise.all([getPostProducts(post.slug, 4), getRelatedPosts(post.slug, 6)]);
+  const [recsAll, relPosts] = await Promise.all([getPostProducts(post.slug, 4), getRelatedPosts(post.slug, 5)]);
   const recCat = recsAll.find((x) => x.cat_slug);
   const catSlug = post.category_slugs?.[0] || 'tin-tuc';
   const trail = [{ slug: catSlug, name: POST_CAT_NAMES[catSlug] || 'Tin tức' }];
@@ -365,7 +365,7 @@ export default async function SlugPage({ params }) {
           <div className="card side-box side-quote" id="bao-gia">
             <h2 className="side-title">Cần tư vấn giải pháp?</h2>
             <p className="muted">Để lại thông tin, kỹ thuật viên CPSTECH sẽ gọi lại tư vấn và gửi báo giá miễn phí.</p>
-            <ContactForm sourceNote={`Từ bài viết: ${SITE.url}/${post.slug}/`} />
+            <ContactForm compact sourceNote={`Từ bài viết: ${SITE.url}/${post.slug}/`} />
           </div>
           {relPosts.length > 0 && (
             <nav className="card side-box side-related" aria-label="Bài viết liên quan">
