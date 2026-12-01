@@ -7,7 +7,7 @@ import Gallery from '@/components/Gallery';
 import Pagination from '@/components/Pagination';
 import JsonLd from '@/components/JsonLd';
 import {
-  getCategories, getCategory, getProduct, getCategoryProductsPage, getCategoryBrands, getRelatedProducts,
+  getCategories, getCategory, getProduct, getPostProducts, getCategoryProductsPage, getCategoryBrands, getRelatedProducts,
   getPost, getPage, getLatestPosts, getPostCategory, getPostsPage, getRedirect, guessSlug, descendants,
   getAllPageSlugs,
 } from '@/lib/db';
@@ -327,7 +327,9 @@ export default async function SlugPage({ params }) {
   }
 
   const post = r.post;
-  const latest = (await getLatestPosts(4)).filter((x) => x.slug !== post.slug).slice(0, 3);
+  const [latestAll, recs] = await Promise.all([getLatestPosts(4), getPostProducts(post.slug)]);
+  const latest = latestAll.filter((x) => x.slug !== post.slug).slice(0, 3);
+  const recCat = recs.find((x) => x.cat_slug);
   const catSlug = post.category_slugs?.[0] || 'tin-tuc';
   const trail = [{ slug: catSlug, name: POST_CAT_NAMES[catSlug] || 'Tin tức' }];
   return (
@@ -338,6 +340,15 @@ export default async function SlugPage({ params }) {
       <h1>{post.title}</h1>
       <p className="muted"><time dateTime={post.published_at}>{new Date(post.published_at).toLocaleDateString('vi-VN')}</time></p>
       <div className="prose" dangerouslySetInnerHTML={{ __html: post.content || '' }} />
+      {recs.length > 0 && (
+        <section className="section-tight post-recs" aria-labelledby="sp-goi-y">
+          <div className="post-recs-head">
+            <h2 className="section-title" id="sp-goi-y">Sản phẩm gợi ý cho bạn</h2>
+            {recCat && <Link className="post-recs-all" href={href(recCat.cat_slug)}>Xem tất cả {recCat.cat_name.toLowerCase()} →</Link>}
+          </div>
+          <div className="product-grid">{recs.map((x) => <ProductCard key={x.slug} p={x} />)}</div>
+        </section>
+      )}
       <section className="card post-quote" id="bao-gia">
         <h2 className="h3">Nhận tư vấn &amp; báo giá miễn phí</h2>
         <p className="muted">Để lại số điện thoại, kỹ thuật viên CPSTECH gọi lại tư vấn giải pháp và báo giá phù hợp với công trình của bạn.</p>
