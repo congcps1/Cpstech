@@ -250,7 +250,7 @@ export default async function SlugPage({ params }) {
             {p.short_html ? <div className="prose short" dangerouslySetInnerHTML={{ __html: p.short_html }} /> : null}
             <div className="hero-cta">
               <a className="btn" href={`tel:${SITE.hotlineTel}`}>Gọi đặt hàng {SITE.hotline}</a>
-              <a className="btn btn-ghost-dark" href={SITE.zalo} target="_blank" rel="noopener">Chat Zalo</a>
+              <a className="btn btn-zalo" href={SITE.zalo} target="_blank" rel="noopener">Chat Zalo</a>
             </div>
             <div className="card pd-quote">
               <h2 className="h3">Yêu cầu báo giá sản phẩm này</h2>
