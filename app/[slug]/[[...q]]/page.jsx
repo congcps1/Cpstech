@@ -153,11 +153,19 @@ export default async function SlugPage({ params }) {
     const filters = CATEGORY_FILTERS[cat.slug] || [];
     const filter = filters.find((f) => f.key === sp.loai) || null;
     const catSlugs = descendants(all, cat.slug);
-    const [brands, loaiCount] = await Promise.all([getCategoryBrands(catSlugs), filters.some((f) => f.loai) ? getCategoryLoaiCounts(catSlugs) : {}]);
+    const base = href(cat.slug);
+    // Lọc kết hợp loại + hãng: số đếm của mỗi thanh tính theo lựa chọn ở thanh kia.
+    const [brands, brandsIn] = await Promise.all([getCategoryBrands(catSlugs), filter ? getCategoryBrands(catSlugs, filter) : null]);
     const brand = brands.find((b) => b.key === sp.hang) || null;
+    const loaiCount = filters.some((f) => f.loai) ? await getCategoryLoaiCounts(catSlugs, brand?.name || null) : {};
+    const brandN = Object.fromEntries((brandsIn || brands).map((b) => [b.key, b.n]));
+    const shownBrands = brands.filter((b) => brandN[b.key] || b.key === brand?.key);
+    const qs = (loai, hang) => {
+      const p = [loai && `loai=${loai}`, hang && `hang=${hang}`].filter(Boolean).join('&');
+      return p ? `${base}?${p}` : base;
+    };
     const { items, hasNext, page, pages } = await getCategoryProductsPage(catSlugs, sp.trang, filter, brand?.name || null);
     const trail = trailOf(all, cat.slug);
-    const base = href(cat.slug);
     const filtered = filter || brand;
     return (
       <div className="container page">
@@ -174,28 +182,28 @@ export default async function SlugPage({ params }) {
         {filters.length > 0 && (
           <nav className="filter-bar filter-wrap" aria-label="Lọc sản phẩm">
             <span className="filter-label">Lọc theo loại:</span>
-            <Link href={base} className={`chip ${!filter ? 'chip-on' : ''}`} scroll={false}>Tất cả</Link>
+            <Link href={qs(null, brand?.key)} className={`chip ${!filter ? 'chip-on' : ''}`} scroll={false} rel={brand ? 'nofollow' : undefined}>Tất cả</Link>
             {filters.map((f) => (
-              <Link key={f.key} href={`${base}?loai=${f.key}`} className={`chip ${filter?.key === f.key ? 'chip-on' : ''}`} scroll={false} rel="nofollow">{f.label}{f.loai && loaiCount[f.loai] ? <> <span className="chip-n">{loaiCount[f.loai]}</span></> : null}</Link>
+              <Link key={f.key} href={qs(f.key, brand?.key)} className={`chip ${filter?.key === f.key ? 'chip-on' : ''}`} scroll={false} rel="nofollow">{f.label}{f.loai ? <> <span className="chip-n">{loaiCount[f.loai] || 0}</span></> : null}</Link>
             ))}
           </nav>
         )}
         {brands.length > 1 && (
           <nav className="filter-bar" aria-label="Lọc theo hãng">
             <span className="filter-label">Lọc theo hãng:</span>
-            <Link href={base} className={`chip ${!brand ? 'chip-on' : ''}`} scroll={false}>Tất cả</Link>
-            {brands.map((b) => (
-              <Link key={b.key} href={`${base}?hang=${b.key}`} className={`chip ${brand?.key === b.key ? 'chip-on' : ''}`} scroll={false} rel="nofollow">
-                {b.name} <span className="chip-n">{b.n}</span>
+            <Link href={qs(filter?.key, null)} className={`chip ${!brand ? 'chip-on' : ''}`} scroll={false} rel={filter ? 'nofollow' : undefined}>Tất cả</Link>
+            {shownBrands.map((b) => (
+              <Link key={b.key} href={qs(filter?.key, b.key)} className={`chip ${brand?.key === b.key ? 'chip-on' : ''}`} scroll={false} rel="nofollow">
+                {b.name} <span className="chip-n">{brandN[b.key] || 0}</span>
               </Link>
             ))}
           </nav>
         )}
         {items.length ? (
           <>
-            <h2 className="sr-only">Sản phẩm {brand ? `${cat.name} ${brand.name}` : filter ? filter.label : cat.name}</h2>
+            <h2 className="sr-only">Sản phẩm {[filter?.label || cat.name, brand?.name].filter(Boolean).join(' ')}</h2>
             <div className="product-grid">{items.map((p) => <ProductCard key={p.slug} p={p} />)}</div>
-            <Pagination base={brand ? `${base}?hang=${brand.key}` : filter ? `${base}?loai=${filter.key}` : base} page={page} hasNext={hasNext} pages={pages} />
+            <Pagination base={qs(filter?.key, brand?.key)} page={page} hasNext={hasNext} pages={pages} />
           </>
         ) : (
           <div className="empty card">
