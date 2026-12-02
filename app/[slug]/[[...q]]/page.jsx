@@ -183,7 +183,7 @@ export default async function SlugPage({ params }) {
           <nav className="filter-bar filter-wrap" aria-label="Lọc sản phẩm">
             <span className="filter-label">Lọc theo loại:</span>
             <Link href={qs(null, brand?.key)} className={`chip ${!filter ? 'chip-on' : ''}`} scroll={false} rel={brand ? 'nofollow' : undefined}>Tất cả</Link>
-            {filters.map((f) => (
+            {filters.filter((f) => !f.loai || loaiCount[f.loai] || filter?.key === f.key).map((f) => (
               <Link key={f.key} href={qs(f.key, brand?.key)} className={`chip ${filter?.key === f.key ? 'chip-on' : ''}`} scroll={false} rel="nofollow">{f.label}{f.loai ? <> <span className="chip-n">{loaiCount[f.loai] || 0}</span></> : null}</Link>
             ))}
           </nav>
