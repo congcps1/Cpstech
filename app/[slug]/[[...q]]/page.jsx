@@ -7,7 +7,7 @@ import Gallery from '@/components/Gallery';
 import Pagination from '@/components/Pagination';
 import JsonLd from '@/components/JsonLd';
 import {
-  getCategories, getCategory, getProduct, getPostProducts, getRelatedPosts, getCategoryProductsPage, getCategoryBrands, getRelatedProducts,
+  getCategories, getCategory, getProduct, getPostProducts, getRelatedPosts, getCategoryLoaiCounts, getCategoryProductsPage, getCategoryBrands, getRelatedProducts,
   getPost, getPage, getLatestPosts, getPostCategory, getPostsPage, getRedirect, guessSlug, descendants,
   getAllPageSlugs,
 } from '@/lib/db';
@@ -153,7 +153,7 @@ export default async function SlugPage({ params }) {
     const filters = CATEGORY_FILTERS[cat.slug] || [];
     const filter = filters.find((f) => f.key === sp.loai) || null;
     const catSlugs = descendants(all, cat.slug);
-    const brands = await getCategoryBrands(catSlugs);
+    const [brands, loaiCount] = await Promise.all([getCategoryBrands(catSlugs), filters.some((f) => f.loai) ? getCategoryLoaiCounts(catSlugs) : {}]);
     const brand = brands.find((b) => b.key === sp.hang) || null;
     const { items, hasNext, page, pages } = await getCategoryProductsPage(catSlugs, sp.trang, filter, brand?.name || null);
     const trail = trailOf(all, cat.slug);
@@ -176,7 +176,7 @@ export default async function SlugPage({ params }) {
             <span className="filter-label">Lọc theo loại:</span>
             <Link href={base} className={`chip ${!filter ? 'chip-on' : ''}`} scroll={false}>Tất cả</Link>
             {filters.map((f) => (
-              <Link key={f.key} href={`${base}?loai=${f.key}`} className={`chip ${filter?.key === f.key ? 'chip-on' : ''}`} scroll={false} rel="nofollow">{f.label}</Link>
+              <Link key={f.key} href={`${base}?loai=${f.key}`} className={`chip ${filter?.key === f.key ? 'chip-on' : ''}`} scroll={false} rel="nofollow">{f.label}{f.loai && loaiCount[f.loai] ? <> <span className="chip-n">{loaiCount[f.loai]}</span></> : null}</Link>
             ))}
           </nav>
         )}
