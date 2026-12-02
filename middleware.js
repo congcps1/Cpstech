@@ -21,6 +21,16 @@ export function middleware(req) {
     return NextResponse.redirect(new URL('/', req.url), 301);
   }
 
+  // Tham số rác của WooCommerce cũ (?add-to-cart=, ?removed_item=...) và ?trang=1 → 301 về đúng đường dẫn sạch,
+  // để Google gộp tín hiệu nhanh thay vì giữ hàng trăm bản "trang thay thế có canonical".
+  const JUNK = ['add-to-cart', 'added-to-cart', 'removed_item', 'undo_item', 'orderby', 'product-page'];
+  if (JUNK.some((k) => sp.has(k)) || sp.get('trang') === '1') {
+    const url = req.nextUrl.clone();
+    for (const k of JUNK) url.searchParams.delete(k);
+    if (url.searchParams.get('trang') === '1') url.searchParams.delete('trang');
+    return NextResponse.redirect(url, 301);
+  }
+
   // ?trang= / ?hang= / ?loai= → đường dẫn ẩn để trang danh mục/tin tức được cache (ISR).
   const m = req.nextUrl.pathname.match(/^\/([^/]+)\/$/);
   if (m && !RESERVED.has(m[1]) && (sp.has('trang') || sp.has('hang') || sp.has('loai'))) {

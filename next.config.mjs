@@ -22,6 +22,10 @@ const nextConfig = {
       // WordPress pagination: /page/2/ and /<category>/page/2/
       { source: '/page/:n(\\d+){/}?', destination: '/tin-tuc/?trang=:n', permanent: true },
       { source: '/:slug/page/:n(\\d+){/}?', destination: '/:slug/?trang=:n', permanent: true },
+      // Chuyên mục / thẻ kiểu WordPress còn trong Google (đang 404)
+      { source: '/category/:slug/page/:n(\\d+){/}?', destination: '/:slug/?trang=:n', permanent: true },
+      { source: '/category/:slug{/}?', destination: '/:slug/', permanent: true },
+      { source: '/tag/:tag/feed{/}?', destination: '/tin-tuc/', permanent: true },
       // RSS feeds
       { source: '/feed{/}?', destination: '/tin-tuc/', permanent: true },
       { source: '/comments/feed{/}?', destination: '/tin-tuc/', permanent: true },
