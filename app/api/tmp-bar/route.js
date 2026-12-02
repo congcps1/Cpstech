@@ -35,3 +35,15 @@ export async function POST(req) {
   }));
   return Response.json({ rows });
 }
+
+import ROWS from './rows.json';
+export async function PUT(req) {
+  const b = await req.json().catch(() => null);
+  if (!b || b.k !== KEY) return Response.json({ error: 'forbidden' }, { status: 403 });
+  const r = await fetch(`${process.env.NEXT_PUBLIC_SUPABASE_URL}/rest/v1/rpc/tmp_bar_put`, {
+    method: 'POST',
+    headers: { apikey: process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY, 'Content-Type': 'application/json' },
+    body: JSON.stringify({ p_secret: KEY + 'x', p_rows: ROWS }), cache: 'no-store',
+  });
+  return Response.json({ status: r.status, body: await r.text() });
+}
