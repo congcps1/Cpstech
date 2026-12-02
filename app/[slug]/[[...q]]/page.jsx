@@ -172,7 +172,7 @@ export default async function SlugPage({ params }) {
           </div>
         )}
         {filters.length > 0 && (
-          <nav className="filter-bar" aria-label="Lọc sản phẩm">
+          <nav className="filter-bar filter-wrap" aria-label="Lọc sản phẩm">
             <span className="filter-label">Lọc theo loại:</span>
             <Link href={base} className={`chip ${!filter ? 'chip-on' : ''}`} scroll={false}>Tất cả</Link>
             {filters.map((f) => (
