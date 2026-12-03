@@ -255,6 +255,7 @@ export default async function SlugPage({ params }) {
                 </>
               ) : <strong className="contact-price">Liên hệ báo giá</strong>}
             </div>
+            <p className="pd-offer"><span aria-hidden="true">🎁</span> Ưu đãi: <strong>Giảm 30% phí lắp đặt</strong> khi mua kèm lắp đặt</p>
             {p.short_html ? <div className="prose short" dangerouslySetInnerHTML={{ __html: p.short_html }} /> : null}
             <div className="hero-cta">
               <a className="btn" href={`tel:${SITE.hotlineTel}`}>Gọi đặt hàng {SITE.hotline}</a>
