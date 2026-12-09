@@ -20,9 +20,13 @@ export const revalidate = 3600;
 export const dynamicParams = true;
 // Dựng sẵn mọi trang sản phẩm, danh mục, bài viết khi deploy để trang luôn trả về nhanh (không chờ dựng lần đầu).
 // Trang lọc/phân trang (?trang=, ?hang=, ?loai=) vẫn dựng khi có người vào rồi được cache.
+// Các đường dẫn đã có trang riêng trong app/ — không để [slug] dựng trùng (trùng /lien-he/ làm Vercel
+// mất function của app/lien-he, mỗi lần làm mới cache báo lỗi MODULE_NOT_FOUND).
+const RESERVED = new Set(['lien-he', 'tin-tuc', 'video', 'tim-kiem', 'quan-tri', 'api']);
+
 export async function generateStaticParams() {
   const slugs = await getAllPageSlugs();
-  return slugs.map((slug) => ({ slug, q: [] }));
+  return slugs.filter((slug) => !RESERVED.has(slug)).map((slug) => ({ slug, q: [] }));
 }
 
 const clean = (s) => { try { return decodeURIComponent(s); } catch { return s; } };
