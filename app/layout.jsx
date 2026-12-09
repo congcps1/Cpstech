@@ -5,6 +5,7 @@ import Analytics from '@/components/Analytics';
 import TawkChat from '@/components/TawkChat';
 import { Analytics as VercelAnalytics } from '@vercel/analytics/next';
 import { SITE } from '@/lib/site';
+import { getMainMenu } from '@/lib/db';
 
 export const metadata = {
   metadataBase: new URL(SITE.url),
@@ -19,14 +20,15 @@ export const metadata = {
   formatDetection: { telephone: true },
 };
 
-export default function RootLayout({ children }) {
+export default async function RootLayout({ children }) {
+  const menu = await getMainMenu();
   return (
     <html lang="vi">
       <head>
         <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png" />
       </head>
       <body>
-        <Header />
+        <Header menu={menu} />
         <main>{children}</main>
         <Footer />
         <Analytics />

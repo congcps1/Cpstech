@@ -6,7 +6,7 @@ import { Suspense, useEffect, useState } from 'react';
 import { SITE, MAIN_MENU } from '@/lib/site';
 import SearchBox from './SearchBox';
 
-export default function Header() {
+export default function Header({ menu = MAIN_MENU }) {
   const [open, setOpen] = useState(false);
   const [sub, setSub] = useState(null); // submenu đang mở (mobile / bàn phím)
   const pathname = usePathname();
@@ -42,7 +42,7 @@ export default function Header() {
           {open ? '✕' : '☰'}
         </button>
         <nav className={`nav ${open ? 'open' : ''}`}>
-          {MAIN_MENU.map((m) =>
+          {menu.map((m) =>
             m.children ? (
               <div key={m.href} className={`nav-item has-sub ${sub === m.href ? 'sub-open' : ''}`}>
                 <Link href={m.href} className={isActive(m) ? 'active' : ''}>{m.label}</Link>
