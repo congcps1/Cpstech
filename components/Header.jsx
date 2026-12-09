@@ -58,7 +58,8 @@ export default function Header({ menu = MAIN_MENU }) {
                 <div className={`submenu ${m.children.some((c) => c.children) ? 'submenu-wide' : ''}`}>
                   {m.children.map((c) => (
                     <div key={c.href} className="submenu-group">
-                      <Link href={c.href} className={`submenu-link ${c.children ? 'submenu-head' : ''} ${pathname === c.href ? 'active' : ''}`}>{c.label}</Link>
+                      {/* Menu nhiều cột: mọi danh mục cấp 2 in đậm như tiêu đề nhóm, kể cả khi chưa có danh mục con */}
+                      <Link href={c.href} className={`submenu-link ${m.children.some((x) => x.children) ? 'submenu-head' : ''} ${pathname === c.href ? 'active' : ''}`}>{c.label}</Link>
                       {c.children?.map((g) => (
                         <Link key={g.href} href={g.href} className={`submenu-link submenu-child ${pathname === g.href ? 'active' : ''}`}>{g.label}</Link>
                       ))}
