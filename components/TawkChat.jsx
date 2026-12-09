@@ -1,0 +1,50 @@
+'use client';
+import { useEffect } from 'react';
+import { usePathname } from 'next/navigation';
+// Dùng chung property tawk.to với idmart.com.vn (mục Monitoring hiện địa chỉ trang nên phân biệt được web nào)
+const TAWK_SRC = 'https://embed.tawk.to/68c2817d0b3548192e853f75/1j4rsjkt4';
+
+// Khung chat tawk.to: xem khách đang online, đang xem trang nào (mục Monitoring) và chat với khách.
+// Tải khi khách tương tác (chạm, cuộn, bấm phím) hoặc sau 4 giây để không làm chậm trang / không ảnh hưởng SEO.
+// Nút chat ở góc phải, dưới cùng, bên dưới nút Zalo / Gọi (.float-contact trong globals.css đã chừa chỗ).
+// Không tải ở trang quản trị /quan-tri/.
+
+export default function TawkChat() {
+  const pathname = usePathname() || '';
+  const isAdmin = pathname.startsWith('/quan-tri');
+
+  useEffect(() => {
+    if (isAdmin || !TAWK_SRC || window.__tawkLoaded) return;
+    let done = false;
+    const ev = ['pointerdown', 'keydown', 'touchstart', 'scroll'];
+    const load = () => {
+      if (done) return;
+      done = true;
+      ev.forEach((e) => removeEventListener(e, load, true));
+      clearTimeout(timer);
+      window.__tawkLoaded = true;
+      window.Tawk_API = window.Tawk_API || {};
+      window.Tawk_API.customStyle = {
+        visibility: {
+          desktop: { position: 'br', xOffset: 11, yOffset: 12 },
+          mobile: { position: 'br', xOffset: 3, yOffset: 8 },
+        },
+      };
+      window.Tawk_LoadStart = new Date();
+      const s = document.createElement('script');
+      s.async = true;
+      s.src = TAWK_SRC;
+      s.charset = 'UTF-8';
+      s.setAttribute('crossorigin', '*');
+      document.body.appendChild(s);
+    };
+    ev.forEach((e) => addEventListener(e, load, { capture: true, passive: true, once: true }));
+    const timer = setTimeout(load, 4000);
+    return () => {
+      ev.forEach((e) => removeEventListener(e, load, true));
+      clearTimeout(timer);
+    };
+  }, [isAdmin]);
+
+  return null;
+}
