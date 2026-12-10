@@ -3,6 +3,29 @@ import { NextResponse } from 'next/server';
 const PRIMARY = 'cpstech.vn';
 const RESERVED = new Set(['api', 'tim-kiem', 'lien-he', 'video', 'quan-tri', '_next']);
 
+// Đường dẫn rác (web WordPress cũ bị chèn trang cờ bạc: /wp-shbet/…, /wp-app/kèo nhà cái…):
+// trả 410 Gone để Google gỡ khỏi chỉ mục nhanh hơn 404. Giống bộ lọc của idmart.com.vn.
+const KEEP = [/^\/wp-content\/uploads\//, /^\/wp-admin(\/|$)/, /^\/wp-login\.php$/, /^\/wp-sitemap\.xml$/];
+const JUNK = [
+  /^\/wp-[^/]*(\/|$)/i,
+  /(bet|slot|casino|xoso|nha-cai|ca-cuoc)/i,
+  /-\d{2}-\d{2}-2025(\.html|\/)?$/,
+  /-\d{8}-\d{6}(\.html|\/)?$/,
+];
+const SAFE = [/chot-bet/i];
+
+export function isJunkPath(path) {
+  let p = path;
+  try {
+    p = decodeURIComponent(path);
+  } catch {}
+  if (KEEP.some((r) => r.test(p))) return false;
+  if (SAFE.some((r) => r.test(p))) return false;
+  return JUNK.some((r) => r.test(p));
+}
+
+const GONE_HTML = '<!doctype html><meta charset="utf-8"><meta name="robots" content="noindex"><title>410 – Trang không còn tồn tại</title><p>Trang này không còn tồn tại. <a href="/">Về trang chủ CPSTECH</a></p>';
+
 export function middleware(req) {
   const host = (req.headers.get('host') || '').toLowerCase().split(':')[0];
 
@@ -13,6 +36,13 @@ export function middleware(req) {
     url.port = '';
     url.protocol = 'https';
     return NextResponse.redirect(url, 301);
+  }
+
+  if (isJunkPath(req.nextUrl.pathname)) {
+    return new NextResponse(GONE_HTML, {
+      status: 410,
+      headers: { 'content-type': 'text/html; charset=utf-8', 'x-robots-tag': 'noindex', 'cache-control': 'public, max-age=3600' },
+    });
   }
 
   // WordPress query permalinks (?p=123, ?page_id=45) and search (?s=) → home / shop
