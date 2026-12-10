@@ -1,8 +1,8 @@
 'use client';
 import { useEffect } from 'react';
 import { usePathname } from 'next/navigation';
-// Dùng chung property tawk.to với idmart.com.vn (mục Monitoring hiện địa chỉ trang nên phân biệt được web nào)
-const TAWK_SRC = 'https://embed.tawk.to/68c2817d0b3548192e853f75/1j4rsjkt4';
+// Property tawk.to riêng của cpstech.vn (tách khỏi idmart ngày 10/12/2026; property cũ dùng chung: 68c2817d0b3548192e853f75/1j4rsjkt4)
+const TAWK_SRC = 'https://embed.tawk.to/5a1ce637198bd56b8c03db50/1j4rs5p55';
 
 // Khung chat tawk.to: xem khách đang online, đang xem trang nào (mục Monitoring) và chat với khách.
 // Tải khi khách tương tác (chạm, cuộn, bấm phím) hoặc sau 4 giây để không làm chậm trang / không ảnh hưởng SEO.
