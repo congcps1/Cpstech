@@ -41,7 +41,7 @@ export default function ReturnPolicy() {
         <ol>
           <li>Gọi hoặc nhắn Zalo <a href={`tel:${SITE.hotlineTel}`}>{SITE.hotline}</a>, hoặc email <a href={`mailto:${SITE.email}`}>{SITE.email}</a>, kèm mã đơn hoặc số điện thoại mua hàng và mô tả lỗi.</li>
           <li>Kỹ thuật CPSTECH kiểm tra, xác nhận lỗi và hướng dẫn gửi hàng về hoặc đến nhận tận nơi.</li>
-          <li>Sau khi nhận và kiểm tra sản phẩm, CPSTECH đổi sản phẩm mới hoặc hoàn tiền trong vòng 7 ngày làm việc.</li>
+          <li>Sau khi nhận và kiểm tra sản phẩm, CPSTECH đổi sản phẩm mới hoặc hoàn tiền cho khách.</li>
         </ol>
       </div>
 
