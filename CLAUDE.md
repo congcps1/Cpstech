@@ -21,6 +21,8 @@
 
 ## Cấu trúc đáng nhớ
 - Menu: lib/db.js `getMainMenu()` đọc cps_categories (parent_slug, sort, ẩn danh mục chưa có SP đã đăng); cấp 1 ở `MENU_ROOTS`, nhãn ngắn ở `MENU_LABELS` (lib/site.js); `MAIN_MENU` là dự phòng.
+- Menu nhiều cột: Header.jsx `splitCols` chia nhóm thành 2 cột cân dòng theo sort. Trang danh mục chỉ hiện nút danh mục con có SP.
+- Kiểm soát thang máy chỉ còn 1 danh mục (4 danh mục con đã xóa, 301 qua cps_redirects).
 - Route riêng phải thêm vào `RESERVED` trong app/[slug]/[[...q]]/page.jsx.
 - tawk.to (components/TawkChat.jsx): property riêng cpstech 5a1ce637198bd56b8c03db50/1j4rs5p55 (idmart dùng 68c2817d0b3548192e853f75). Nút nổi Zalo → Gọi → tawk; máy tính bottom 160px, điện thoại 82px.
 - FAQPage: lib/faq.js tách mục H2 "Câu hỏi thường gặp" của bài viết/SP; danh mục lấy cps_categories.faq. Google đã bỏ hiện FAQ trên kết quả tìm kiếm từ 5/2026.
@@ -28,6 +30,7 @@
 - Đo lượt bấm Gọi/Zalo: bảng contact_clicks + GA4 G-XEJ5T3M8F3. Vercel Analytics và tawk.to đếm lẫn bot (20–50 lượt/ngày nước ngoài); số đáng tin là Search Console và contact_clicks.
 
 ## Việc còn treo
+- Danh mục kiem-soat-ra-vao-nha-tro-chung-cu-mini (con của kiem-soat-cua-ra-vao) đang 0 SP nên ẩn khỏi menu: chờ anh gửi danh sách SP riêng rồi gắn vào.
 - Khoảng 15–17/12: kiểm tra Merchant Center (số SP được duyệt; nếu bị hạn chế vì nhãn trên ảnh thì đề xuất bật "tự động cải thiện hình ảnh").
 
 ## Đã bỏ (13/12) – không đề xuất lại
