@@ -31,4 +31,4 @@
 - Chờ anh: ảnh X-88; catalogue 8 mẫu máy chấm công (id 331, 342, 343, 348, 297, 299, 382, 407); số vân tay D800G; ảnh lớn hơn cho Kaadas 5011 (Merchant Center từ chối, ảnh <500px); thêm nhân viên vào property tawk "C".
 - Khoảng 15–17/12: kiểm tra Merchant Center (số SP được duyệt; nếu bị hạn chế vì nhãn trên ảnh thì đề xuất bật "tự động cải thiện hình ảnh").
 - Chờ anh duyệt: khối "Khách hàng tiêu biểu" trang chủ; thêm link bài công trình vào trang giải pháp (chỉ thêm, không sửa link cũ).
-- Đề xuất cũ: trên điện thoại nút Chat tawk che một phần dòng ưu đãi; đổi A record Tenten sang 216.150.1.1.
+- Đã xong (13/12): nút Chat tawk trên điện thoại không còn che dòng ưu đãi; A record Tenten đã đổi sang 216.150.1.1.
