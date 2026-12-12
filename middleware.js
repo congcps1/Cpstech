@@ -26,8 +26,15 @@ export function isJunkPath(path) {
 
 const GONE_HTML = '<!doctype html><meta charset="utf-8"><meta name="robots" content="noindex"><title>410 – Trang không còn tồn tại</title><p>Trang này không còn tồn tại. <a href="/">Về trang chủ CPSTECH</a></p>';
 
+// Bot rác không mang khách (anh Công duyệt 13/12/2026): trả 403 ngay ở edge, không tốn function/ISR.
+// Không chặn Google, Bing, Cốc Cốc, Facebook, Zalo, Ahrefs, Semrush.
+const BAD_BOTS = /(baiduspider|dataforseobot|petalbot|mj12bot|dotbot)/i;
+
 export function middleware(req) {
   const host = (req.headers.get('host') || '').toLowerCase().split(':')[0];
+  if (BAD_BOTS.test(req.headers.get('user-agent') || '')) {
+    return new NextResponse('Forbidden', { status: 403, headers: { 'cache-control': 'public, max-age=86400' } });
+  }
 
   // www.cpstech.vn → cpstech.vn (same as the old site's canonical)
   if (host === `www.${PRIMARY}`) {
