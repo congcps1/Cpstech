@@ -6,7 +6,7 @@ import { STATIC_SEO, og } from '@/lib/site';
 import { parseQ } from '@/lib/qparams';
 import { notFound } from 'next/navigation';
 
-export const revalidate = 3600;
+export const revalidate = 86400;
 export const dynamicParams = true;
 export async function generateStaticParams() { return [{ q: [] }]; }
 export async function generateMetadata({ params }) {

@@ -17,7 +17,7 @@ import { PER_PAGE } from '@/lib/db';
 import { parseQ } from '@/lib/qparams';
 import { breadcrumb, product as productLd, article as articleLd , faqPage, itemList } from '@/lib/schema';
 
-export const revalidate = 3600;
+export const revalidate = 86400;
 export const dynamicParams = true;
 // Dựng sẵn mọi trang sản phẩm, danh mục, bài viết khi deploy để trang luôn trả về nhanh (không chờ dựng lần đầu).
 // Trang lọc/phân trang (?trang=, ?hang=, ?loai=) vẫn dựng khi có người vào rồi được cache.
@@ -26,7 +26,10 @@ export const dynamicParams = true;
 const RESERVED = new Set(['lien-he', 'tin-tuc', 'video', 'tim-kiem', 'quan-tri', 'api', 'chinh-sach-doi-tra']);
 
 export async function generateStaticParams() {
-  const slugs = await getAllPageSlugs();
+  // Chỉ bản chính dựng sẵn, và chỉ danh mục + trang tĩnh (khoảng 150 trang) để mỗi lần deploy không ghi lại cả nghìn trang.
+  // Sản phẩm, bài viết dựng khi có người/bot vào lần đầu rồi giữ cache 1 ngày (làm mới ngay khi sửa).
+  if (process.env.VERCEL_ENV !== 'production') return [];
+  const slugs = await getAllPageSlugs({ light: true });
   return slugs.filter((slug) => !RESERVED.has(slug)).map((slug) => ({ slug, q: [] }));
 }
 

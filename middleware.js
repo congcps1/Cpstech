@@ -80,5 +80,6 @@ export function middleware(req) {
 }
 
 export const config = {
-  matcher: ['/((?!_next/static|_next/image|favicon.ico|icon.svg|apple-icon.png|og-default.png|robots.txt|sitemap.xml).*)'],
+  // Bỏ qua file tĩnh, ảnh, font, API, sitemap, robots, feed: middleware chỉ chạy cho trang HTML.
+  matcher: ['/((?!_next/static|_next/image|_next/data|api/|favicon.ico|icon|apple-icon|og-default|robots.txt|sitemap.xml|merchant-feed.xml|.*\\.(?:png|jpe?g|webp|avif|gif|svg|ico|css|js|map|woff2?|ttf|txt|xml|json|mp4|pdf)$).*)'],
 };

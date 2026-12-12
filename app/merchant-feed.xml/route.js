@@ -3,7 +3,7 @@
 // Không ảnh hưởng trang nào trên web; Google chỉ đọc khi anh thêm đường dẫn này vào Merchant Center.
 import { SITE, href, absUrl } from '@/lib/site';
 
-export const revalidate = 3600;
+export const revalidate = 86400;
 
 const URL_ = process.env.NEXT_PUBLIC_SUPABASE_URL;
 const KEY = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
@@ -35,7 +35,7 @@ async function loadProducts() {
   for (let offset = 0; offset < 5000; offset += 1000) {
     const res = await fetch(
       `${URL_}/rest/v1/cps_products?is_published=eq.true&select=${cols}&order=id.asc&limit=1000&offset=${offset}`,
-      { headers: { apikey: KEY, Authorization: `Bearer ${KEY}` }, next: { revalidate: 3600 } }
+      { headers: { apikey: KEY, Authorization: `Bearer ${KEY}` }, next: { revalidate: 86400 } }
     );
     if (!res.ok) throw new Error(`Supabase ${res.status}`);
     const rows = await res.json();
@@ -92,7 +92,7 @@ ${items.join('\n')}
     headers: {
       'content-type': 'application/xml; charset=utf-8',
       'x-robots-tag': 'noindex',
-      'cache-control': 'public, s-maxage=3600, stale-while-revalidate=86400',
+      'cache-control': 'public, s-maxage=86400, stale-while-revalidate=86400',
     },
   });
 }

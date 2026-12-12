@@ -1,7 +1,7 @@
 import { getCategories, getProducts, getPostSlugs, getPostCategories } from '@/lib/db';
 import { SITE, href } from '@/lib/site';
 
-export const revalidate = 3600;
+export const revalidate = 86400;
 
 export default async function sitemap() {
   const [cats, products, posts, postCats] = await Promise.all([getCategories(), getProducts(2000), getPostSlugs(), getPostCategories()]);

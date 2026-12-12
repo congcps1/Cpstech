@@ -6,7 +6,10 @@ const STORAGE = 'https://4hahhr1qlrehla11.public.blob.vercel-storage.com/cpstech
 const nextConfig = {
   trailingSlash: true,
   images: {
-    formats: ['image/avif', 'image/webp'],
+    // Chỉ WebP (bỏ AVIF) và ít cỡ ảnh hơn để giảm số lượt biến đổi ảnh (Image Optimization) của Vercel.
+    formats: ['image/webp'],
+    deviceSizes: [384, 640, 828, 1080, 1200],
+    imageSizes: [64, 128, 256],
     remotePatterns: [
       { protocol: 'https', hostname: '4hahhr1qlrehla11.public.blob.vercel-storage.com', pathname: '/**' },
       { protocol: 'https', hostname: 'grrgzgncwzvidwuyycdv.supabase.co', pathname: '/storage/v1/object/public/**' },

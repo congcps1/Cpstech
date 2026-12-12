@@ -30,6 +30,15 @@ export async function POST(req) {
     allowed = r.ok && (await r.json()) === true;
   }
   if (!allowed) return Response.json({ ok: false }, { status: 403 });
-  revalidatePath('/', 'layout');
-  return Response.json({ ok: true });
+  // Database gửi danh sách đường dẫn vừa đổi ({ paths: [...] }) → chỉ làm mới đúng các trang đó.
+  // Không có danh sách, hoặc { all: true } (sửa danh mục/menu, trang quản trị) → làm mới toàn web như cũ.
+  let body = {};
+  try { body = await req.json(); } catch {}
+  const paths = Array.isArray(body?.paths) ? body.paths.filter((p) => typeof p === 'string' && p.startsWith('/')).slice(0, 300) : [];
+  if (body?.all || !paths.length) {
+    revalidatePath('/', 'layout');
+    return Response.json({ ok: true, all: true });
+  }
+  for (const p of paths) revalidatePath(p);
+  return Response.json({ ok: true, paths: paths.length });
 }

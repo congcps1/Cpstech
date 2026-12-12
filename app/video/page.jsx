@@ -2,7 +2,7 @@ import { og } from '@/lib/site';
 import VideoGrid from '@/components/VideoGrid';
 import { getVideos, YT_CHANNEL_URL } from '@/lib/youtube';
 
-export const revalidate = 3600;
+export const revalidate = 86400;
 export const metadata = {
   title: 'Video',
   description: 'Video hướng dẫn lắp đặt, sử dụng, sửa lỗi máy chấm công, khóa vân tay, kiểm soát ra vào từ CPSTECH.',
