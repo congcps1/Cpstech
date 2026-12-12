@@ -1,0 +1,34 @@
+# CHAT CODE CPSTECH (cpstech.vn) – bàn giao, cập nhật 13/12/2026
+
+## Quy tắc
+- Gọi "anh", xưng "em", trả lời tiếng Việt, ngắn, thẳng. Thấy vấn đề tự báo kèm cách sửa.
+- Chỉ sửa code và cấu trúc dữ liệu. Không ghi đè seo_title, seo_description, nội dung chat SEO đã sửa (cps_posts, cps_products, cps_categories, cps_pages). Mọi thay đổi ghi vào bảng `seo_work_log` (cột week, kind='code', url, title, note).
+- Sửa web thật: làm bản xem trước (đẩy nhánh), anh duyệt mới đưa lên main; sau đó kiểm tra cả máy tính và điện thoại (trình duyệt tích hợp, resize mobile/desktop).
+- Trang đang có hạng: không đổi title, URL, link nội bộ. Việc ảnh hưởng thứ hạng phải báo anh trước.
+- Không đụng firewall Vercel, cài đặt đăng nhập Supabase, cấu hình bảo mật. idmart: chỉ đọc.
+- Lấy nội dung web công ty khác: báo anh trước, chỉ lấy thông số rồi viết lại, loại ảnh có logo công ty khác.
+- Giá: có giá thì giữ; từ bảng giá NPP thì giá hãng ± ngẫu nhiên 20/40/60/80/100k; không có thì giá trung bình thị trường hoặc "Liên hệ". Thiếu thông số/ảnh thì không đăng. Mẫu ngừng bán vẫn giữ trang.
+- Trước khi đề xuất việc SEO/web: xem seo_work_log để khỏi trùng chat khác.
+- Chat dài khoảng 80 lượt thì nhắc anh "tóm tắt để mở chat mới" và cập nhật file này.
+
+## Kỹ thuật
+- Next.js 15 trên Vercel: project prj_uw1E1bdb4CmsaYNlQFDfg24OGfLX, team team_AZi639Ql2FUCA53YIH9uOaEN. Đẩy nhánh → bản xem trước cpstech-git-<nhánh>-cps-edc7.vercel.app (mở bằng link từ mcp__Vercel__get_access_to_vercel_url); đẩy main → web chính; build khoảng 3,5 phút. Đẩy code: `git -c push.negotiate=true push`.
+- Bash không ra mạng, chỉ git được.
+- Supabase grrgzgncwzvidwuyycdv (gói miễn phí, dùng chung idmart). has_price, search_text là cột tự sinh. Ép làm mới: `update cps_products set name=name where false`. Không xóa cache toàn web rồi quét nhiều trang một lúc (từng quá tải 1/12).
+- Ảnh SP: Blob .../cpstech/wm5/sp/v3/<slug>-<n>.webp, nhãn CPSTECH.VN góc dưới phải; đổi ảnh thì đặt tên file mới. Ảnh từ web ngoài: route tạm trên nhánh xem trước (sharp + put Blob + labels5.js từ commit 7a2a024), xong gỡ route.
+- Nhập dữ liệu lớn: hàm Supabase tạm (security definer) + route tạm, xong xóa.
+- Trình duyệt tích hợp đã đăng nhập Google congpv.cps@gmail.com (Merchant Center, Search Console) và Ahrefs (project 10785678). Chưa đăng nhập tawk.to.
+
+## Cấu trúc đáng nhớ
+- Menu: lib/db.js `getMainMenu()` đọc cps_categories (parent_slug, sort, ẩn danh mục chưa có SP đã đăng); cấp 1 ở `MENU_ROOTS`, nhãn ngắn ở `MENU_LABELS` (lib/site.js); `MAIN_MENU` là dự phòng.
+- Route riêng phải thêm vào `RESERVED` trong app/[slug]/[[...q]]/page.jsx.
+- tawk.to (components/TawkChat.jsx): property riêng cpstech 5a1ce637198bd56b8c03db50/1j4rs5p55 (idmart dùng 68c2817d0b3548192e853f75). Nút nổi Zalo → Gọi → tawk; máy tính bottom 160px, điện thoại 82px.
+- FAQPage: lib/faq.js tách mục H2 "Câu hỏi thường gặp" của bài viết/SP; danh mục lấy cps_categories.faq. Google đã bỏ hiện FAQ trên kết quả tìm kiếm từ 5/2026.
+- Merchant Center "Cpstech" ID 5931057505: nguồn /merchant-feed.xml (tự lấy 24h), phí giao 30k cố định 1–4 ngày, đổi trả chỉ hàng lỗi; trang /chinh-sach-doi-tra/.
+- Đo lượt bấm Gọi/Zalo: bảng contact_clicks + GA4 G-XEJ5T3M8F3. Vercel Analytics và tawk.to đếm lẫn bot (20–50 lượt/ngày nước ngoài); số đáng tin là Search Console và contact_clicks.
+
+## Việc còn treo
+- Chờ anh: ảnh X-88; catalogue 8 mẫu máy chấm công (id 331, 342, 343, 348, 297, 299, 382, 407); số vân tay D800G; ảnh lớn hơn cho Kaadas 5011 (Merchant Center từ chối, ảnh <500px); thêm nhân viên vào property tawk "C".
+- Khoảng 15–17/12: kiểm tra Merchant Center (số SP được duyệt; nếu bị hạn chế vì nhãn trên ảnh thì đề xuất bật "tự động cải thiện hình ảnh").
+- Chờ anh duyệt: khối "Khách hàng tiêu biểu" trang chủ; thêm link bài công trình vào trang giải pháp (chỉ thêm, không sửa link cũ).
+- Đề xuất cũ: trên điện thoại nút Chat tawk che một phần dòng ưu đãi; đổi A record Tenten sang 216.150.1.1.
