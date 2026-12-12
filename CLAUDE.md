@@ -30,7 +30,7 @@
 - Đo lượt bấm Gọi/Zalo: bảng contact_clicks + GA4 G-XEJ5T3M8F3. Vercel Analytics và tawk.to đếm lẫn bot (20–50 lượt/ngày nước ngoài); số đáng tin là Search Console và contact_clicks.
 
 ## Bộ SP nhà trọ (anh dặn 13/12)
-- Mỗi SP danh mục nhà trọ là 1 "bộ", ảnh ghép kiểu idmart SF200: ô lớn trái = đầu đọc; 4 ô phải CỐ ĐỊNH: "Khóa hút nam châm 280kg", "Giá đỡ cho cửa sắt" (ảnh anh gửi), "Nút nhấn exit" (ảnh anh gửi), "Bộ nguồn lưu điện 12V" (ảnh ZKTeco P1205 nền trắng). Chỉ thay đầu đọc. Chữ ghi chung chung, không ghi mã phụ kiện.
+- Mỗi SP danh mục nhà trọ là 1 "bộ", ảnh ghép kiểu idmart SF200: ô lớn trái = đầu đọc; 4 ô phải CỐ ĐỊNH: "Khóa hút nam châm 280kg", "Giá đỡ cho cửa sắt" (ảnh anh gửi), "Nút nhấn exit" (ảnh anh gửi), "Bộ nguồn lưu điện 12V" (ảnh ZKTeco P1205 nền trắng). Chỉ thay đầu đọc. Chữ ghi chung chung, không ghi mã phụ kiện. Mục khóa luôn ghi: 1 khóa cho cửa 1 cánh; cửa 2 cánh chốt 1 cánh, hoặc thêm 1 khóa + 1 giá đỡ = +1.200.000đ để 2 cánh cùng mở. Bộ đầu: CP-HF3 (id 692) 4.999.000đ.
 - Ảnh dựng bằng canvas trong trình duyệt trên trang nhánh xem trước + route tạm POST /api/tmp-up (lưu Blob), ảnh gá/exit để ở public/tmp-combo/ của nhánh tmp-combo. Xong gỡ.
 
 ## Việc còn treo
