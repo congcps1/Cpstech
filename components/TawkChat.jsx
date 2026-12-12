@@ -35,7 +35,6 @@ export default function TawkChat() {
       s.async = true;
       s.src = TAWK_SRC;
       s.charset = 'UTF-8';
-      s.setAttribute('crossorigin', '*');
       document.body.appendChild(s);
     };
     ev.forEach((e) => addEventListener(e, load, { capture: true, passive: true, once: true }));
