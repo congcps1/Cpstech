@@ -28,7 +28,8 @@
 - Đo lượt bấm Gọi/Zalo: bảng contact_clicks + GA4 G-XEJ5T3M8F3. Vercel Analytics và tawk.to đếm lẫn bot (20–50 lượt/ngày nước ngoài); số đáng tin là Search Console và contact_clicks.
 
 ## Việc còn treo
-- Chờ anh: ảnh X-88; catalogue 8 mẫu máy chấm công (id 331, 342, 343, 348, 297, 299, 382, 407); số vân tay D800G; ảnh lớn hơn cho Kaadas 5011 (Merchant Center từ chối, ảnh <500px); thêm nhân viên vào property tawk "C".
 - Khoảng 15–17/12: kiểm tra Merchant Center (số SP được duyệt; nếu bị hạn chế vì nhãn trên ảnh thì đề xuất bật "tự động cải thiện hình ảnh").
-- Chờ anh duyệt: khối "Khách hàng tiêu biểu" trang chủ; thêm link bài công trình vào trang giải pháp (chỉ thêm, không sửa link cũ).
-- Đã xong (13/12): nút Chat tawk trên điện thoại không còn che dòng ưu đãi; A record Tenten đã đổi sang 216.150.1.1.
+
+## Đã bỏ (13/12) – không đề xuất lại
+- Anh không gửi nữa: ảnh X-88, catalogue 8 mẫu máy chấm công, số vân tay D800G, ảnh lớn Kaadas 5011, nhân viên tawk property "C".
+- Anh không duyệt: khối "Khách hàng tiêu biểu" trang chủ; thêm link bài công trình vào trang giải pháp.
