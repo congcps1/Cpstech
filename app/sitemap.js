@@ -7,7 +7,7 @@ export default async function sitemap() {
   const [cats, products, posts, postCats] = await Promise.all([getCategories(), getProducts(2000), getPostSlugs(), getPostCategories()]);
   const base = SITE.url.replace(/\/$/, '');
   const u = (slug) => base + href(slug);
-  const statics = ['', 'gioi-thieu-cpstech', 'dich-vu', 'tin-tuc', 'video', 'lien-he'];
+  const statics = ['', 'gioi-thieu-cpstech', 'dich-vu', 'tin-tuc', 'video', 'lien-he', 'chinh-sach-doi-tra'];
   const latestPost = posts.reduce((m, p) => (p.published_at > m ? p.published_at : m), '');
   return [
     ...statics.map((s) => ({ url: u(s), lastModified: s === '' || s === 'tin-tuc' ? latestPost || undefined : undefined })),

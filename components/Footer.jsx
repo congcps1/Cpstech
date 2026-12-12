@@ -34,6 +34,7 @@ export default function Footer() {
             <li><Link href="/tin-tuc/">Tin tức</Link></li>
             <li><Link href="/video/">Video</Link></li>
             <li><Link href="/lien-he/">Liên hệ – Gửi yêu cầu</Link></li>
+            <li><Link href="/chinh-sach-doi-tra/">Chính sách giao hàng – đổi trả</Link></li>
           </ul>
         </div>
       </div>

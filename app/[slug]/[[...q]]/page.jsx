@@ -22,7 +22,7 @@ export const dynamicParams = true;
 // Trang lọc/phân trang (?trang=, ?hang=, ?loai=) vẫn dựng khi có người vào rồi được cache.
 // Các đường dẫn đã có trang riêng trong app/ — không để [slug] dựng trùng (trùng /lien-he/ làm Vercel
 // mất function của app/lien-he, mỗi lần làm mới cache báo lỗi MODULE_NOT_FOUND).
-const RESERVED = new Set(['lien-he', 'tin-tuc', 'video', 'tim-kiem', 'quan-tri', 'api']);
+const RESERVED = new Set(['lien-he', 'tin-tuc', 'video', 'tim-kiem', 'quan-tri', 'api', 'chinh-sach-doi-tra']);
 
 export async function generateStaticParams() {
   const slugs = await getAllPageSlugs();
