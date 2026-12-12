@@ -10,7 +10,7 @@ import { extractFaq } from '@/lib/faq';
 import {
   getCategories, getCategory, getProduct, getPostProducts, getRelatedPosts, getCategoryLoaiCounts, getCategoryProductsPage, getCategoryBrands, getRelatedProducts,
   getPost, getPage, getLatestPosts, getPostCategory, getPostsPage, getRedirect, guessSlug, descendants,
-  getAllPageSlugs,
+  getAllPageSlugs, getUsedCategorySlugs,
 } from '@/lib/db';
 import { SITE, formatVND, href, CATEGORY_FILTERS, og, absUrl } from '@/lib/site';
 import { PER_PAGE } from '@/lib/db';
@@ -152,9 +152,10 @@ export default async function SlugPage({ params }) {
   if (r.type === 'redirect') permanentRedirect(r.to);
 
   if (r.type === 'category') {
-    const all = await getCategories();
+    const [all, used] = await Promise.all([getCategories(), getUsedCategorySlugs()]);
     const { cat } = r;
-    const children = all.filter((c) => c.parent_slug === cat.slug);
+    // Chỉ hiện danh mục con có sản phẩm (danh mục rỗng bấm vào ra trang trống)
+    const children = all.filter((c) => c.parent_slug === cat.slug && (!used.size || descendants(all, c.slug).some((s) => used.has(s))));
     const filters = CATEGORY_FILTERS[cat.slug] || [];
     const filter = filters.find((f) => f.key === sp.loai) || null;
     const catSlugs = descendants(all, cat.slug);

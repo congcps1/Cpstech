@@ -6,6 +6,19 @@ import { Suspense, useEffect, useState } from 'react';
 import { SITE, MAIN_MENU } from '@/lib/site';
 import SearchBox from './SearchBox';
 
+// Chia nhóm danh mục thành 2 cột có số dòng gần bằng nhau, giữ đúng thứ tự (sort).
+function splitCols(groups) {
+  const lines = (g) => 1 + (g.children?.length || 0);
+  const half = Math.ceil(groups.reduce((n, g) => n + lines(g), 0) / 2);
+  const left = [];
+  let n = 0;
+  for (const g of groups) {
+    if (left.length && n + lines(g) > half) break;
+    left.push(g); n += lines(g);
+  }
+  return [left, groups.slice(left.length)];
+}
+
 export default function Header({ menu = MAIN_MENU }) {
   const [open, setOpen] = useState(false);
   const [sub, setSub] = useState(null); // submenu đang mở (mobile / bàn phím)
@@ -56,12 +69,16 @@ export default function Header({ menu = MAIN_MENU }) {
                   <svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 3l4 4 4-4" fill="none" stroke="currentColor" strokeWidth="1.6" /></svg>
                 </button>
                 <div className={`submenu ${m.children.some((c) => c.children) ? 'submenu-wide' : ''}`}>
-                  {m.children.map((c) => (
-                    <div key={c.href} className="submenu-group">
-                      {/* Menu nhiều cột: mọi danh mục cấp 2 in đậm như tiêu đề nhóm, kể cả khi chưa có danh mục con */}
-                      <Link href={c.href} className={`submenu-link ${m.children.some((x) => x.children) ? 'submenu-head' : ''} ${pathname === c.href ? 'active' : ''}`}>{c.label}</Link>
-                      {c.children?.map((g) => (
-                        <Link key={g.href} href={g.href} className={`submenu-link submenu-child ${pathname === g.href ? 'active' : ''}`}>{g.label}</Link>
+                  {(m.children.some((c) => c.children) ? splitCols(m.children) : [m.children]).map((col, i) => (
+                    <div key={i} className="submenu-col">
+                      {col.map((c) => (
+                        <div key={c.href} className="submenu-group">
+                          {/* Menu nhiều cột: mọi danh mục cấp 2 in đậm như tiêu đề nhóm, kể cả khi chưa có danh mục con */}
+                          <Link href={c.href} className={`submenu-link ${m.children.some((x) => x.children) ? 'submenu-head' : ''} ${pathname === c.href ? 'active' : ''}`}>{c.label}</Link>
+                          {c.children?.map((g) => (
+                            <Link key={g.href} href={g.href} className={`submenu-link submenu-child ${pathname === g.href ? 'active' : ''}`}>{g.label}</Link>
+                          ))}
+                        </div>
                       ))}
                     </div>
                   ))}
