@@ -6,6 +6,7 @@ import ContactForm from '@/components/ContactForm';
 import Gallery from '@/components/Gallery';
 import Pagination from '@/components/Pagination';
 import JsonLd from '@/components/JsonLd';
+import { extractFaq } from '@/lib/faq';
 import {
   getCategories, getCategory, getProduct, getPostProducts, getRelatedPosts, getCategoryLoaiCounts, getCategoryProductsPage, getCategoryBrands, getRelatedProducts,
   getPost, getPage, getLatestPosts, getPostCategory, getPostsPage, getRedirect, guessSlug, descendants,
@@ -245,6 +246,7 @@ export default async function SlugPage({ params }) {
       <div className="container page">
         <JsonLd data={productLd(p)} />
         <JsonLd data={breadcrumb(trail)} />
+        <JsonLd data={faqPage(extractFaq(p.content))} />
         <Breadcrumb trail={trail} />
         <div className="product-detail">
           <div className="pd-gallery"><Gallery images={images} alt={p.name} /></div>
@@ -350,6 +352,7 @@ export default async function SlugPage({ params }) {
     <div className="post-bg"><div className="container page">
       <JsonLd data={articleLd(post)} />
       <JsonLd data={breadcrumb([...trail, { slug: post.slug, name: post.title }])} />
+      <JsonLd data={faqPage(extractFaq(post.content))} />
       <Breadcrumb trail={trail} />
       <div className="post-layout">
         <article className="card post-main">
