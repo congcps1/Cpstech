@@ -29,6 +29,10 @@
 - Merchant Center "Cpstech" ID 5931057505: nguồn /merchant-feed.xml (tự lấy 24h), phí giao 30k cố định 1–4 ngày, đổi trả chỉ hàng lỗi; trang /chinh-sach-doi-tra/.
 - Đo lượt bấm Gọi/Zalo: bảng contact_clicks + GA4 G-XEJ5T3M8F3. Vercel Analytics và tawk.to đếm lẫn bot (20–50 lượt/ngày nước ngoài); số đáng tin là Search Console và contact_clicks.
 
+## Bộ SP nhà trọ (anh dặn 13/12)
+- Mỗi SP danh mục nhà trọ là 1 "bộ", ảnh ghép kiểu idmart SF200: ô lớn trái = đầu đọc; 4 ô phải CỐ ĐỊNH: "Khóa hút nam châm 280kg", "Giá đỡ cho cửa sắt" (ảnh anh gửi), "Nút nhấn exit" (ảnh anh gửi), "Bộ nguồn lưu điện 12V" (ảnh ZKTeco P1205 nền trắng). Chỉ thay đầu đọc. Chữ ghi chung chung, không ghi mã phụ kiện.
+- Ảnh dựng bằng canvas trong trình duyệt trên trang nhánh xem trước + route tạm POST /api/tmp-up (lưu Blob), ảnh gá/exit để ở public/tmp-combo/ của nhánh tmp-combo. Xong gỡ.
+
 ## Việc còn treo
 - Danh mục kiem-soat-ra-vao-nha-tro-chung-cu-mini (con của kiem-soat-cua-ra-vao) đang 0 SP nên ẩn khỏi menu: chờ anh gửi danh sách SP riêng rồi gắn vào.
 - Khoảng 15–17/12: kiểm tra Merchant Center (số SP được duyệt; nếu bị hạn chế vì nhãn trên ảnh thì đề xuất bật "tự động cải thiện hình ảnh").
