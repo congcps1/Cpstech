@@ -29,6 +29,12 @@
 - Merchant Center "Cpstech" ID 5931057505: nguồn /merchant-feed.xml (tự lấy 24h), phí giao 30k cố định 1–4 ngày, đổi trả chỉ hàng lỗi; trang /chinh-sach-doi-tra/.
 - Đo lượt bấm Gọi/Zalo: bảng contact_clicks + GA4 G-XEJ5T3M8F3. Vercel Analytics và tawk.to đếm lẫn bot (20–50 lượt/ngày nước ngoài); số đáng tin là Search Console và contact_clicks.
 
+## Chi phí Vercel (giảm 13/12, anh duyệt)
+- Cache trang + fetch Supabase 1 ngày (86400). Làm mới khi sửa: trigger DB theo dòng → bảng cps_revalidate_queue → pg_cron `cps-flush-revalidate` mỗi phút POST /api/revalidate/ {paths} (sửa danh mục/redirect/thêm-ẩn SP → {all:true}). KHÔNG đổi lại thành revalidatePath('/', 'layout') mỗi lần sửa.
+- Deploy chỉ dựng sẵn danh mục + cps_pages; preview không dựng sẵn. Ảnh chỉ WebP, deviceSizes 384–1200.
+- Bot: middleware trả 403 cho baiduspider/dataforseobot/petalbot/mj12bot/dotbot; robots crawl-delay 3 cho Ahrefs/Semrush; firewall rule UA chứa "meta-" 10 lượt/phút/IP (API firewall báo 403, sửa qua dashboard trong trình duyệt tích hợp). Giữ Google, Bing, Cốc Cốc, Facebook, Zalo.
+- Mốc trước sửa: ~$0,65/ngày, ISR writes ~6.700/ngày, ảnh ~1.150 lượt/ngày. Đã hẹn báo lại 16/12.
+
 ## Bộ SP nhà trọ (anh dặn 13/12)
 - Mỗi SP danh mục nhà trọ là 1 "bộ", ảnh ghép kiểu idmart SF200: ô lớn trái = đầu đọc; 4 ô phải CỐ ĐỊNH: "Khóa hút nam châm 280kg", "Giá đỡ cho cửa sắt" (ảnh anh gửi), "Nút nhấn exit" (ảnh anh gửi), "Bộ nguồn lưu điện 12V" (ảnh ZKTeco P1205 nền trắng). Chỉ thay đầu đọc. Chữ ghi chung chung, không ghi mã phụ kiện. Mục khóa luôn ghi: 1 khóa cho cửa 1 cánh; cửa 2 cánh chốt 1 cánh, hoặc thêm 1 khóa + 1 giá đỡ = +1.200.000đ để 2 cánh cùng mở. Đã đăng: CP-HF3 (692) 4.999.000đ, CP-HF1 (696) 4.990.000đ, CP-TF1 (697) 4.990.000đ, CP-SF200 (698) 5.500.000đ, CP-F18 (699) 6.500.000đ; các bộ link chéo nhau + link máy đơn. Đã xin lập chỉ mục GSC cả 5.
 - Ảnh dựng bằng canvas trong trình duyệt trên trang nhánh xem trước + route tạm POST /api/tmp-up (lưu Blob), ảnh gá/exit để ở public/tmp-combo/ của nhánh tmp-combo. Xong gỡ.
