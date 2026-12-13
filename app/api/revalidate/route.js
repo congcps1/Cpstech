@@ -1,4 +1,4 @@
-import { revalidatePath } from 'next/cache';
+import { revalidatePath, revalidateTag } from 'next/cache';
 
 const SB = process.env.NEXT_PUBLIC_SUPABASE_URL;
 const KEY = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
@@ -39,6 +39,18 @@ export async function POST(req) {
     revalidatePath('/', 'layout');
     return Response.json({ ok: true, all: true });
   }
-  for (const p of paths) revalidatePath(p);
+  // Làm mới cả trang (2 dạng đường dẫn, có và không có "/" cuối) và dữ liệu đệm gắn tag của trang đó.
+  for (const p of paths) {
+    const bare = p.replace(/\/+$/, '') || '/';
+    revalidatePath(p);
+    if (bare !== p) revalidatePath(bare);
+    if (p === '/') { revalidateTag('featured'); continue; }
+    if (p === '/merchant-feed.xml') { revalidateTag('feed'); continue; }
+    const slug = bare.slice(1);
+    if (slug && !slug.includes('/') && !slug.includes('.')) {
+      revalidateTag(`s:${slug}`);
+      revalidateTag(`c:${slug}`);
+    }
+  }
   return Response.json({ ok: true, paths: paths.length });
 }

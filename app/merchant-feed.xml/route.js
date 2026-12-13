@@ -35,7 +35,7 @@ async function loadProducts() {
   for (let offset = 0; offset < 5000; offset += 1000) {
     const res = await fetch(
       `${URL_}/rest/v1/cps_products?is_published=eq.true&select=${cols}&order=id.asc&limit=1000&offset=${offset}`,
-      { headers: { apikey: KEY, Authorization: `Bearer ${KEY}` }, next: { revalidate: 86400 } }
+      { headers: { apikey: KEY, Authorization: `Bearer ${KEY}` }, next: { revalidate: 86400, tags: ['feed'] } }
     );
     if (!res.ok) throw new Error(`Supabase ${res.status}`);
     const rows = await res.json();
