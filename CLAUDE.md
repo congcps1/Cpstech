@@ -27,6 +27,7 @@
 - tawk.to (components/TawkChat.jsx): property riêng cpstech 5a1ce637198bd56b8c03db50/1j4rs5p55 (idmart dùng 68c2817d0b3548192e853f75). Nút nổi Zalo → Gọi → tawk; máy tính bottom 160px, điện thoại 82px.
 - FAQPage: lib/faq.js tách mục H2 "Câu hỏi thường gặp" của bài viết/SP; danh mục lấy cps_categories.faq. Google đã bỏ hiện FAQ trên kết quả tìm kiếm từ 5/2026.
 - Merchant Center "Cpstech" ID 5931057505: nguồn /merchant-feed.xml (tự lấy 24h), phí giao 30k cố định 1–4 ngày, đổi trả chỉ hàng lỗi; trang /chinh-sach-doi-tra/.
+- IndexNow (lib/indexnow.js): gửi ngay qua /api/revalidate khi DB đổi (log "indexnow-edit"); cron /api/indexnow/ hằng ngày làm dự phòng. Microsoft Clarity zsu5nwpp11 (components/Clarity.jsx). Lên 14/12, commit befaca0.
 - Đo lượt bấm Gọi/Zalo: bảng contact_clicks + GA4 G-XEJ5T3M8F3. Vercel Analytics và tawk.to đếm lẫn bot (20–50 lượt/ngày nước ngoài); số đáng tin là Search Console và contact_clicks.
 
 ## Chi phí Vercel (giảm 13/12, anh duyệt)
