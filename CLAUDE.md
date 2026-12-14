@@ -32,6 +32,7 @@
 - Trang chủ khối số liệu (14/12, log 607): 10+ năm, 1.000+ KH, Toàn quốc lắp tận nơi, 100% chính hãng — số thật anh duyệt. KHÔNG đưa lại số phóng đại (80+ nhân sự, 100K+ KH): công ty 5–10 người.
 - Title trang chủ (15/12, anh duyệt A): "Khóa cửa thông minh, khóa tủ locker, kiểm soát ra vào | CPSTECH" (lib/site.js STATIC_SEO.home). Không đổi nữa nếu anh không yêu cầu.
 - Tin tức có bộ lọc (15/12): POST_TYPES/POST_TOPICS trong lib/site.js, components/PostFilters.jsx (+ChipScroll). Loại bài = chuyên mục cps_post_categories (cong-trinh-da-thi-cong, huong-dan-su-dung, tu-van-chon-mua, kien-thuc-thiet-bi; index). Nhóm SP = cột cps_posts.topics, lọc ?loai= (noindex). Bài mới: thêm 1 chuyên mục loại + topics. Nhãn loại luôn thêm vào CUỐI category_slugs (phần tử đầu = breadcrumb). Cập nhật hàng loạt: `set local session_replication_role = replica` để khỏi bắn IndexNow từng bài, xong tự đẩy path vào cps_revalidate_queue.
+- SEO chuyên mục bài viết (15/12, log 628/629): title, description, og, twitter của /tin-tuc/ và mọi trang chuyên mục lấy từ cps_post_categories.seo_title/seo_description (trống → mặc định). Chat SEO sửa xong mà chưa hiện: đẩy '/<slug>/' vào cps_revalidate_queue.
 - Đo lượt bấm Gọi/Zalo: bảng contact_clicks + GA4 G-XEJ5T3M8F3. Vercel Analytics và tawk.to đếm lẫn bot (20–50 lượt/ngày nước ngoài); số đáng tin là Search Console và contact_clicks.
 
 ## Chi phí Vercel (giảm 13/12, anh duyệt)
@@ -45,7 +46,6 @@
 - Ảnh dựng bằng canvas trong trình duyệt trên trang nhánh xem trước + route tạm POST /api/tmp-up (lưu Blob), ảnh gá/exit để ở public/tmp-combo/ của nhánh tmp-combo. Xong gỡ.
 
 ## Việc còn treo
-- Chat SEO: viết seo_title/seo_description cho 3 chuyên mục mới huong-dan-su-dung, tu-van-chon-mua, kien-thuc-thiet-bi (log 621).
 - 16/12 9h13: báo anh chi phí Vercel/ngày trước–sau (đã hẹn lịch nhắc).
 - Bing Webmaster: vài ngày sau 14/12 xem cảnh báo "trang không gửi qua IndexNow" đã hết chưa (đã gửi bù 115 trang, trả 200).
 - Clarity zsu5nwpp11: anh xem tại clarity.microsoft.com.
