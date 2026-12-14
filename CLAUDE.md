@@ -48,7 +48,7 @@
 - Clarity zsu5nwpp11: anh xem tại clarity.microsoft.com.
 - Adel US3-6 (adel-us3-6-khoa-dien-tu-mau-vang-bong) chưa có ảnh → không có schema Product; nhắc chat SEO/anh bổ sung ảnh.
 - YouTube: chờ anh gửi video để up + chèn link.
-- Kho còn 6 nhánh tạm up ảnh (tmp-cp-img…4, tmp-rj-img, tmp-barrier-img): đã đề xuất xóa, chờ anh trả lời.
+- 6 nhánh tạm up ảnh (tmp-cp-img…4, tmp-rj-img, tmp-barrier-img): anh duyệt xóa 14/12 nhưng proxy chặn xóa nhánh (git push --delete và gh api đều 403) → anh tự xóa trên github.com/congcps1/cpstech/branches.
 - Khi xong hết bộ nhà trọ: xóa nhánh tmp-combo (route /api/tmp-up + public/tmp-combo).
 - Khoảng 15–17/12: kiểm tra Merchant Center (số SP được duyệt; nếu bị hạn chế vì nhãn trên ảnh thì đề xuất bật "tự động cải thiện hình ảnh").
 
