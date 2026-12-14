@@ -25,10 +25,10 @@ const PERKS = [
 ];
 
 const STATS = [
-  ['12+', 'Năm kinh nghiệm'],
-  ['80+', 'Nhân sự'],
-  ['100K+', 'Khách hàng tin dùng'],
-  ['55+', 'Nhà cung cấp uy tín'],
+  ['10+', 'Năm kinh nghiệm'],
+  ['1.000+', 'Khách hàng tin dùng'],
+  ['Toàn quốc', 'Khảo sát, lắp đặt tận nơi'],
+  ['100%', 'Cam kết hàng chính hãng'],
 ];
 
 
