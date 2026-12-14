@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import ChipScroll from './ChipScroll';
 import { POST_TYPES, POST_TOPICS, href } from '@/lib/site';
 
 // Bộ lọc Tin tức: hàng 1 chuyển chuyên mục (URL thật), hàng 2 lọc nhóm sản phẩm trong chuyên mục đang xem (?loai=).
@@ -19,6 +20,7 @@ export default function PostFilters({ type = null, topic = null }) {
           <Link key={t.slug} href={`${base}?loai=${t.slug}`} rel="nofollow" className={`chip ${t.slug === topic ? 'chip-on' : ''}`}>{t.name}</Link>
         ))}
       </nav>
+      <ChipScroll />
     </>
   );
 }
