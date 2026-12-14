@@ -29,6 +29,7 @@
 - Merchant Center "Cpstech" ID 5931057505: nguồn /merchant-feed.xml (tự lấy 24h), phí giao 30k cố định 1–4 ngày, đổi trả chỉ hàng lỗi; trang /chinh-sach-doi-tra/.
 - IndexNow (lib/indexnow.js): gửi ngay qua /api/revalidate khi DB đổi (log "indexnow-edit"); cron /api/indexnow/ hằng ngày làm dự phòng. Microsoft Clarity zsu5nwpp11 (components/Clarity.jsx). Lên 14/12, commit befaca0.
 - Trang danh mục (14/12, log 593): `getCategoryProductsPage(slugs, page, filter, brand, primary)` – nhóm 1 SP có category_slug = danh mục đang xem, nhóm 2 SP gắn phụ; thứ tự has_price, wp_id, id desc; phân trang liền 2 nhóm. ItemList có image ảnh gốc Blob. og/twitter image: lib/site.js `mainImg`, `firstImgInHtml`, `tw` (danh mục = ảnh SP đầu, bài = ảnh đầu trong bài/ảnh bìa, không có → og-default). Sitemap có <image:image> (ảnh chính + 4 ảnh phụ).
+- Trang chủ khối số liệu (14/12, log 607): 10+ năm, 1.000+ KH, Toàn quốc lắp tận nơi, 100% chính hãng — số thật anh duyệt. KHÔNG đưa lại số phóng đại (80+ nhân sự, 100K+ KH): công ty 5–10 người.
 - Đo lượt bấm Gọi/Zalo: bảng contact_clicks + GA4 G-XEJ5T3M8F3. Vercel Analytics và tawk.to đếm lẫn bot (20–50 lượt/ngày nước ngoài); số đáng tin là Search Console và contact_clicks.
 
 ## Chi phí Vercel (giảm 13/12, anh duyệt)
@@ -47,6 +48,7 @@
 - Clarity zsu5nwpp11: anh xem tại clarity.microsoft.com.
 - Adel US3-6 (adel-us3-6-khoa-dien-tu-mau-vang-bong) chưa có ảnh → không có schema Product; nhắc chat SEO/anh bổ sung ảnh.
 - YouTube: chờ anh gửi video để up + chèn link.
+- Kho còn 6 nhánh tạm up ảnh (tmp-cp-img…4, tmp-rj-img, tmp-barrier-img): đã đề xuất xóa, chờ anh trả lời.
 - Khi xong hết bộ nhà trọ: xóa nhánh tmp-combo (route /api/tmp-up + public/tmp-combo).
 - Khoảng 15–17/12: kiểm tra Merchant Center (số SP được duyệt; nếu bị hạn chế vì nhãn trên ảnh thì đề xuất bật "tự động cải thiện hình ảnh").
 
