@@ -12,7 +12,7 @@ import {
   getPost, getPage, getLatestPosts, getPostCategory, getPostsPage, getRedirect, guessSlug, descendants,
   getAllPageSlugs, getUsedCategorySlugs,
 } from '@/lib/db';
-import { SITE, formatVND, href, CATEGORY_FILTERS, og, absUrl } from '@/lib/site';
+import { SITE, formatVND, href, CATEGORY_FILTERS, og, absUrl, tw, imgAbs, mainImg, firstImgInHtml } from '@/lib/site';
 import { PER_PAGE } from '@/lib/db';
 import { parseQ } from '@/lib/qparams';
 import { breadcrumb, product as productLd, article as articleLd , faqPage, itemList } from '@/lib/schema';
@@ -63,6 +63,9 @@ async function resolve(slug) {
 
 const titleOf = (seo, fallback) => (seo ? { absolute: seo } : fallback);
 
+// Bài viết: ảnh đầu tiên trong bài, không có thì ảnh bìa.
+const postImg = (p) => firstImgInHtml(p.content) || imgAbs(p.cover_url);
+
 export async function generateMetadata({ params }) {
   const { slug: raw, q } = await params;
   const { ok, sp } = parseQ(q);
@@ -77,13 +80,15 @@ export async function generateMetadata({ params }) {
   if (r.type === 'category') {
     const c = r.cat;
     const all = await getCategories();
-    const { items } = await getCategoryProductsPage(descendants(all, c.slug), 1);
+    const { items } = await getCategoryProductsPage(descendants(all, c.slug), 1, null, null, c.slug);
+    const img = mainImg(items.find((x) => x.image_url || x.images?.length));
     return {
       robots: items.length && !sp?.loai && !sp?.hang ? undefined : { index: false, follow: true },
       title: paged(titleOf(c.seo_title, c.name)),
       description: c.seo_description || c.description || `${c.name} chính hãng tại CPSTECH. Tư vấn, lắp đặt, bảo hành tận nơi. Hotline ${SITE.hotline}.`,
       alternates: { canonical },
-      openGraph: og(canonical),
+      openGraph: og(canonical, { images: img ? [img] : undefined }),
+      twitter: tw(img),
     };
   }
   if (r.type === 'product') {
@@ -92,7 +97,8 @@ export async function generateMetadata({ params }) {
       title: titleOf(p.seo_title, p.name),
       description: p.seo_description || (p.summary || `${p.name} – chính hãng, đổi mới trong 1 tuần. Liên hệ CPSTECH ${SITE.hotline}.`).slice(0, 300),
       alternates: { canonical },
-      openGraph: og(canonical, { images: p.image_url ? [p.image_url] : undefined }),
+      openGraph: og(canonical, { images: mainImg(p) ? [mainImg(p)] : undefined }),
+      twitter: tw(mainImg(p)),
     };
   }
   if (r.type === 'post') {
@@ -101,7 +107,8 @@ export async function generateMetadata({ params }) {
       title: titleOf(p.seo_title, p.title),
       description: p.seo_description || (p.excerpt || '').slice(0, 300),
       alternates: { canonical },
-      openGraph: og(canonical, { type: 'article', publishedTime: p.published_at, modifiedTime: p.updated_at || undefined, images: p.cover_url ? [p.cover_url] : undefined }),
+      openGraph: og(canonical, { type: 'article', publishedTime: p.published_at, modifiedTime: p.updated_at || undefined, images: postImg(p) ? [postImg(p)] : undefined }),
+      twitter: tw(postImg(p)),
     };
   }
   if (r.type === 'postcat') {
@@ -118,7 +125,8 @@ export async function generateMetadata({ params }) {
     title: titleOf(pg.seo_title, pg.title),
     description: pg.seo_description || strip(pg.content).slice(0, 300),
     alternates: { canonical },
-    openGraph: og(canonical),
+    openGraph: og(canonical, { images: firstImgInHtml(pg.content) ? [firstImgInHtml(pg.content)] : undefined }),
+    twitter: tw(firstImgInHtml(pg.content)),
   };
 }
 
@@ -173,7 +181,7 @@ export default async function SlugPage({ params }) {
       const p = [loai && `loai=${loai}`, hang && `hang=${hang}`].filter(Boolean).join('&');
       return p ? `${base}?${p}` : base;
     };
-    const { items, hasNext, page, pages } = await getCategoryProductsPage(catSlugs, sp.trang, filter, brand?.name || null);
+    const { items, hasNext, page, pages } = await getCategoryProductsPage(catSlugs, sp.trang, filter, brand?.name || null, cat.slug);
     const trail = trailOf(all, cat.slug);
     const filtered = filter || brand;
     return (
