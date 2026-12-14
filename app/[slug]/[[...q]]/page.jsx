@@ -12,7 +12,8 @@ import {
   getPost, getPage, getLatestPosts, getPostCategory, getPostsPage, getRedirect, guessSlug, descendants,
   getAllPageSlugs, getUsedCategorySlugs,
 } from '@/lib/db';
-import { SITE, formatVND, href, CATEGORY_FILTERS, og, absUrl, tw, imgAbs, mainImg, firstImgInHtml } from '@/lib/site';
+import { SITE, formatVND, href, CATEGORY_FILTERS, og, absUrl, tw, imgAbs, mainImg, firstImgInHtml, POST_TYPES, isPostTopic } from '@/lib/site';
+import PostFilters from '@/components/PostFilters';
 import { PER_PAGE } from '@/lib/db';
 import { parseQ } from '@/lib/qparams';
 import { breadcrumb, product as productLd, article as articleLd , faqPage, itemList } from '@/lib/schema';
@@ -43,6 +44,9 @@ const POST_CAT_NAMES = {
   'tuyen-dung': 'Tuyển dụng',
   'cong-trinh-da-thi-cong': 'Công trình đã thi công',
   'tin-tuc': 'Tin tức',
+  'huong-dan-su-dung': 'Hướng dẫn sử dụng',
+  'tu-van-chon-mua': 'Tư vấn chọn mua & báo giá',
+  'kien-thuc-thiet-bi': 'Kiến thức thiết bị',
 };
 
 async function resolve(slug) {
@@ -114,6 +118,7 @@ export async function generateMetadata({ params }) {
   if (r.type === 'postcat') {
     const c = r.pcat;
     return {
+      ...(sp?.loai || sp?.hang ? { robots: { index: false, follow: true } } : {}),
       title: paged(titleOf(c.seo_title, c.name)),
       description: c.seo_description || c.description || `${c.name} – bài viết từ CPSTECH, chuyên thiết bị an ninh, máy chấm công, kiểm soát ra vào.`,
       alternates: { canonical },
@@ -318,18 +323,21 @@ export default async function SlugPage({ params }) {
 
   if (r.type === 'postcat') {
     const c = r.pcat;
-    const { items, hasNext, page, pages } = await getPostsPage(sp.trang, c.slug);
+    const isType = POST_TYPES.some((t) => t.slug === c.slug);
+    if (sp.hang || !isPostTopic(sp.loai) || (sp.loai && !isType)) notFound();
+    const { items, hasNext, page, pages } = await getPostsPage(sp.trang, c.slug, sp.loai);
     return (
       <div className="container page">
         <JsonLd data={breadcrumb([{ slug: c.slug, name: c.name }])} />
         <Breadcrumb trail={[{ slug: c.slug, name: c.name }]} />
         <h1>{c.name}</h1>
+        {isType && <PostFilters type={c.slug} topic={sp.loai} />}
         {items.length === 0 ? (
-          <div className="empty card"><p>Chuyên mục đang được cập nhật.</p></div>
+          <div className="empty card"><p>{sp.loai ? 'Chưa có bài viết trong nhóm này.' : 'Chuyên mục đang được cập nhật.'}</p></div>
         ) : (
           <>
             <div className="project-grid">{items.map((p) => <PostCard key={p.slug} p={p} excerpt />)}</div>
-            <Pagination base={href(c.slug)} page={page} hasNext={hasNext} pages={pages} />
+            <Pagination base={sp.loai ? `${href(c.slug)}?loai=${sp.loai}` : href(c.slug)} page={page} hasNext={hasNext} pages={pages} />
           </>
         )}
       </div>

@@ -2,7 +2,8 @@ import PostCard from '@/components/PostCard';
 import Link from 'next/link';
 import Pagination from '@/components/Pagination';
 import { getPostsPage } from '@/lib/db';
-import { STATIC_SEO, og } from '@/lib/site';
+import { STATIC_SEO, og, isPostTopic } from '@/lib/site';
+import PostFilters from '@/components/PostFilters';
 import { parseQ } from '@/lib/qparams';
 import { notFound } from 'next/navigation';
 
@@ -17,24 +18,26 @@ export async function generateMetadata({ params }) {
     description: STATIC_SEO.news.description,
     alternates: { canonical: '/tin-tuc/' + (n > 1 ? `?trang=${n}` : '') },
     openGraph: og('/tin-tuc/' + (n > 1 ? `?trang=${n}` : '')),
+    ...(sp.loai || sp.hang ? { robots: { index: false, follow: true } } : {}),
   };
 }
 
 export default async function News({ params }) {
   const { ok, sp } = parseQ((await params).q);
-  if (!ok) notFound();
-  const { items, hasNext, page, pages } = await getPostsPage(sp.trang);
+  if (!ok || sp.hang || !isPostTopic(sp.loai)) notFound();
+  const { items, hasNext, page, pages } = await getPostsPage(sp.trang, null, sp.loai);
   return (
     <div className="container page">
       <h1>Tin tức &amp; hướng dẫn</h1>
+      <PostFilters topic={sp.loai} />
       {items.length === 0 ? (
-        <div className="empty card"><p>Bài viết đang được cập nhật.</p></div>
+        <div className="empty card"><p>Chưa có bài viết trong nhóm này.</p></div>
       ) : (
         <>
           <div className="project-grid">
             {items.map((p) => <PostCard key={p.slug} p={p} excerpt />)}
           </div>
-          <Pagination base="/tin-tuc" page={page} hasNext={hasNext} pages={pages} />
+          <Pagination base={sp.loai ? `/tin-tuc/?loai=${sp.loai}` : '/tin-tuc'} page={page} hasNext={hasNext} pages={pages} />
         </>
       )}
     </div>
