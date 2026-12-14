@@ -3,6 +3,7 @@ import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import Analytics from '@/components/Analytics';
 import TawkChat from '@/components/TawkChat';
+import Clarity from '@/components/Clarity';
 import { Analytics as VercelAnalytics } from '@vercel/analytics/next';
 import { SITE } from '@/lib/site';
 import { getMainMenu } from '@/lib/db';
@@ -33,6 +34,7 @@ export default async function RootLayout({ children }) {
         <Footer />
         <Analytics />
         <TawkChat />
+        <Clarity />
         <VercelAnalytics />
       </body>
     </html>
