@@ -13,7 +13,7 @@
 
 ## Kỹ thuật
 - Next.js 15 trên Vercel: project prj_uw1E1bdb4CmsaYNlQFDfg24OGfLX, team team_AZi639Ql2FUCA53YIH9uOaEN. Đẩy nhánh → bản xem trước cpstech-git-<nhánh>-cps-edc7.vercel.app (mở bằng link từ mcp__Vercel__get_access_to_vercel_url); đẩy main → web chính; build khoảng 3,5 phút. Đẩy code: `git -c push.negotiate=true push`.
-- Bash không ra mạng, chỉ git được.
+- Bash không ra mạng, chỉ git được. Proxy chặn XÓA nhánh (git push --delete, gh api 403) → nhờ anh xóa trên github.com/congcps1/cpstech/branches (gõ tên vào ô Search branches, bấm thùng rác).
 - Supabase grrgzgncwzvidwuyycdv (gói miễn phí, dùng chung idmart). has_price, search_text là cột tự sinh. Ép làm mới: `update cps_products set name=name where false`. Không xóa cache toàn web rồi quét nhiều trang một lúc (từng quá tải 1/12).
 - Ảnh SP: Blob .../cpstech/wm5/sp/v3/<slug>-<n>.webp, nhãn CPSTECH.VN góc dưới phải; đổi ảnh thì đặt tên file mới. Ảnh từ web ngoài: route tạm trên nhánh xem trước (sharp + put Blob + labels5.js từ commit 7a2a024), xong gỡ route.
 - Nhập dữ liệu lớn: hàm Supabase tạm (security definer) + route tạm, xong xóa.
@@ -46,13 +46,11 @@
 
 ## Việc còn treo
 - Chat SEO: viết seo_title/seo_description cho 3 chuyên mục mới huong-dan-su-dung, tu-van-chon-mua, kien-thuc-thiet-bi (log 621).
-- Nhánh home-title, stats-that, loc-tin-tuc đã gộp vào main → anh xóa cùng 6 nhánh tmp khi rảnh.
 - 16/12 9h13: báo anh chi phí Vercel/ngày trước–sau (đã hẹn lịch nhắc).
 - Bing Webmaster: vài ngày sau 14/12 xem cảnh báo "trang không gửi qua IndexNow" đã hết chưa (đã gửi bù 115 trang, trả 200).
 - Clarity zsu5nwpp11: anh xem tại clarity.microsoft.com.
 - Adel US3-6 (adel-us3-6-khoa-dien-tu-mau-vang-bong) chưa có ảnh → không có schema Product; nhắc chat SEO/anh bổ sung ảnh.
 - YouTube: chờ anh gửi video để up + chèn link.
-- 6 nhánh tạm up ảnh (tmp-cp-img…4, tmp-rj-img, tmp-barrier-img): anh duyệt xóa 14/12 nhưng proxy chặn xóa nhánh (git push --delete và gh api đều 403) → anh tự xóa trên github.com/congcps1/cpstech/branches.
 - Khi xong hết bộ nhà trọ: xóa nhánh tmp-combo (route /api/tmp-up + public/tmp-combo).
 - Khoảng 15–17/12: kiểm tra Merchant Center (số SP được duyệt; nếu bị hạn chế vì nhãn trên ảnh thì đề xuất bật "tự động cải thiện hình ảnh").
 
