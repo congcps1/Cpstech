@@ -117,12 +117,17 @@ export async function generateMetadata({ params }) {
   }
   if (r.type === 'postcat') {
     const c = r.pcat;
+    // Tiêu đề/mô tả lấy từ cps_post_categories.seo_title/seo_description (chat SEO viết); trống thì tạo mặc định.
+    const title = paged(titleOf(c.seo_title, c.name));
+    const description = c.seo_description || c.description || `${c.name} – bài viết từ CPSTECH, chuyên thiết bị an ninh, máy chấm công, kiểm soát ra vào.`;
+    const full = typeof title === 'object' ? title.absolute : `${title} | CPSTECH`;
     return {
       ...(sp?.loai || sp?.hang ? { robots: { index: false, follow: true } } : {}),
-      title: paged(titleOf(c.seo_title, c.name)),
-      description: c.seo_description || c.description || `${c.name} – bài viết từ CPSTECH, chuyên thiết bị an ninh, máy chấm công, kiểm soát ra vào.`,
+      title,
+      description,
       alternates: { canonical },
-      openGraph: og(canonical),
+      openGraph: og(canonical, { title: full, description }),
+      twitter: { ...tw(), title: full, description },
     };
   }
   const pg = r.page;

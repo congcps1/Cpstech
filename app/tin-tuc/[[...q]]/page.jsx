@@ -1,8 +1,8 @@
 import PostCard from '@/components/PostCard';
 import Link from 'next/link';
 import Pagination from '@/components/Pagination';
-import { getPostsPage } from '@/lib/db';
-import { STATIC_SEO, og, isPostTopic } from '@/lib/site';
+import { getPostsPage, getPostCategory } from '@/lib/db';
+import { STATIC_SEO, og, tw, isPostTopic } from '@/lib/site';
 import PostFilters from '@/components/PostFilters';
 import { parseQ } from '@/lib/qparams';
 import { notFound } from 'next/navigation';
@@ -13,11 +13,17 @@ export async function generateStaticParams() { return [{ q: [] }]; }
 export async function generateMetadata({ params }) {
   const { sp } = parseQ((await params).q);
   const n = Math.max(1, Number(sp.trang) || 1);
+  // Lấy từ cps_post_categories (slug tin-tuc); trống thì dùng STATIC_SEO.news như cũ.
+  const c = await getPostCategory('tin-tuc').catch(() => null);
+  const full = (c?.seo_title || STATIC_SEO.news.title) + (n > 1 ? ` – Trang ${n}` : '');
+  const description = c?.seo_description || STATIC_SEO.news.description;
+  const url = '/tin-tuc/' + (n > 1 ? `?trang=${n}` : '');
   return {
-    title: { absolute: STATIC_SEO.news.title + (n > 1 ? ` – Trang ${n}` : '') },
-    description: STATIC_SEO.news.description,
-    alternates: { canonical: '/tin-tuc/' + (n > 1 ? `?trang=${n}` : '') },
-    openGraph: og('/tin-tuc/' + (n > 1 ? `?trang=${n}` : '')),
+    title: { absolute: full },
+    description,
+    alternates: { canonical: url },
+    openGraph: og(url, { title: full, description }),
+    twitter: { ...tw(), title: full, description },
     ...(sp.loai || sp.hang ? { robots: { index: false, follow: true } } : {}),
   };
 }
