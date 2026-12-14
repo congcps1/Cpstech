@@ -1,4 +1,5 @@
 import { revalidatePath, revalidateTag } from 'next/cache';
+import { submitIndexNow } from '@/lib/indexnow';
 
 const SB = process.env.NEXT_PUBLIC_SUPABASE_URL;
 const KEY = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
@@ -35,9 +36,12 @@ export async function POST(req) {
   let body = {};
   try { body = await req.json(); } catch {}
   const paths = Array.isArray(body?.paths) ? body.paths.filter((p) => typeof p === 'string' && p.startsWith('/')).slice(0, 300) : [];
+  // Trang HTML vừa đăng/sửa → báo IndexNow ngay (bỏ sitemap, feed).
+  const pageUrls = paths.filter((p) => !p.includes('.')).map((p) => `https://cpstech.vn${p.endsWith('/') ? p : p + '/'}`);
   if (body?.all || !paths.length) {
     revalidatePath('/', 'layout');
-    return Response.json({ ok: true, all: true });
+    const ix = await submitIndexNow(pageUrls, 'indexnow-edit');
+    return Response.json({ ok: true, all: true, indexnow: ix });
   }
   // Làm mới cả trang (2 dạng đường dẫn, có và không có "/" cuối) và dữ liệu đệm gắn tag của trang đó.
   for (const p of paths) {
@@ -52,5 +56,6 @@ export async function POST(req) {
       revalidateTag(`c:${slug}`);
     }
   }
-  return Response.json({ ok: true, paths: paths.length });
+  const ix = await submitIndexNow(pageUrls, 'indexnow-edit');
+  return Response.json({ ok: true, paths: paths.length, indexnow: ix });
 }

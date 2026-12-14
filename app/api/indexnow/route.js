@@ -1,15 +1,15 @@
 // IndexNow: báo Bing (và các máy tìm kiếm dùng chung IndexNow) ngay khi có trang mới/sửa,
 // để trang vào chỉ mục Bing nhanh hơn. Kết quả tìm kiếm của ChatGPT và Copilot dựa nhiều vào chỉ mục Bing.
 // Không ảnh hưởng Google, không đổi trang nào.
-// Vercel Cron gọi mỗi ngày (vercel.json); gửi các trang có ngày sửa/đăng trong 26 giờ qua.
+// Vercel Cron gọi mỗi ngày (vercel.json) làm lưới an toàn; gửi các trang có ngày sửa/đăng trong 26 giờ qua.
+// Gửi ngay khi sửa/đăng: xem app/api/revalidate (database báo trang vừa đổi → gửi IndexNow luôn).
 //   ?all=1  gửi toàn bộ sitemap (dùng 1 lần sau khi lên web thật)
 //   ?dry=1  chỉ liệt kê, không gửi (để kiểm tra trên bản xem trước)
 import sitemap from '@/app/sitemap';
+import { submitIndexNow, INDEXNOW_HOST as HOST } from '@/lib/indexnow';
 
 export const dynamic = 'force-dynamic';
 
-const KEY = 'ec6409bf664891be7f30a7dd1ff730ac';
-const HOST = 'cpstech.vn';
 
 function allowed(req) {
   const secret = process.env.CRON_SECRET;
@@ -34,13 +34,7 @@ export async function GET(req) {
     ),
   ].slice(0, 10000);
 
-  if (dry || !urls.length) return Response.json({ dry, count: urls.length, urls: urls.slice(0, 50) });
-
-  const res = await fetch('https://api.indexnow.org/indexnow', {
-    method: 'POST',
-    headers: { 'content-type': 'application/json; charset=utf-8' },
-    body: JSON.stringify({ host: HOST, key: KEY, keyLocation: `https://${HOST}/${KEY}.txt`, urlList: urls }),
-  });
-  console.log('indexnow', res.status, urls.length);
-  return Response.json({ status: res.status, count: urls.length });
+  if (dry) return Response.json({ dry, count: urls.length, urls: urls.slice(0, 50) });
+  const r = await submitIndexNow(urls, all ? 'indexnow-all' : 'indexnow-cron');
+  return Response.json(r);
 }
