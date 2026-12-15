@@ -42,7 +42,7 @@
 
 /* Cảnh động trong banner (12 giây một vòng) */
 .hsc * { transform-box: fill-box; }
-@keyframes pm{0%{transform:translateX(20px);opacity:0}3%{opacity:1}16.7%,37.5%{transform:translateX(170px)}58.3%,83%{transform:translateX(548px);opacity:1}90%,100%{transform:translateX(548px);opacity:0}}
+@keyframes pm{0%{transform:translateX(20px);opacity:0}3%{opacity:1}16.7%,37.5%{transform:translateX(170px)}58.3%,83%{transform:translateX(388px);opacity:1}90%,100%{transform:translateX(388px);opacity:0}}
 @keyframes lgA{0%,16.7%,37.5%,58.3%,100%{transform:rotate(0)}4%,12%,41%,49%{transform:rotate(20deg)}8%,15%,45%,53%{transform:rotate(-20deg)}}
 @keyframes lgB{0%,16.7%,37.5%,58.3%,100%{transform:rotate(0)}4%,12%,41%,49%{transform:rotate(-20deg)}8%,15%,45%,53%{transform:rotate(20deg)}}
 @keyframes arm{0%,62%,84%,100%{transform:rotate(0)}66%,74%{transform:rotate(-80deg)}79%{transform:rotate(-55deg)}}
@@ -375,3 +375,16 @@
 .sol-ph:hover .sgo2 { border-color: #8A6508; }
 .sol-ph:hover .sgo2 span { transform: translateX(4px); }
 @media (max-width: 760px) { .sol.sol-ph { min-height: 220px; } }
+
+/* (16/12) Banner: cảnh động to, đứng bên phải, cao từ ngang dòng "Giải pháp trọn gói" xuống sàn */
+.nh-hero .box { background:
+  radial-gradient(ellipse 45% 55% at 76% 45%, rgba(63,209,176,.10), transparent 70%),
+  linear-gradient(180deg, #1A2D4F 0%, #112038 calc(100% - 134px), #24395C calc(100% - 134px), #22385A calc(100% - 132px), #15243C 100%); }
+.nh-hero .hsc { position: absolute; inset: auto; top: 64px; bottom: 118px; right: max(12px, calc(50vw - 650px)); width: auto; height: calc(100% - 182px); aspect-ratio: 480 / 318; max-width: 62%; }
+.nh-hero .shade { background: linear-gradient(90deg, rgba(15,27,45,.85) 0%, rgba(15,27,45,.55) 38%, rgba(15,27,45,0) 52%); }
+.nh-hero .txt { max-width: calc(max(24px, 50vw - 620px) + 580px); }
+@media (max-width: 760px) {
+  .nh-hero .box { background: #14233A; }
+  .nh-hero .txt { max-width: none; }
+  .nh-hero .hsc { position: relative; top: auto; bottom: auto; right: auto; width: 100%; height: auto; max-width: none; aspect-ratio: 480 / 318; order: 2; }
+}

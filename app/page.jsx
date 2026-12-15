@@ -97,7 +97,7 @@ export default async function Home() {
               <p className="rot u3">Thi công cho
                 <span className="rot-win"><span className="rot-list">{[...ROT, ROT[0]].map((w, k) => <span key={k}>{w}</span>)}</span></span>
               </p>
-              <p className="sub u4">Một khuôn mặt để chấm công và mở cửa, một vòng đeo tay để mở tủ đồ. Khảo sát, thiết kế, lắp đặt và bảo hành tận nơi trên toàn quốc.</p>
+              <p className="sub u4">Bạn có yêu cầu, chúng tôi sẽ lên phương án nhanh chóng – hiệu quả nhất. Khảo sát, thiết kế, lắp đặt và bảo hành tận nơi trên toàn quốc.</p>
               <div className="cta u5">
                 <a href="#tu-van" className="pill pill-gold">Đặt lịch khảo sát</a>
                 <a href={`tel:${SITE.hotlineTel}`} className="pill pill-line">Hotline {SITE.hotline}</a>
