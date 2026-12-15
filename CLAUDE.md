@@ -1,4 +1,4 @@
-# CHAT CODE CPSTECH (cpstech.vn) – bàn giao, cập nhật 15/12/2026 18h45 (chat mới mở từ đây)
+# CHAT CODE CPSTECH (cpstech.vn) – bàn giao, cập nhật 16/12/2026 03h50 (chat mới mở từ đây)
 
 ## Quy tắc
 - Gọi "anh", xưng "em", trả lời tiếng Việt, ngắn, thẳng. Thấy vấn đề tự báo kèm cách sửa.
@@ -45,7 +45,12 @@
 - app/page.jsx + app/home.css (mọi lớp trong .nhome). Banner: components/home/art.js HERO_SVG (cảnh động CSS) + HERO_BG (nền sóng #0A0840). Khối: giải pháp (6 thẻ ảnh) → FlowSection (#tu-van, form báo giá → cps_contact_requests) → nhóm hàng TILES (ảnh anh chọn) + SP bán chạy + Máy chấm công khuôn mặt (giữ link nội bộ cũ) → WhyBand → công trình → Kiến thức (tư vấn chọn mua + 3 bài mới nhất) → FAQ.
 - 6 trang /giai-phap/<slug>/ từ lib/solutions.js (title dạng "Giải pháp [x] cho [công trình]"; KHÔNG dùng chữ "trọn gói", KHÔNG đặt title trùng từ khóa danh mục đang có hạng).
 - Header: bỏ thanh trên cùng, tìm kiếm thành icon, nút hotline + "Yêu cầu báo giá" (/#tu-van); menu bỏ Dịch vụ, Giới thiệu (còn ở chân trang). Điện thoại: thanh .mbar dưới cùng (Giải pháp, Zalo, Báo giá, Gọi). Chân trang + khối tối trang chủ màu #0A0840.
-- Trước khi lên: rà 868 URL sitemap cũ đều còn, trang chủ giữ đủ link nội bộ cũ; trang chủ GSC chỉ có từ khóa thương hiệu.
+- Trước khi lên: rà 868 URL sitemap cũ đều còn, trang chủ giữ đủ link nội bộ cũ; trang chủ GSC chỉ có từ khóa thương hiệu. Sau khi lên: 874/874 URL trả 200.
+- Banner: KHÔNG dùng filter blur (feGaussianBlur) trong SVG động – làm điện thoại giật (sửa 16/12, commit e1d6f82: vầng sáng = radialGradient #hglow; .hsc/.hbg translateZ(0); tắt nhấp nháy nền trên mobile).
+- Người trong cảnh: quét mặt → cửa mở → quẹt tủ 04 (cánh tủ có số 04) → đi thẳng qua trước tủ ra khỏi khung. Máy tính: .hsc right 82px (mép tủ cách nút Zalo ~15px). Chữ trên H1: "Giải pháp theo công trình" (đứng thẳng).
+- Ô nhóm hàng (TILES, app/page.jsx): [danh mục, tên, ảnh anh chọn]: UA300 ZKTeco, AI07F, Kiểm soát thang máy (EC10) thay Máy chấm công thẻ từ, bộ SF200, cổng xoay, Solity GP-6000BK, khóa khách sạn, EMP118. Ẩn số SP khi <5. Máy tính 8 ô 1 hàng, điện thoại 2 cột.
+- WhyBand Đổi trả: chỉ ghi "Hàng lỗi hoặc giao nhầm mẫu được đổi miễn phí." (anh bỏ câu hoàn 85% ở trang chủ; trang chính sách + Merchant Center vẫn giữ 85%).
+- Theo dõi GSC 2 tuần sau 16/12 (nhóm khóa tủ locker, trang chủ thương hiệu, 6 trang /giai-phap/ đã được lập chỉ mục chưa).
 
 ## Chi phí Vercel (giảm 13/12, anh duyệt)
 - Cache trang + fetch Supabase 1 ngày (86400). Làm mới khi sửa: trigger DB theo dòng → bảng cps_revalidate_queue → pg_cron `cps-flush-revalidate` mỗi phút POST /api/revalidate/ {paths} (sửa danh mục/redirect/thêm-ẩn SP → {all:true}). KHÔNG đổi lại thành revalidatePath('/', 'layout') mỗi lần sửa.
@@ -58,7 +63,7 @@
 - Ảnh dựng bằng canvas trong trình duyệt trên trang nhánh xem trước + route tạm POST /api/tmp-up (lưu Blob), ảnh gá/exit để ở public/tmp-combo/ của nhánh tmp-combo. Xong gỡ.
 
 ## Việc còn treo
-- Nhánh: chỉ còn main + tmp-combo (15/12 đã dọn 43 nhánh cũ). Xóa nhánh: git/gh bị proxy chặn → dùng trình duyệt tích hợp (đã đăng nhập GitHub congcps1) tại github.com/congcps1/cpstech/branches/all, nút "Delete branch"; chỉ xóa nhánh đã gộp (gh api compare main...<nhánh> ahead_by=0) và phải được anh đồng ý (auto mode chặn nếu chưa hỏi).
+- Nhánh: main + tmp-combo + banner-muot (đã gộp vào main, chờ anh đồng ý thì xóa). 16/12 đã xóa trang-chu-giai-phap, trang-chu-giai-phap-v2. Xóa nhánh: git/gh bị proxy chặn → dùng trình duyệt tích hợp (đã đăng nhập GitHub congcps1) tại github.com/congcps1/cpstech/branches/all, nút "Delete branch"; chỉ xóa nhánh đã gộp (gh api compare main...<nhánh> ahead_by=0) và phải được anh đồng ý (auto mode chặn nếu chưa hỏi).
 - Mỗi lần đẩy nhánh preview: xem kết quả kiểm tra SEO tự động (gh api .../actions/runs) trước khi xin anh duyệt merge.
 - 16/12 9h13: báo anh chi phí Vercel/ngày trước–sau (đã hẹn lịch nhắc).
 - Bing Webmaster: vài ngày sau 14/12 xem cảnh báo "trang không gửi qua IndexNow" đã hết chưa (đã gửi bù 115 trang, trả 200).
