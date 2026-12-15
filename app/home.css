@@ -312,3 +312,23 @@
 @media (max-width: 560px) { .nh-best .product-grid > :nth-child(n+5) { display: none; } }
 @media (max-width: 1000px) { .tgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 760px) { .tgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; } .tile { padding: 12px 12px 16px; } .tile b { font-size: 15px; } }
+
+/* (16/12) Ô giải pháp đẹp hơn: số mờ ở góc, icon to, tiêu đề cao bằng nhau, rê chuột chuyển nền tối */
+.nh-sol { padding: 88px 0 32px; }
+.solrow { gap: 16px; }
+.sol { position: relative; overflow: hidden; padding: 26px 20px 22px; border: 1px solid #ECE8DE; border-radius: 22px; gap: 8px; transition: background .35s ease, color .35s ease, transform .35s ease, box-shadow .35s ease, border-color .35s ease; }
+.sol .snum { position: absolute; top: 10px; right: 16px; font-size: 44px; font-weight: 800; line-height: 1; color: #F1ECDF; transition: color .35s ease; }
+.sol .ici { position: relative; width: 58px; height: 58px; border-radius: 16px; background: #0F1B2D; margin-bottom: 10px; transition: background .35s ease; }
+.sol .ici svg { stroke: #E8B931; width: 28px; height: 28px; }
+.sol b { position: relative; font-size: 17px; min-height: 2.6em; display: flex; align-items: flex-end; }
+.sol .sd { position: relative; min-height: 2.9em; transition: color .35s ease; }
+.sol .sgo { margin-top: auto; padding-top: 10px; display: flex; align-items: center; justify-content: space-between; font-size: 13px; font-weight: 700; color: #8A6508; border-top: 1px solid #F1ECDF; transition: color .35s ease, border-color .35s ease; }
+.sol .sar { width: 30px; height: 30px; border-radius: 50%; background: #FBF1D3; color: #8A6508; display: grid; place-items: center; font-size: 15px; transition: transform .35s ease, background .35s ease, color .35s ease; }
+.sol:hover { background: #0F1B2D; color: #fff; border-color: #0F1B2D; transform: translateY(-6px); box-shadow: 0 24px 48px rgba(15,27,45,.18); }
+.sol:hover .snum { color: rgba(255,255,255,.08); }
+.sol:hover .ici { background: #E8B931; }
+.sol:hover .ici svg { stroke: #0F1B2D; }
+.sol:hover .sd { color: #B9C4D3; }
+.sol:hover .sgo { color: #E8B931; border-color: rgba(255,255,255,.12); }
+.sol:hover .sar { background: #E8B931; color: #0F1B2D; transform: translateX(4px); }
+@media (max-width: 760px) { .sol b { min-height: 0; } .sol .sd { min-height: 0; } }

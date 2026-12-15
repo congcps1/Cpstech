@@ -130,7 +130,9 @@ export default async function Home() {
           <div className="solrow">
             {SOLS.map(([t, d, u], k) => (
               <Link key={t} href={u} className="sol lift">
-                {svg(SOL_ICONS[k], 'ici')}<b>{t}</b><span className="sd">{d}</span><span className="sx">Xem giải pháp →</span>
+                <span className="snum" aria-hidden="true">{String(k + 1).padStart(2, '0')}</span>
+                {svg(SOL_ICONS[k], 'ici')}<b>{t}</b><span className="sd">{d}</span>
+                <span className="sgo"><span>Xem giải pháp</span><span className="sar" aria-hidden="true">→</span></span>
               </Link>
             ))}
           </div>
