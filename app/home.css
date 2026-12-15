@@ -482,3 +482,9 @@
   .nh-tiles .tile b { margin-top: 0; font-size: 13px; }
   .nh-tiles .tile .sd { display: none; }
 }
+/* 16/12: banner mượt hơn trên điện thoại – bỏ hiệu ứng mờ (blur) khỏi hình động, tách hình động thành lớp riêng để không vẽ lại cả banner mỗi khung hình */
+.nh-hero .hsc { transform: translateZ(0); contain: layout paint; }
+.nh-hero .hbg { transform: translateZ(0); }
+@media (max-width: 760px) {
+  .nh-hero .hbg * { animation: none !important; }
+}
