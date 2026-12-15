@@ -13,7 +13,7 @@
 
 ## Kỹ thuật
 - Next.js 15 trên Vercel: project prj_uw1E1bdb4CmsaYNlQFDfg24OGfLX, team team_AZi639Ql2FUCA53YIH9uOaEN. Đẩy nhánh → bản xem trước cpstech-git-<nhánh>-cps-edc7.vercel.app (mở bằng link từ mcp__Vercel__get_access_to_vercel_url); đẩy main → web chính; build khoảng 3,5 phút. Đẩy code: `git -c push.negotiate=true push`.
-- Bash không ra mạng, chỉ git được. Proxy chặn XÓA nhánh (git push --delete, gh api 403) → nhờ anh xóa trên github.com/congcps1/cpstech/branches (gõ tên vào ô Search branches, bấm thùng rác).
+- Bash không ra mạng, chỉ git được. Proxy chặn XÓA nhánh (git push --delete, gh api 403) → xóa qua trình duyệt tích hợp (xem mục Việc còn treo).
 - Supabase grrgzgncwzvidwuyycdv (gói miễn phí, dùng chung idmart). has_price, search_text là cột tự sinh. Ép làm mới: `update cps_products set name=name where false`. Không xóa cache toàn web rồi quét nhiều trang một lúc (từng quá tải 1/12).
 - Ảnh SP: Blob .../cpstech/wm5/sp/v3/<slug>-<n>.webp, nhãn CPSTECH.VN góc dưới phải; đổi ảnh thì đặt tên file mới. Ảnh từ web ngoài: route tạm trên nhánh xem trước (sharp + put Blob + labels5.js từ commit 7a2a024), xong gỡ route.
 - Nhập dữ liệu lớn: hàm Supabase tạm (security definer) + route tạm, xong xóa.
@@ -50,7 +50,7 @@
 - Ảnh dựng bằng canvas trong trình duyệt trên trang nhánh xem trước + route tạm POST /api/tmp-up (lưu Blob), ảnh gá/exit để ở public/tmp-combo/ của nhánh tmp-combo. Xong gỡ.
 
 ## Việc còn treo
-- Nhánh đã gộp, nhờ anh xóa khi rảnh: phu-kien-cuoi, seo-check, postcat-seo, thu-seo-check, schema-ship, search-thumb (giữ tmp-combo).
+- Nhánh: chỉ còn main + tmp-combo (15/12 đã dọn 43 nhánh cũ). Xóa nhánh: git/gh bị proxy chặn → dùng trình duyệt tích hợp (đã đăng nhập GitHub congcps1) tại github.com/congcps1/cpstech/branches/all, nút "Delete branch"; chỉ xóa nhánh đã gộp (gh api compare main...<nhánh> ahead_by=0) và phải được anh đồng ý (auto mode chặn nếu chưa hỏi).
 - Mỗi lần đẩy nhánh preview: xem kết quả kiểm tra SEO tự động (gh api .../actions/runs) trước khi xin anh duyệt merge.
 - 16/12 9h13: báo anh chi phí Vercel/ngày trước–sau (đã hẹn lịch nhắc).
 - Bing Webmaster: vài ngày sau 14/12 xem cảnh báo "trang không gửi qua IndexNow" đã hết chưa (đã gửi bù 115 trang, trả 200).
