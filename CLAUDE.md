@@ -1,4 +1,4 @@
-# CHAT CODE CPSTECH (cpstech.vn) – bàn giao, cập nhật 15/12/2026
+# CHAT CODE CPSTECH (cpstech.vn) – bàn giao, cập nhật 15/12/2026 18h45 (chat mới mở từ đây)
 
 ## Quy tắc
 - Gọi "anh", xưng "em", trả lời tiếng Việt, ngắn, thẳng. Thấy vấn đề tự báo kèm cách sửa.
@@ -49,6 +49,8 @@
 - Ảnh dựng bằng canvas trong trình duyệt trên trang nhánh xem trước + route tạm POST /api/tmp-up (lưu Blob), ảnh gá/exit để ở public/tmp-combo/ của nhánh tmp-combo. Xong gỡ.
 
 ## Việc còn treo
+- Nhánh đã gộp, nhờ anh xóa khi rảnh: phu-kien-cuoi, seo-check, postcat-seo, thu-seo-check (giữ tmp-combo).
+- Mỗi lần đẩy nhánh preview: xem kết quả kiểm tra SEO tự động (gh api .../actions/runs) trước khi xin anh duyệt merge.
 - 16/12 9h13: báo anh chi phí Vercel/ngày trước–sau (đã hẹn lịch nhắc).
 - Bing Webmaster: vài ngày sau 14/12 xem cảnh báo "trang không gửi qua IndexNow" đã hết chưa (đã gửi bù 115 trang, trả 200).
 - Clarity zsu5nwpp11: anh xem tại clarity.microsoft.com.
