@@ -1,13 +1,13 @@
 import Link from 'next/link';
 import Image from 'next/image';
 import ProductCard from '@/components/ProductCard';
-import { getFeaturedProducts, getLatestPosts, getCategoryShowcase, getRandomLockers, getPostsPage, getHomeCategoryTiles } from '@/lib/db';
+import { getFeaturedProducts, getLatestPosts, getRandomLockers, getPostsPage, getHomeCategoryTiles } from '@/lib/db';
 import { SITE, STATIC_SEO, og, href } from '@/lib/site';
 import JsonLd from '@/components/JsonLd';
 import { organization, website } from '@/lib/schema';
 import HomeReveal from '@/components/home/HomeReveal';
 import QuoteForm from '@/components/home/QuoteForm';
-import { HERO_SVG, SOL_ICONS, DEV_ART } from '@/components/home/art';
+import { HERO_SVG, SOL_ICONS } from '@/components/home/art';
 import './home.css';
 
 export const revalidate = 86400;
@@ -29,14 +29,6 @@ const SOLS = [
   ['Nhà máy, KCN', 'Chấm công ca đông người', '/may-cham-cong-bang-khuon-mat/'],
   ['Khách sạn, homestay', 'Khóa thẻ phòng, thang máy', '/khoa-khach-san/'],
   ['Cửa kính, showroom', 'Khóa cửa kính, thả chốt', '/khoa-cua-kinh/'],
-];
-
-const GROUPS = [
-  ['Máy chấm công', 'ZKTeco, Ronald Jack, Wise Eye, Suprema', '/may-cham-cong/'],
-  ['Kiểm soát ra vào', 'Suprema, ZKTeco, Soyal, Virdi', '/he-thong-thiet-bi-kiem-soat-ra-vao/'],
-  ['Khóa thông minh', 'Khóa vân tay, khuôn mặt, cửa kính, khách sạn', '/khoa-dien-tu-thong-minh/'],
-  ['Cổng xoay', 'Tripod, flap barrier, swing barrier', '/kiem-soat-an-ninh-cong/'],
-  ['Khóa tủ locker', 'Thẻ từ, mã số, vòng đeo tay', '/khoa-tu-ca-nhan-locker-thong-minh/'],
 ];
 
 const STEPS = [
@@ -87,11 +79,10 @@ function Proj({ p, main }) {
 }
 
 export default async function Home() {
-  const [featuredAll, lockers, projects, faceTA, guides, latest, tiles] = await Promise.all([
+  const [featuredAll, lockers, projects, guides, latest, tiles] = await Promise.all([
     getFeaturedProducts(8),
     getRandomLockers(4),
     getPostsPage(1, 'cong-trinh-da-thi-cong').then((r) => r.items.slice(0, 3)),
-    getCategoryShowcase('may-cham-cong-bang-khuon-mat', 4, ['suprema']),
     getPostsPage(1, 'tu-van-chon-mua').then((r) => r.items.slice(0, 3)),
     getLatestPosts(3, 'cong-trinh-da-thi-cong'),
     getHomeCategoryTiles(TILES.map((t) => t[0])),
@@ -99,8 +90,6 @@ export default async function Home() {
   const posts = guides.length >= 3 ? guides : latest;
   const lockerSlugs = new Set(lockers.map((p) => p.slug));
   const featured = [...lockers, ...featuredAll.filter((p) => !lockerSlugs.has(p.slug))].slice(0, 8);
-  const seen = new Set(featured.map((p) => p.slug));
-  const best = [...featured, ...faceTA.filter((p) => !seen.has(p.slug))];
 
   return (
     <div className="nhome">
@@ -166,45 +155,32 @@ export default async function Home() {
         </div>
       </section>
 
-      {/* 4. Nhóm sản phẩm chính hãng */}
-      <section className="nh-prod">
-        <div className="wrap">
-          <div className="head-row rv">
-            <div><p className="t1 serif">Thiết bị chính hãng</p><h2 className="big">Nhóm sản phẩm chính</h2></div>
-            <span className="sd">ZKTeco · Ronald Jack · Suprema · Soyal · Virdi · Wise Eye</span>
-          </div>
-          <div className="prow">
-            {GROUPS.map(([n, b, u], k) => (
-              <Link key={n} href={u} className="pcard lift rv">
-                <span dangerouslySetInnerHTML={{ __html: DEV_ART[k] }} style={{ display: 'contents' }} />
-                <b>{n}</b><span className="sd">{b}</span><span className="sx">Xem sản phẩm →</span>
-              </Link>
-            ))}
-          </div>
-          {featured.length > 0 && (
-            <div className="nh-best rv">
-              <div className="head-row" style={{ marginBottom: 16 }}><h3 style={{ margin: 0 }}>Sản phẩm bán chạy</h3><Link href="/khoa-tu-ca-nhan-locker-thong-minh/">Xem khóa tủ locker →</Link></div>
-              <div className="product-grid">{best.map((p) => <ProductCard key={p.slug} p={p} />)}</div>
-            </div>
-          )}
-        </div>
-      </section>
-
-      {/* 5. Đã biết cần mua gì: vào thẳng nhóm hàng */}
+      {/* 4. Đã biết cần mua gì: vào thẳng nhóm hàng (thay khối Nhóm sản phẩm chính) + Sản phẩm bán chạy 2 hàng */}
       <section className="nh-tiles">
         <div className="wrap">
-          <h2 className="big rv" style={{ marginBottom: 24 }}>Đã biết cần mua gì? Vào thẳng nhóm hàng</h2>
+          <div className="head-row rv">
+            <div><p className="t1 serif">Thiết bị chính hãng</p><h2 className="big">Đã biết cần mua gì? Vào thẳng nhóm hàng</h2></div>
+            <span className="sd">ZKTeco · Ronald Jack · Suprema · Soyal · Virdi · Wise Eye</span>
+          </div>
           <div className="tgrid">
             {TILES.map(([slug, name], k) => {
               const t = tiles[k] || {};
               return (
                 <Link key={slug} href={`/${slug}/`} className="tile rv">
-                  <span className="timg">{t.image && <Image src={t.image} alt={name} width={128} height={128} sizes="64px" />}</span>
-                  <span><b>{name}</b>{t.total > 0 && <span className="sd" style={{ display: 'block', fontSize: 14 }}>{t.total} sản phẩm</span>}</span>
+                  <span className="timg">{t.image && <Image src={t.image} alt={name} width={256} height={256} sizes="(max-width: 760px) 40vw, 256px" />}</span>
+                  <b>{name}</b>
+                  {t.total > 0 && <span className="sd">{t.total} sản phẩm</span>}
+                  <span className="sx">Xem nhóm hàng →</span>
                 </Link>
               );
             })}
           </div>
+          {featured.length > 0 && (
+            <div className="nh-best rv">
+              <div className="head-row" style={{ marginBottom: 16 }}><h3 style={{ margin: 0 }}>Sản phẩm bán chạy</h3><Link href="/khoa-tu-ca-nhan-locker-thong-minh/">Xem khóa tủ locker →</Link></div>
+              <div className="product-grid">{featured.map((p) => <ProductCard key={p.slug} p={p} />)}</div>
+            </div>
+          )}
         </div>
       </section>
 

@@ -297,3 +297,18 @@
 @media (max-width: 760px) {
   .nh-flow ol::before { left: 23px; top: 24px; bottom: 24px; }
 }
+
+/* (16/12) Ô nhóm hàng to hơn, dạng thẻ dọc; Sản phẩm bán chạy chỉ 2 hàng */
+.nh-tiles { padding: 72px 0 40px; }
+.nh-tiles .t1 { margin: 0; font-size: 26px; color: #8A6508; }
+.tgrid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 22px; }
+.tile { flex-direction: column; align-items: flex-start; gap: 6px; padding: 18px 18px 22px; border-radius: 20px; }
+.tile .timg { flex: none; width: 100%; height: auto; aspect-ratio: 4 / 3; border-radius: 14px; background: #F4F5F7; }
+.tile .timg img { width: 80%; height: 80%; object-fit: contain; }
+.tile b { font-size: 19px; margin-top: 8px; }
+.tile .sx { margin-top: 4px; }
+.nh-best { margin-top: 48px; }
+@media (max-width: 1024px) { .nh-best .product-grid > :nth-child(n+7) { display: none; } }
+@media (max-width: 560px) { .nh-best .product-grid > :nth-child(n+5) { display: none; } }
+@media (max-width: 1000px) { .tgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 760px) { .tgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; } .tile { padding: 12px 12px 16px; } .tile b { font-size: 15px; } }
