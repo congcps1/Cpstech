@@ -408,3 +408,21 @@
   .hfeat span { font-size: 12.5px; color: #B9C4D3; }
   .nh-hero .tick { display: none; }
 }
+
+/* (16/12) Điện thoại gọn như ecobamboo: hình động trên, 1 khung chữ ngắn dưới; giải pháp hiện đủ 6 ô (2 cột) */
+@media (max-width: 760px) {
+  .nh-hero .box { border-radius: 0; }
+  .nh-hero .hsc { margin-top: 8px; }
+  .nh-hero .txt { padding: 6px 20px 0; }
+  .nh-hero .rot, .nh-hero .sub { display: none; }
+  .nh-hero .lead1 { font-size: 24px; }
+  .nh-hero h1 { font-size: 25px; margin: 2px 0 16px; }
+  .hfeat { margin: 4px 20px 20px; }
+  .solrow { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; overflow: visible; padding-bottom: 0; }
+  .sol.sol-ph { flex: none; min-height: 168px; padding: 16px 14px 14px; gap: 6px; border-radius: 16px; }
+  .sol-ph b { font-size: 15px; line-height: 1.3; }
+  .sol-ph .sd { font-size: 12.5px; line-height: 1.45; }
+  .sol-ph .sgo2 { font-size: 12.5px; padding-bottom: 4px; }
+  .nh-sol { padding: 48px 0 16px; }
+  .nh-sol h2 { font-size: 24px !important; margin-bottom: 20px !important; }
+}
