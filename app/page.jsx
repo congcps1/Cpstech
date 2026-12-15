@@ -35,15 +35,16 @@ const SOLS = [
 ];
 
 
+// [danh mục, tên, ảnh đại diện anh chọn (16/12)]
 const TILES = [
-  ['may-cham-cong-bang-van-tay', 'Máy chấm công vân tay'],
-  ['may-cham-cong-bang-khuon-mat', 'Máy chấm công khuôn mặt'],
-  ['may-cham-cong-bang-the', 'Máy chấm công thẻ từ'],
-  ['kiem-soat-cua-ra-vao', 'Kiểm soát cửa ra vào'],
+  ['may-cham-cong-bang-van-tay', 'Máy chấm công vân tay', 'https://4hahhr1qlrehla11.public.blob.vercel-storage.com/cpstech/wm5/sp/v2/may-cham-cong-van-tay-zkteco-ua300-1.webp'],
+  ['may-cham-cong-bang-khuon-mat', 'Máy chấm công khuôn mặt', 'https://4hahhr1qlrehla11.public.blob.vercel-storage.com/cpstech/wm5/sp/v3/may-cham-cong-khuon-mat-van-tay-ronald-jack-ai07f-1.webp'],
+  ['kiem-soat-thang-may', 'Kiểm soát thang máy', 'https://4hahhr1qlrehla11.public.blob.vercel-storage.com/cpstech/wm5/2017/06/bo-dieu-khien-thang-may-zkteco-ec10_733.webp'],
+  ['kiem-soat-cua-ra-vao', 'Kiểm soát cửa ra vào', 'https://4hahhr1qlrehla11.public.blob.vercel-storage.com/cpstech/wm5/sp/v3/bo-kiem-soat-cua-nha-tro-sf200-1.webp'],
   ['kiem-soat-an-ninh-cong', 'Cổng xoay, barrier'],
-  ['khoa-cua-bang-van-tay', 'Khóa cửa vân tay'],
+  ['khoa-cua-bang-van-tay', 'Khóa cửa vân tay', '/san-pham/solity/khoa-dien-tu-solity-gp-6000bk-1.webp'],
   ['khoa-khach-san', 'Khóa khách sạn'],
-  ['khoa-tu-ca-nhan-locker-thong-minh', 'Khóa tủ locker'],
+  ['khoa-tu-ca-nhan-locker-thong-minh', 'Khóa tủ locker', 'https://4hahhr1qlrehla11.public.blob.vercel-storage.com/cpstech/wm5/yorfan/khoa-tu-do-ma-so-the-tu-uni-emp118-1.webp'],
 ];
 
 const FAQ = [
@@ -149,13 +150,13 @@ export default async function Home() {
             <span className="sd">ZKTeco · Ronald Jack · Suprema · Soyal · Virdi · Wise Eye</span>
           </div>
           <div className="tgrid">
-            {TILES.map(([slug, name], k) => {
+            {TILES.map(([slug, name, pic], k) => {
               const t = tiles[k] || {};
               return (
                 <Link key={slug} href={`/${slug}/`} className="tile rv">
-                  <span className="timg">{t.image && <Image src={t.image} alt={name} width={256} height={256} sizes="(max-width: 760px) 40vw, 256px" />}</span>
+                  <span className="timg">{(pic || t.image) && <Image src={pic || t.image} alt={name} width={256} height={256} sizes="(max-width: 760px) 40vw, 256px" />}</span>
                   <b>{name}</b>
-                  {t.total > 0 && <span className="sd">{t.total} sản phẩm</span>}
+                  {t.total >= 5 && <span className="sd">{t.total} sản phẩm</span>}
                   <span className="sx">Xem nhóm hàng →</span>
                 </Link>
               );
