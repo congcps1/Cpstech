@@ -3,7 +3,7 @@ import Image from 'next/image';
 import { formatVND, href } from '@/lib/site';
 
 export default function ProductCard({ p }) {
-  const hasSale = p.sale_price && p.price && p.sale_price < p.price;
+  const hasSale = !p.discontinued && p.sale_price && p.price && p.sale_price < p.price;
   const pct = hasSale ? Math.round((1 - p.sale_price / p.price) * 100) : 0;
   return (
     <Link href={href(p.slug)} className="card product-card">
@@ -19,7 +19,9 @@ export default function ProductCard({ p }) {
         {p.brand && <span className="brand">{p.brand}</span>}
         <h3>{p.name}</h3>
         <div className="price">
-          {p.sale_price || p.price ? (
+          {p.discontinued ? (
+            <span className="muted" style={{ fontSize: 14 }}>Ngừng kinh doanh</span>
+          ) : p.sale_price || p.price ? (
             <>
               <strong>{formatVND(p.sale_price || p.price)}</strong>
               {hasSale && <del>{formatVND(p.price)}</del>}
