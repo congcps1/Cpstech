@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import Image from 'next/image';
 import ProductCard from '@/components/ProductCard';
-import { getFeaturedProducts, getLatestPosts, getRandomLockers, getPostsPage, getHomeCategoryTiles } from '@/lib/db';
+import { getCategoryShowcase, getFeaturedProducts, getLatestPosts, getRandomLockers, getPostsPage, getHomeCategoryTiles } from '@/lib/db';
 import { SITE, STATIC_SEO, og, href } from '@/lib/site';
 import JsonLd from '@/components/JsonLd';
 import { organization, website } from '@/lib/schema';
@@ -67,15 +67,18 @@ function Proj({ p, main }) {
 }
 
 export default async function Home() {
-  const [featuredAll, lockers, projects, guides, latest, tiles] = await Promise.all([
+  const [featuredAll, lockers, projects, guides, latest, tiles, faceTA] = await Promise.all([
     getFeaturedProducts(8),
     getRandomLockers(4),
     getPostsPage(1, 'cong-trinh-da-thi-cong').then((r) => r.items.slice(0, 3)),
     getPostsPage(1, 'tu-van-chon-mua').then((r) => r.items.slice(0, 3)),
     getLatestPosts(3, 'cong-trinh-da-thi-cong'),
     getHomeCategoryTiles(TILES.map((t) => t[0])),
+    getCategoryShowcase('may-cham-cong-bang-khuon-mat', 8, ['suprema']), // giữ như trang chủ cũ: 8 máy chấm công khuôn mặt (link nội bộ tới SP)
   ]);
-  const posts = guides.length >= 3 ? guides : latest;
+  // Giữ đủ bài trang chủ cũ đang trỏ tới (3 bài mới nhất) + bài tư vấn chọn mua, không trùng
+  const seen = new Set();
+  const posts = [...guides, ...latest].filter((p) => !seen.has(p.slug) && seen.add(p.slug)).slice(0, 6);
   const lockerSlugs = new Set(lockers.map((p) => p.slug));
   const featured = [...lockers, ...featuredAll.filter((p) => !lockerSlugs.has(p.slug))].slice(0, 8);
 
@@ -162,6 +165,12 @@ export default async function Home() {
             <div className="nh-best rv">
               <div className="head-row" style={{ marginBottom: 16 }}><h3 style={{ margin: 0 }}>Sản phẩm bán chạy</h3><Link href="/khoa-tu-ca-nhan-locker-thong-minh/">Xem khóa tủ locker →</Link></div>
               <div className="product-grid">{featured.map((p) => <ProductCard key={p.slug} p={p} />)}</div>
+            </div>
+          )}
+          {faceTA.length > 0 && (
+            <div className="nh-best rv">
+              <div className="head-row" style={{ marginBottom: 16 }}><h2 style={{ margin: 0, fontSize: 20 }}>Máy chấm công khuôn mặt</h2><Link href="/may-cham-cong-bang-khuon-mat/">Xem tất cả →</Link></div>
+              <div className="product-grid">{faceTA.map((p) => <ProductCard key={p.slug} p={p} />)}</div>
             </div>
           )}
         </div>
