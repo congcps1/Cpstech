@@ -36,7 +36,7 @@ export default async function SolutionPage({ params }) {
   const slugs = s.groups.map((g) => g[0]);
   const [tiles, lists] = await Promise.all([
     getHomeCategoryTiles(slugs),
-    Promise.all(slugs.map((c) => getCategoryShowcase(c, 8))),
+    Promise.all(slugs.map((c) => getCategoryShowcase(c, 8, s.exclude || []))),
   ]);
   // Sản phẩm liên quan: lấy xen kẽ từng nhóm, tối đa 8, không trùng
   const seen = new Set();
