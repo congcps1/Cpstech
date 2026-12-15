@@ -388,3 +388,23 @@
   .nh-hero .txt { max-width: none; }
   .nh-hero .hsc { position: relative; top: auto; bottom: auto; right: auto; width: 100%; height: auto; max-width: none; aspect-ratio: 480 / 318; order: 2; }
 }
+
+/* (16/12) Banner trên điện thoại kiểu ecobamboo: hình trước, chữ sau, 4 ưu điểm 2 cột, nút gọn */
+.hfeat { display: none; }
+@media (max-width: 760px) {
+  .nh-hero .hsc { order: 0; }
+  .nh-hero .txt { order: 1; padding: 18px 20px 6px; }
+  .nh-hero .lead1 { font-size: 22px; }
+  .nh-hero h1 { font-size: 27px; line-height: 1.2; margin: 4px 0 12px; }
+  .nh-hero .rot { font-size: 15px; margin-bottom: 10px; }
+  .nh-hero .rot-win { font-size: 18px; }
+  .nh-hero .sub { font-size: 15px; margin-bottom: 18px; }
+  .nh-hero .cta { flex-wrap: nowrap; gap: 10px; }
+  .nh-hero .cta .pill { flex: 1 1 0; text-align: center; padding: 13px 10px; font-size: 14px; white-space: nowrap; }
+  .hfeat { order: 2; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 14px; list-style: none; margin: 14px 20px 22px; padding: 18px 0 0; border-top: 1px solid rgba(255,255,255,.14); }
+  .hfeat li { position: relative; padding-left: 20px; display: flex; flex-direction: column; gap: 2px; }
+  .hfeat li::before { content: ''; position: absolute; left: 0; top: 6px; width: 10px; height: 10px; border-radius: 50%; border: 2px solid #E8B931; }
+  .hfeat b { font-size: 14px; color: #fff; line-height: 1.3; }
+  .hfeat span { font-size: 12.5px; color: #B9C4D3; }
+  .nh-hero .tick { display: none; }
+}

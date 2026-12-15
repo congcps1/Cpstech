@@ -43,6 +43,13 @@ export default function Footer() {
         <span>© {new Date().getFullYear()} CPSTECH – {SITE.company}</span>
         <span>{SITE.payment}</span>
       </div>
+      {/* Thanh liên hệ cố định cuối màn hình điện thoại (16/12, kiểu ecobamboo); thay nút tròn Zalo/Gọi trên điện thoại */}
+      <nav className="mbar" aria-label="Liên hệ nhanh">
+        <Link href="/#giai-phap" className="mbar-i"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5" /><rect x="14" y="3" width="7" height="7" rx="1.5" /><rect x="3" y="14" width="7" height="7" rx="1.5" /><rect x="14" y="14" width="7" height="7" rx="1.5" /></svg>Giải pháp</Link>
+        <a href={SITE.zalo} target="_blank" rel="noopener" className="mbar-i float-bar"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1.1-4.6A8 8 0 1 1 21 12z" /></svg>Zalo</a>
+        <Link href="/#tu-van" className="mbar-i"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2" /><path d="M9 8h6M9 12h6M9 16h3" /></svg>Báo giá</Link>
+        <a href={`tel:${SITE.hotlineTel}`} className="mbar-i mbar-hot float-bar"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z" /></svg>Gọi tư vấn</a>
+      </nav>
       <div className="float-contact">
         <a href={SITE.zalo} target="_blank" rel="noopener" className="float-btn zalo">Zalo</a>
         <a href={`tel:${SITE.hotlineTel}`} className="float-btn call">Gọi</a>

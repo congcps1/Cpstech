@@ -27,7 +27,7 @@ export default function TawkChat() {
       window.Tawk_API.customStyle = {
         visibility: {
           desktop: { position: 'br', xOffset: 11, yOffset: 12 },
-          mobile: { position: 'br', xOffset: 3, yOffset: 8 },
+          mobile: { position: 'br', xOffset: 3, yOffset: 78 }, // nằm trên thanh liên hệ cuối màn hình điện thoại
         },
       };
       window.Tawk_LoadStart = new Date();

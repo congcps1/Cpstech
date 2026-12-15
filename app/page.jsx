@@ -103,6 +103,12 @@ export default async function Home() {
                 <a href={`tel:${SITE.hotlineTel}`} className="pill pill-line">Hotline {SITE.hotline}</a>
               </div>
             </div>
+            <ul className="hfeat">
+              <li><b>Hơn 10 năm kinh nghiệm</b><span>Thi công toàn quốc</span></li>
+              <li><b>Khảo sát tận nơi</b><span>Tư vấn miễn phí</span></li>
+              <li><b>Chính hãng, đủ CO CQ</b><span>Bảo hành theo hãng</span></li>
+              <li><b>Giao hàng miễn phí</b><span>Đơn từ 500.000đ</span></li>
+            </ul>
             <div className="tick" aria-hidden="true">
               <div className="tick-in">{[...TICK, ...TICK].map((t, k) => <span key={k}><b>✓</b>{t}</span>)}</div>
             </div>
