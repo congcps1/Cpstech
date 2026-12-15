@@ -198,11 +198,11 @@
 .nh-dia .panel,
 .nh-tech .panel,
 .nh-cta .panel { margin-left: calc(50% - 50vw); margin-right: calc(50% - 50vw); border-radius: 0; }
-.nh-hero .txt { padding-left: max(24px, calc(50vw - 620px)); }
+.nh-hero .txt { padding-left: max(24px, calc(50vw - 620px)); max-width: calc(max(24px, 50vw - 620px) + 620px); }
 .nh-dia .panel, .nh-tech .panel, .nh-cta .panel { padding-left: max(24px, calc(50vw - 620px)); padding-right: max(24px, calc(50vw - 620px)); }
 .nh-hero .box { min-height: 680px; }
 @media (max-width: 760px) {
   .nh-hero .box { min-height: 0; }
-  .nh-hero .txt { padding: 40px 24px 24px; }
+  .nh-hero .txt { padding: 40px 24px 24px; max-width: none; }
   .nh-dia .panel, .nh-tech .panel, .nh-cta .panel { border-radius: 0; padding-left: 20px; padding-right: 20px; }
 }
