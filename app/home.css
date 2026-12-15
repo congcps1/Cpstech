@@ -1,7 +1,7 @@
 /* Trang chủ mới (hướng giải pháp) – mọi lớp nằm trong .nhome để không ảnh hưởng trang khác */
 .nhome { background: #F6F5F1; color: #0F1B2D; }
 .nhome .wrap { width: min(1240px, 92%); margin: 0 auto; }
-.nhome .serif { font-family: Georgia, 'Times New Roman', serif; font-style: italic; font-weight: 400; }
+.nhome .serif { font-style: italic; font-weight: 500; letter-spacing: .3px; }
 .nhome .eyebrow-c { margin: 0 0 8px; text-align: center; font-size: 13px; letter-spacing: 3px; color: #8A6508; font-weight: 600; text-transform: uppercase; }
 .nhome h2.big { font-size: clamp(1.7rem, 3vw, 2.4rem); font-weight: 300; margin: 0; }
 .nhome .head-row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 12px; margin-bottom: 28px; }
@@ -25,11 +25,11 @@
 .nh-hero .txt { position: relative; padding: 72px 56px 24px; max-width: 640px; }
 .nh-hero .lead1 { margin: 0; font-size: 34px; color: #E8B931; }
 .nh-hero h1 { margin: 6px 0 16px; font-size: clamp(2rem, 3.6vw, 3.1rem); line-height: 1.12; font-weight: 800; color: #fff; }
-.nh-hero .rot { display: flex; align-items: center; gap: 10px; font-size: 20px; color: #DCE3EC; margin: 0 0 14px; }
-.nh-hero .rot-win { display: inline-block; height: 1.5em; overflow: hidden; vertical-align: bottom; }
-.nh-hero .rot-list { display: flex; flex-direction: column; animation: nh-rot 12.5s cubic-bezier(.7,0,.3,1) infinite; }
-.nh-hero .rot-list span { height: 1.5em; line-height: 1.5em; color: #E8B931; font-weight: 700; white-space: nowrap; }
-@keyframes nh-rot { 0%,16%{transform:translateY(0)} 20%,36%{transform:translateY(-1.5em)} 40%,56%{transform:translateY(-3em)} 60%,76%{transform:translateY(-4.5em)} 80%,96%{transform:translateY(-6em)} 100%{transform:translateY(-7.5em)} }
+.nh-hero .rot { display: block; font-size: 17px; color: #DCE3EC; margin: 0 0 18px; }
+.nh-hero .rot-win { display: block; height: 1.4em; overflow: hidden; font-size: 24px; margin-top: 2px; }
+.nh-hero .rot-list { display: block; animation: nh-rot 12.5s cubic-bezier(.7,0,.3,1) infinite; }
+.nh-hero .rot-list span { display: block; height: 1.4em; line-height: 1.4em; color: #E8B931; font-weight: 700; white-space: nowrap; }
+@keyframes nh-rot { 0%,16%{transform:translateY(0)} 20%,36%{transform:translateY(-1.4em)} 40%,56%{transform:translateY(-2.8em)} 60%,76%{transform:translateY(-4.2em)} 80%,96%{transform:translateY(-5.6em)} 100%{transform:translateY(-7em)} }
 .nh-hero .sub { margin: 0 0 30px; font-size: 17px; font-weight: 300; color: #DCE3EC; max-width: 520px; }
 .nh-hero .cta { display: flex; flex-wrap: wrap; gap: 12px; }
 .nh-hero .tick { position: relative; overflow: hidden; border-top: 1px solid rgba(255,255,255,.14); background: rgba(10,18,32,.55); }
@@ -174,7 +174,7 @@
   .nh-hero .txt { padding: 40px 24px 24px; order: 1; }
   .nh-hero .tick { order: 3; }
   .nh-hero .lead1 { font-size: 26px; }
-  .nh-hero .rot { font-size: 17px; flex-wrap: wrap; gap: 2px 8px; }
+  .nh-hero .rot-win { font-size: 20px; }
   .nh-hero .hsc { height: 260px; }
   .solrow { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 8px; }
   .sol { flex: 0 0 62%; scroll-snap-align: start; }
