@@ -21,6 +21,25 @@ export default function Contact() {
               <p>📍 {o.address}</p>
               <p>📞 <a href={`tel:${o.tel}`}>{o.phone}</a></p>
               <p>✉️ <a href={`mailto:${o.email}`}>{o.email}</a></p>
+              {o.map && (
+                <>
+                  <div style={{ position: 'relative', width: '100%', paddingTop: '62%', borderRadius: 10, overflow: 'hidden', margin: '12px 0 8px', background: '#eef1f5' }}>
+                    <iframe
+                      src={o.map.embed}
+                      title={`Bản đồ CPSTECH ${o.city}`}
+                      loading="lazy"
+                      referrerPolicy="no-referrer-when-downgrade"
+                      style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', border: 0 }}
+                      allowFullScreen
+                    />
+                  </div>
+                  <p>
+                    <a href={o.map.dir} target="_blank" rel="noopener">🧭 Chỉ đường</a>
+                    {' · '}
+                    <a href={o.map.url} target="_blank" rel="noopener">Xem trên Google Maps</a>
+                  </p>
+                </>
+              )}
             </div>
           ))}
           <div className="card">
