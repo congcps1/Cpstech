@@ -456,3 +456,10 @@
 /* Nền banner dạng sóng xanh đậm (16/12, anh chọn thử) */
 .nh-hero .box { background: #0A0840; }
 .nh-hero .shade { background: linear-gradient(90deg, rgba(4,3,30,.7) 0%, rgba(4,3,30,.35) 38%, rgba(4,3,30,0) 55%); }
+/* 16/12: quẹt tủ xong người đi thẳng qua trước tủ rồi ra khỏi khung; chữ "Giải pháp trọn gói" đứng thẳng */
+@keyframes pm{0%{transform:translateX(20px);opacity:0}3%{opacity:1}16.7%,37.5%{transform:translateX(170px)}58.3%,81%{transform:translateX(388px);opacity:1}99%{transform:translateX(640px);opacity:1}100%{transform:translateX(640px);opacity:0}}
+@keyframes lgA{0%,16.7%,37.5%,58.3%,81%,100%{transform:rotate(0)}4%,12%,41%,49%,84%,90%,96%{transform:rotate(20deg)}8%,15%,45%,53%,87%,93%,99%{transform:rotate(-20deg)}}
+@keyframes lgB{0%,16.7%,37.5%,58.3%,81%,100%{transform:rotate(0)}4%,12%,41%,49%,84%,90%,96%{transform:rotate(-20deg)}8%,15%,45%,53%,87%,93%,99%{transform:rotate(20deg)}}
+.nh-hero .lead1, .nh-hero .lead1.serif { font-style: normal; }
+/* 16/12: máy tính – tủ dịch sát phải, mép tủ cách nút Zalo khoảng 15px */
+@media (min-width: 761px) { .nh-hero .hsc { right: 82px; } }
