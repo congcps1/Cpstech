@@ -2,10 +2,10 @@ import Link from 'next/link';
 import { SITE, og } from '@/lib/site';
 
 // Trang chính sách giao hàng – đổi trả (Google Merchant Center bắt buộc có link chính sách đổi trả).
-// Nội dung theo anh Công duyệt 12/12/2026: phí giao 30.000đ toàn quốc; nhận trả/đổi hàng lỗi nhà sản xuất trong 7 ngày.
+// Nội dung theo anh Công duyệt 12/12/2026, cập nhật phí giao 15/12/2026: đơn từ 500.000đ miễn phí, dưới 500.000đ phí 30.000đ; nhận trả/đổi hàng lỗi nhà sản xuất trong 7 ngày.
 export const metadata = {
   title: 'Chính sách giao hàng và đổi trả',
-  description: 'Chính sách giao hàng, đổi trả và bảo hành tại CPSTECH: phí giao hàng 30.000đ toàn quốc, đổi trả miễn phí trong 7 ngày nếu sản phẩm lỗi do nhà sản xuất.',
+  description: 'Chính sách giao hàng, đổi trả và bảo hành tại CPSTECH: miễn phí giao hàng toàn quốc cho đơn từ 500.000đ, đổi trả miễn phí trong 7 ngày nếu sản phẩm lỗi do nhà sản xuất.',
   alternates: { canonical: '/chinh-sach-doi-tra/' },
   openGraph: og('/chinh-sach-doi-tra/'),
 };
@@ -19,8 +19,8 @@ export default function ReturnPolicy() {
       <div className="card" style={{ marginBottom: 16 }}>
         <h2 className="h3">1. Giao hàng</h2>
         <ul>
-          <li>Phí giao hàng: <strong>30.000đ</strong> cho mỗi đơn, áp dụng toàn quốc.</li>
-          <li>Thời gian: đơn được xử lý trong 0–1 ngày làm việc, giao trong 1–3 ngày tùy khu vực. Nội thành Hà Nội và TP.HCM có thể giao nhanh trong 2 giờ.</li>
+          <li>Phí giao hàng toàn quốc: <strong>miễn phí</strong> cho đơn từ 500.000đ; đơn dưới 500.000đ phí <strong>30.000đ</strong>.</li>
+          <li>Thời gian: đơn được xử lý trong 0–1 ngày làm việc, giao trong 1–5 ngày tùy khu vực. Nội thành Hà Nội và TP.HCM có thể giao nhanh trong 2 giờ.</li>
           <li>Thanh toán: tiền mặt khi nhận hàng hoặc chuyển khoản ngân hàng.</li>
           <li>Khách cần lắp đặt: kỹ thuật viên CPSTECH lắp đặt tận nơi tại Hà Nội và TP.HCM, chi phí báo trước khi thực hiện.</li>
         </ul>

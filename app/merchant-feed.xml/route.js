@@ -2,6 +2,7 @@
 // Chỉ đọc dữ liệu cps_products đang đăng, có giá và có ảnh — đúng các sản phẩm đã khai báo Product schema trên trang.
 // Không ảnh hưởng trang nào trên web; Google chỉ đọc khi anh thêm đường dẫn này vào Merchant Center.
 import { SITE, href, absUrl } from '@/lib/site';
+import { shipFee, SHIP_DAYS } from '@/lib/schema';
 
 export const revalidate = 86400;
 
@@ -66,6 +67,10 @@ function item(p) {
     ...(regular && sale && sale < regular ? [`<g:sale_price>${sale} VND</g:sale_price>`] : []),
     ...(p.brand ? [`<g:brand>${esc(p.brand)}</g:brand>`] : []),
     `<g:identifier_exists>no</g:identifier_exists>`,
+    // Phí giao theo từng SP (ghi đè cài đặt vận chuyển trong Merchant Center) — khớp JSON-LD trên trang.
+    `<g:shipping><g:country>VN</g:country><g:price>${shipFee(sale && sale < regular ? sale : price)} VND</g:price>` +
+      `<g:min_handling_time>${SHIP_DAYS.handlingMin}</g:min_handling_time><g:max_handling_time>${SHIP_DAYS.handlingMax}</g:max_handling_time>` +
+      `<g:min_transit_time>${SHIP_DAYS.transitMin}</g:min_transit_time><g:max_transit_time>${SHIP_DAYS.transitMax}</g:max_transit_time></g:shipping>`,
   ];
   return `<item>\n${lines.join('\n')}\n</item>`;
 }
