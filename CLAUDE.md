@@ -26,7 +26,7 @@
 - Route riêng phải thêm vào `RESERVED` trong app/[slug]/[[...q]]/page.jsx.
 - tawk.to (components/TawkChat.jsx): property riêng cpstech 5a1ce637198bd56b8c03db50/1j4rs5p55 (idmart dùng 68c2817d0b3548192e853f75). Nút nổi Zalo → Gọi → tawk; máy tính bottom 160px, điện thoại 82px.
 - FAQPage: lib/faq.js tách mục H2 "Câu hỏi thường gặp" của bài viết/SP; danh mục lấy cps_categories.faq. Google đã bỏ hiện FAQ trên kết quả tìm kiếm từ 5/2026.
-- Merchant Center "Cpstech" ID 5931057505: nguồn /merchant-feed.xml (tự lấy 24h), phí giao 30k cố định 1–4 ngày, đổi trả chỉ hàng lỗi; trang /chinh-sach-doi-tra/.
+- Merchant Center "Cpstech" ID 5931057505: nguồn /merchant-feed.xml (tự lấy 24h), đổi trả chỉ hàng lỗi; trang /chinh-sach-doi-tra/. Phí giao (15/12, log 653): SP >=500k miễn phí, <500k 30k, xử lý 0–1, giao 1–5 ngày — hằng số FREE_SHIP_FROM/SHIP_FEE/SHIP_DAYS trong lib/schema.js dùng chung cho JSON-LD + feed (g:shipping từng SP, ghi đè cài đặt MC). SP không giá: không khai Product (Google bắt buộc offers). ~60 SP có giá thiếu brand — chờ anh/chat SEO điền.
 - IndexNow (lib/indexnow.js): gửi ngay qua /api/revalidate khi DB đổi (log "indexnow-edit"); cron /api/indexnow/ hằng ngày làm dự phòng. Microsoft Clarity zsu5nwpp11 (components/Clarity.jsx). Lên 14/12, commit befaca0.
 - Trang danh mục (14/12, log 593): `getCategoryProductsPage(slugs, page, filter, brand, primary)` – nhóm 1 SP có category_slug = danh mục đang xem, nhóm 2 SP gắn phụ; thứ tự has_price, wp_id, id desc; phân trang liền 2 nhóm. ItemList có image ảnh gốc Blob. og/twitter image: lib/site.js `mainImg`, `firstImgInHtml`, `tw` (danh mục = ảnh SP đầu, bài = ảnh đầu trong bài/ảnh bìa, không có → og-default). Sitemap có <image:image> (ảnh chính + 4 ảnh phụ).
 - Trang chủ khối số liệu (14/12, log 607): 10+ năm, 1.000+ KH, Toàn quốc lắp tận nơi, 100% chính hãng — số thật anh duyệt. KHÔNG đưa lại số phóng đại (80+ nhân sự, 100K+ KH): công ty 5–10 người.
@@ -49,7 +49,7 @@
 - Ảnh dựng bằng canvas trong trình duyệt trên trang nhánh xem trước + route tạm POST /api/tmp-up (lưu Blob), ảnh gá/exit để ở public/tmp-combo/ của nhánh tmp-combo. Xong gỡ.
 
 ## Việc còn treo
-- Nhánh đã gộp, nhờ anh xóa khi rảnh: phu-kien-cuoi, seo-check, postcat-seo, thu-seo-check (giữ tmp-combo).
+- Nhánh đã gộp, nhờ anh xóa khi rảnh: phu-kien-cuoi, seo-check, postcat-seo, thu-seo-check, schema-ship (giữ tmp-combo).
 - Mỗi lần đẩy nhánh preview: xem kết quả kiểm tra SEO tự động (gh api .../actions/runs) trước khi xin anh duyệt merge.
 - 16/12 9h13: báo anh chi phí Vercel/ngày trước–sau (đã hẹn lịch nhắc).
 - Bing Webmaster: vài ngày sau 14/12 xem cảnh báo "trang không gửi qua IndexNow" đã hết chưa (đã gửi bù 115 trang, trả 200).
