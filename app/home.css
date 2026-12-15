@@ -426,3 +426,15 @@
   .nh-sol { padding: 48px 0 16px; }
   .nh-sol h2 { font-size: 24px !important; margin-bottom: 20px !important; }
 }
+
+/* (16/12) Khoảng cách các khối đều nhau: mỗi khối chỉ cách khối trên 1 khoảng cố định */
+.nhome > section:not(.nh-hero):not(.sp-hero) { padding: 64px 0 0 !important; margin: 0 !important; }
+.nhome > section:last-child:not(.nh-why) { padding-bottom: 72px !important; }
+.nhome > section.nh-why:last-child { padding-bottom: 0 !important; }
+.nhome .nh-best { margin-top: 40px; }
+@media (max-width: 760px) {
+  .nhome > section:not(.nh-hero):not(.sp-hero) { padding-top: 40px !important; }
+  .nhome > section:last-child:not(.nh-why) { padding-bottom: 48px !important; }
+  .nhome .nh-best { margin-top: 28px; }
+  .nhome .head-row { margin-bottom: 18px; }
+}
