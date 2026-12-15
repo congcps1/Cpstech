@@ -1,8 +1,10 @@
 # Kiểm tra SEO tự động mỗi khi Vercel tạo xong bản preview. Chạy trên GitHub (không nằm trong build Vercel),
 # chỉ đọc trang, không chặn deploy. Cần GitHub secret VERCEL_AUTOMATION_BYPASS_SECRET (đã tạo 15/12). Lệch thì báo đỏ + ghi bình luận vào commit (GitHub gửi email cho chủ repo).
 name: Kiểm tra SEO preview
+# Vercel không tạo GitHub Deployment cho repo này, chỉ gửi commit status "Vercel" → dùng sự kiện status.
+# Lưu ý GitHub: sự kiện status chỉ chạy workflow nằm trên nhánh main.
 on:
-  deployment_status:
+  status:
   workflow_dispatch:
     inputs:
       preview_url:
@@ -14,7 +16,8 @@ jobs:
   seo:
     if: >-
       github.event_name == 'workflow_dispatch' ||
-      (github.event.deployment_status.state == 'success' && !contains(github.event.deployment.environment, 'Production'))
+      (github.event.context == 'Vercel' && github.event.state == 'success' &&
+       github.event.branches[0].name != '' && github.event.branches[0].name != 'main')
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -23,6 +26,15 @@ jobs:
           sparse-checkout: |
             scripts
             seo
+      - name: Tìm link preview theo tên nhánh
+        id: url
+        env:
+          BR: ${{ github.event.branches[0].name }}
+          IN: ${{ github.event.inputs.preview_url }}
+        run: |
+          if [ -n "$IN" ]; then echo "u=$IN" >> "$GITHUB_OUTPUT"; exit 0; fi
+          slug=$(echo "$BR" | tr 'A-Z' 'a-z' | sed -E 's/[^a-z0-9]+/-/g; s/^-+|-+$//g')
+          echo "u=https://cpstech-git-${slug}-cps-edc7.vercel.app" >> "$GITHUB_OUTPUT"
       - uses: actions/setup-node@v4
         with:
           node-version: 20
@@ -30,18 +42,18 @@ jobs:
         id: check
         continue-on-error: true
         env:
-          PREVIEW_URL: ${{ github.event.deployment_status.environment_url || github.event.inputs.preview_url }}
+          PREVIEW_URL: ${{ steps.url.outputs.u }}
           VERCEL_BYPASS: ${{ secrets.VERCEL_AUTOMATION_BYPASS_SECRET }}
           SEO_REPORT_FILE: seo-report.md
         run: node scripts/seo-check.mjs
       - name: Báo lệch vào commit
-        if: steps.check.outcome == 'failure' && github.event_name == 'deployment_status'
+        if: steps.check.outcome == 'failure' && github.event_name == 'status'
         uses: actions/github-script@v7
         with:
           script: |
             const fs = require('fs');
             const body = fs.existsSync('seo-report.md') ? fs.readFileSync('seo-report.md', 'utf8') : 'Script kiểm tra SEO lỗi, xem log Actions.';
-            await github.rest.repos.createCommitComment({ owner: context.repo.owner, repo: context.repo.repo, commit_sha: context.payload.deployment.sha, body: body.slice(0, 60000) });
+            await github.rest.repos.createCommitComment({ owner: context.repo.owner, repo: context.repo.repo, commit_sha: context.payload.sha, body: body.slice(0, 60000) });
       - name: Đánh dấu đỏ khi lệch
         if: steps.check.outcome == 'failure'
         run: exit 1
