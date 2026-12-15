@@ -438,3 +438,18 @@
   .nhome .nh-best { margin-top: 28px; }
   .nhome .head-row { margin-bottom: 18px; }
 }
+
+/* (16/12) Nền banner xanh công nghệ (vẽ bằng SVG nhẹ, không dùng ảnh): tam giác phát sáng, chấm sáng, cột sáng dưới chân */
+.nh-hero .hbg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.nh-hero .box { background: #082A6B; }
+.nh-hero .shade { background: linear-gradient(90deg, rgba(5,22,60,.78) 0%, rgba(5,22,60,.45) 38%, rgba(5,22,60,0) 55%); }
+@keyframes hb-tw { 0%,100% { opacity: .2; } 50% { opacity: 1; } }
+@keyframes hb-pl { 0%,100% { opacity: .35; } 50% { opacity: 1; } }
+@keyframes hb-st { 0%,100% { opacity: .35; } 50% { opacity: 1; } }
+.hbg .hb-tw { animation: hb-tw 3.5s ease-in-out infinite; }
+.hbg .hb-pl { animation: hb-pl 2.8s ease-in-out infinite; }
+.hbg .hb-streak { animation: hb-st 5s ease-in-out infinite; }
+@media (max-width: 760px) {
+  .nh-hero .box { background: #082A6B; }
+  .nh-hero .hbg { height: 100%; }
+}

@@ -8,7 +8,7 @@ import { organization, website } from '@/lib/schema';
 import HomeReveal from '@/components/home/HomeReveal';
 import FlowSection from '@/components/home/FlowSection';
 import WhyBand from '@/components/home/WhyBand';
-import { HERO_SVG } from '@/components/home/art';
+import { HERO_SVG, HERO_BG } from '@/components/home/art';
 import './home.css';
 
 export const revalidate = 86400;
@@ -89,6 +89,7 @@ export default async function Home() {
       <section className="nh-hero">
         <div className="wrap">
           <div className="box">
+            <div dangerouslySetInnerHTML={{ __html: HERO_BG }} style={{ display: 'contents' }} />
             <div dangerouslySetInnerHTML={{ __html: HERO_SVG }} style={{ display: 'contents' }} />
             <div className="shade" />
             <div className="txt">
