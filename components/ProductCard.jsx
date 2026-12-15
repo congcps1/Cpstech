@@ -19,7 +19,9 @@ export default function ProductCard({ p }) {
         {p.brand && <span className="brand">{p.brand}</span>}
         <h3>{p.name}</h3>
         <div className="price">
-          {p.sale_price || p.price ? (
+          {p.discontinued ? (
+            <strong className="contact-price">Ngừng kinh doanh</strong>
+          ) : p.sale_price || p.price ? (
             <>
               <strong>{formatVND(p.sale_price || p.price)}</strong>
               {hasSale && <del>{formatVND(p.price)}</del>}

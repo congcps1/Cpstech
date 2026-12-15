@@ -276,14 +276,18 @@ export default async function SlugPage({ params }) {
             {p.brand && <span className="brand">{p.brand}</span>}
             <h1>{p.name}</h1>
             <div className="price price-lg">
-              {p.sale_price || p.price ? (
+              {p.discontinued ? <strong className="contact-price">Ngừng kinh doanh</strong> : p.sale_price || p.price ? (
                 <>
                   <strong>{formatVND(p.sale_price || p.price)}</strong>
                   {hasSale && <del>{formatVND(p.price)}</del>}
                 </>
               ) : <strong className="contact-price">Liên hệ báo giá</strong>}
             </div>
-            <p className="pd-offer"><span aria-hidden="true">🎁</span> Ưu đãi: <strong>Giảm 30% phí lắp đặt</strong> khi mua kèm lắp đặt</p>
+            {p.discontinued && (
+              <p className="pd-offer"><span aria-hidden="true">ℹ️</span> Mẫu này đã ngừng kinh doanh. Xem các mẫu đang bán tại{' '}
+                <Link href={href(p.category_slug)}>{trail.length > 1 ? trail[trail.length - 2].name : 'danh mục'}</Link> hoặc gọi {SITE.hotline} để được tư vấn mẫu thay thế.</p>
+            )}
+            {!p.discontinued && <p className="pd-offer"><span aria-hidden="true">🎁</span> Ưu đãi: <strong>Giảm 30% phí lắp đặt</strong> khi mua kèm lắp đặt</p>}
             {p.short_html ? <div className="prose short" dangerouslySetInnerHTML={{ __html: p.short_html }} /> : null}
             <div className="hero-cta">
               <a className="btn" href={`tel:${SITE.hotlineTel}`}>Gọi đặt hàng {SITE.hotline}</a>
