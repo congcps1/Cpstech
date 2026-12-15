@@ -6,7 +6,8 @@ import { SITE, STATIC_SEO, og, href } from '@/lib/site';
 import JsonLd from '@/components/JsonLd';
 import { organization, website } from '@/lib/schema';
 import HomeReveal from '@/components/home/HomeReveal';
-import QuoteForm from '@/components/home/QuoteForm';
+import FlowSection from '@/components/home/FlowSection';
+import WhyBand from '@/components/home/WhyBand';
 import { HERO_SVG } from '@/components/home/art';
 import './home.css';
 
