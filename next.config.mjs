@@ -19,6 +19,7 @@ const nextConfig = {
   async redirects() {
     return [
       // Old Rank Math / WordPress sitemaps → new sitemap
+      { source: '/chinh-sach-doi-tra{/}?', destination: '/chinh-sach-van-chuyen-doi-tra/', permanent: true },
       { source: '/sitemap_index.xml', destination: '/sitemap.xml', permanent: true },
       { source: '/wp-sitemap.xml', destination: '/sitemap.xml', permanent: true },
       { source: '/:name(post|page|product|category|product_cat)-sitemap:n(\\d*).xml', destination: '/sitemap.xml', permanent: true },

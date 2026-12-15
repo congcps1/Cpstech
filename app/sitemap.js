@@ -7,7 +7,7 @@ export default async function sitemap() {
   const [cats, products, posts, postCats] = await Promise.all([getCategories(), getProducts(2000), getPostSlugs(), getPostCategories()]);
   const base = SITE.url.replace(/\/$/, '');
   const u = (slug) => base + href(slug);
-  const statics = ['', 'gioi-thieu-cpstech', 'dich-vu', 'tin-tuc', 'video', 'lien-he', 'chinh-sach-doi-tra'];
+  const statics = ['', 'gioi-thieu-cpstech', 'dich-vu', 'tin-tuc', 'video', 'lien-he', 'chinh-sach-van-chuyen-doi-tra'];
   // Ảnh gốc Blob: ảnh chính + tối đa 4 ảnh phụ (Next.js tự thêm xmlns:image và <image:image>).
   const imgsOf = (p) => {
     const list = [p.image_url, ...(p.images || [])].map(imgAbs).filter(Boolean);
