@@ -22,8 +22,9 @@ function splitCols(groups) {
 export default function Header({ menu = MAIN_MENU }) {
   const [open, setOpen] = useState(false);
   const [sub, setSub] = useState(null); // submenu đang mở (mobile / bàn phím)
+  const [find, setFind] = useState(false); // ô tìm kiếm: bấm icon kính lúp mới hiện
   const pathname = usePathname();
-  useEffect(() => { setOpen(false); setSub(null); }, [pathname]);
+  useEffect(() => { setOpen(false); setSub(null); setFind(false); }, [pathname]);
   const isActive = (m) =>
     pathname === m.href || (m.children || []).some((c) => pathname === c.href || (c.children || []).some((g) => pathname === g.href));
 
@@ -45,6 +46,15 @@ export default function Header({ menu = MAIN_MENU }) {
             <small>{SITE.tagline}</small>
           </span>
         </Link>
+        <button
+          type="button"
+          className={`search-toggle ${find ? 'on' : ''}`}
+          aria-label={find ? 'Đóng tìm kiếm' : 'Tìm kiếm sản phẩm'}
+          aria-expanded={find}
+          onClick={() => setFind((v) => !v)}
+        >
+          <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" strokeWidth="2.2" /><path d="M20 20l-4-4" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" /></svg>
+        </button>
         <button
           type="button"
           className="nav-burger"
@@ -94,8 +104,8 @@ export default function Header({ menu = MAIN_MENU }) {
           <a className="btn btn-sm" href={`tel:${SITE.hotlineTel}`}>Gọi ngay</a>
         </nav>
       </div>
-      {/* Ô tìm kiếm luôn hiện (giống idmart), có gợi ý khi gõ */}
-      <div className="search-panel">
+      {/* Ô tìm kiếm: ẩn, bấm icon kính lúp trên menu mới hiện (anh yêu cầu 16/12) */}
+      {find && <div className="search-panel">
         <div className="container">
           <Suspense fallback={
             <form role="search" className="search-box-wrap" action="/tim-kiem/">
@@ -110,7 +120,7 @@ export default function Header({ menu = MAIN_MENU }) {
             <SearchBox />
           </Suspense>
         </div>
-      </div>
+      </div>}
     </header>
   );
 }

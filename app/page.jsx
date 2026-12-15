@@ -1,14 +1,13 @@
 import Link from 'next/link';
 import Image from 'next/image';
 import ProductCard from '@/components/ProductCard';
-import ContactForm from '@/components/ContactForm';
-import { getFeaturedProducts, getLatestPosts, getCategoryShowcase, getRandomLockers, getPostsPage } from '@/lib/db';
+import { getFeaturedProducts, getLatestPosts, getCategoryShowcase, getRandomLockers, getPostsPage, getHomeCategoryTiles } from '@/lib/db';
 import { SITE, STATIC_SEO, og, href } from '@/lib/site';
 import JsonLd from '@/components/JsonLd';
 import { organization, website } from '@/lib/schema';
 import HomeReveal from '@/components/home/HomeReveal';
-import SolutionDiagram from '@/components/home/SolutionDiagram';
-import { HERO_SVG, SOL_ICONS, DEV_ART, TECH_ART, CM_ICONS } from '@/components/home/art';
+import QuoteForm from '@/components/home/QuoteForm';
+import { HERO_SVG, SOL_ICONS, DEV_ART } from '@/components/home/art';
 import './home.css';
 
 export const revalidate = 86400;
@@ -40,12 +39,30 @@ const GROUPS = [
   ['Khóa tủ locker', 'Thẻ từ, mã số, vòng đeo tay', '/khoa-tu-ca-nhan-locker-thong-minh/'],
 ];
 
-const CAMKET = [
-  ['Hàng chính hãng 100%', 'Đầy đủ nguồn gốc, bảo hành theo hãng.'],
-  ['Lắp đặt, bảo hành tận nơi', 'Kỹ thuật đến tận công trình trên toàn quốc.'],
-  ['Báo giá hợp lý, đúng nhu cầu', 'Đề xuất đúng thiết bị cần, không bán thừa.'],
-  ['Khảo sát, tư vấn miễn phí', 'Đo đạc thực tế, lên phương án không mất phí.'],
-  ['Hỗ trợ miễn phí 24/7', 'Gọi hoặc nhắn Zalo khi cần hỗ trợ kỹ thuật.'],
+const STEPS = [
+  ['Gửi nhu cầu', 'Điền mẫu bên cạnh, hoặc gửi ảnh mặt bằng, danh sách thiết bị qua Zalo, email.'],
+  ['Khảo sát, tư vấn miễn phí', 'Kỹ thuật khảo sát tận nơi, đề xuất thiết bị theo ngân sách, kèm phương án tương đương nếu cần.'],
+  ['Nhận báo giá', 'Báo giá ghi rõ mã hàng, hãng, số lượng từng thiết bị.'],
+  ['Lắp đặt, bàn giao tận nơi', 'Thi công, cài đặt, hướng dẫn sử dụng; bảo hành chính hãng.'],
+];
+
+const WHY = [
+  ['Hơn 10 năm kinh nghiệm', 'Thi công cho doanh nghiệp, công trình trên toàn quốc.', '<path d="M4 21V5l8-2v18M12 9h8v12M7 8h2M7 12h2M7 16h2M15 13h2M15 17h2"/>'],
+  ['Khảo sát, lắp đặt tận nơi', 'Kỹ thuật đến tận công trình ở Hà Nội, TP.HCM và các tỉnh.', '<path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/>'],
+  ['Chính hãng, đủ CO, CQ', 'Đúng mã hàng của hãng.', '<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/>'],
+  ['Miễn phí giao hàng', 'Đơn từ 500.000đ, giao toàn quốc.', '<path d="M3 6h11v10H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/>'],
+  ['Đổi trả trong 7 ngày', 'Với hàng lỗi nhà sản xuất hoặc giao sai mẫu.', '<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>'],
+];
+
+const TILES = [
+  ['may-cham-cong-bang-van-tay', 'Máy chấm công vân tay'],
+  ['may-cham-cong-bang-khuon-mat', 'Máy chấm công khuôn mặt'],
+  ['may-cham-cong-bang-the', 'Máy chấm công thẻ từ'],
+  ['kiem-soat-cua-ra-vao', 'Kiểm soát cửa ra vào'],
+  ['kiem-soat-an-ninh-cong', 'Cổng xoay, barrier'],
+  ['khoa-cua-bang-van-tay', 'Khóa cửa vân tay'],
+  ['khoa-khach-san', 'Khóa khách sạn'],
+  ['khoa-tu-ca-nhan-locker-thong-minh', 'Khóa tủ locker'],
 ];
 
 const FAQ = [
@@ -54,9 +71,11 @@ const FAQ = [
   ['Thiết bị được bảo hành bao lâu?', 'Bảo hành chính hãng theo từng loại thiết bị; thiết bị kiểm soát cửa kính bảo hành 12 tháng.'],
   ['Mất điện thì hệ thống có hoạt động không?', 'Có thể lắp bộ nguồn lưu điện để hệ thống tiếp tục chạy; cách khóa xử lý khi mất điện được chọn theo yêu cầu an toàn của công trình.'],
   ['Khóa tủ locker lắp được cho tủ sắt không?', 'Được, dùng cho cả tủ gỗ và tủ sắt.'],
+  ['Mua lẻ thiết bị có được giao hàng không?', 'Được. Giá niêm yết trên web, giao toàn quốc, miễn phí giao cho đơn từ 500.000đ.'],
 ];
 
 const svg = (s, cls) => <span className={cls} dangerouslySetInnerHTML={{ __html: s }} />;
+const ico = (p) => `<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#E8B931" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
 
 function Proj({ p, main }) {
   return (
@@ -68,15 +87,20 @@ function Proj({ p, main }) {
 }
 
 export default async function Home() {
-  const [featuredAll, lockers, projects, faceTA, posts] = await Promise.all([
+  const [featuredAll, lockers, projects, faceTA, guides, latest, tiles] = await Promise.all([
     getFeaturedProducts(8),
     getRandomLockers(4),
     getPostsPage(1, 'cong-trinh-da-thi-cong').then((r) => r.items.slice(0, 3)),
     getCategoryShowcase('may-cham-cong-bang-khuon-mat', 4, ['suprema']),
+    getPostsPage(1, 'tu-van-chon-mua').then((r) => r.items.slice(0, 3)),
     getLatestPosts(3, 'cong-trinh-da-thi-cong'),
+    getHomeCategoryTiles(TILES.map((t) => t[0])),
   ]);
+  const posts = guides.length >= 3 ? guides : latest;
   const lockerSlugs = new Set(lockers.map((p) => p.slug));
   const featured = [...lockers, ...featuredAll.filter((p) => !lockerSlugs.has(p.slug))].slice(0, 8);
+  const seen = new Set(featured.map((p) => p.slug));
+  const best = [...featured, ...faceTA.filter((p) => !seen.has(p.slug))];
 
   return (
     <div className="nhome">
@@ -124,13 +148,20 @@ export default async function Home() {
         </div>
       </section>
 
-      {/* 3. Sơ đồ hệ thống */}
-      <section className="nh-dia" id="so-do">
-        <div className="wrap rv">
-          <div className="panel">
-            <p className="t1 serif">Chọn bài toán</p>
-            <h2>Xem ngay sơ đồ hệ thống</h2>
-            <SolutionDiagram />
+      {/* 3. Từ yêu cầu tới bàn giao + form báo giá */}
+      <section className="nh-flow" id="tu-van">
+        <div className="wrap flow-in">
+          <div className="steps rv">
+            <h2 className="big">Từ yêu cầu tới bàn giao</h2>
+            <p className="sd" style={{ fontSize: 16, margin: '6px 0 28px' }}>Bốn bước để có hệ thống chạy ổn định cho công trình.</p>
+            <ol>
+              {STEPS.map(([t, d], k) => <li key={t}><span className="no">{k + 1}</span><div><b>{t}</b><p>{d}</p></div></li>)}
+            </ol>
+          </div>
+          <div className="qcard rv">
+            <h3>Gửi yêu cầu báo giá công trình</h3>
+            <p className="sd" style={{ fontSize: 15, margin: '0 0 18px' }}>Kỹ thuật sẽ liên hệ lại qua số điện thoại anh/chị để lại.</p>
+            <QuoteForm />
           </div>
         </div>
       </section>
@@ -153,57 +184,38 @@ export default async function Home() {
           {featured.length > 0 && (
             <div className="nh-best rv">
               <div className="head-row" style={{ marginBottom: 16 }}><h3 style={{ margin: 0 }}>Sản phẩm bán chạy</h3><Link href="/khoa-tu-ca-nhan-locker-thong-minh/">Xem khóa tủ locker →</Link></div>
-              <div className="product-grid">{featured.map((p) => <ProductCard key={p.slug} p={p} />)}</div>
+              <div className="product-grid">{best.map((p) => <ProductCard key={p.slug} p={p} />)}</div>
             </div>
           )}
         </div>
       </section>
 
-      {/* 5. Công nghệ nhận dạng */}
-      <section className="nh-tech">
+      {/* 5. Đã biết cần mua gì: vào thẳng nhóm hàng */}
+      <section className="nh-tiles">
         <div className="wrap">
-          <div className="panel rv">
-            <p className="t1 serif">Công nghệ nhận dạng mới nhất</p>
-            <h2>Nhanh, chính xác, khó giả mạo</h2>
-            <div className="grid">
-              <div className="tech">
-                <span dangerouslySetInnerHTML={{ __html: TECH_ART[0] }} style={{ display: 'contents' }} />
-                <div>
-                  <h3>Nhận diện khuôn mặt</h3>
-                  <p>Đi qua là nhận, không cần chạm tay, không cần mang thẻ. Phù hợp văn phòng, nhà máy đông người chấm công cùng giờ.</p>
-                  <ul><li>Một lần quét vừa chấm công vừa mở cửa</li><li>Nhiều dòng có chống giả mạo bằng ảnh, video</li><li>Kết hợp thêm thẻ, mã số khi cần</li></ul>
-                  <Link href="/may-cham-cong-bang-khuon-mat/">Xem máy chấm công khuôn mặt →</Link>
-                </div>
-              </div>
-              <div className="tech">
-                <span dangerouslySetInnerHTML={{ __html: TECH_ART[1] }} style={{ display: 'contents' }} />
-                <div>
-                  <h3>Nhận dạng vân tay</h3>
-                  <p>Công nghệ quen thuộc, chi phí hợp lý, dễ dùng cho mọi lứa tuổi. Dùng cho chấm công, khóa cửa và kiểm soát ra vào.</p>
-                  <ul><li>Giá thiết bị tốt, phù hợp văn phòng nhỏ, cửa hàng</li><li>Lưu được nhiều vân tay cho mỗi người</li><li>Có dòng kết hợp vân tay, thẻ và mật mã</li></ul>
-                  <Link href="/may-cham-cong-bang-van-tay/">Xem máy chấm công vân tay →</Link>
-                </div>
-              </div>
-            </div>
-            <p className="more"><Link href="/video/">Xem video thiết bị thực tế →</Link></p>
+          <h2 className="big rv" style={{ marginBottom: 24 }}>Đã biết cần mua gì? Vào thẳng nhóm hàng</h2>
+          <div className="tgrid">
+            {TILES.map(([slug, name], k) => {
+              const t = tiles[k] || {};
+              return (
+                <Link key={slug} href={`/${slug}/`} className="tile rv">
+                  <span className="timg">{t.image && <Image src={t.image} alt={name} width={128} height={128} sizes="64px" />}</span>
+                  <span><b>{name}</b>{t.total > 0 && <span className="sd" style={{ display: 'block', fontSize: 14 }}>{t.total} sản phẩm</span>}</span>
+                </Link>
+              );
+            })}
           </div>
-          {faceTA.length > 0 && (
-            <div className="nh-best rv">
-              <div className="head-row" style={{ marginBottom: 16 }}><h3 style={{ margin: 0 }}>Máy chấm công khuôn mặt</h3><Link href="/may-cham-cong-bang-khuon-mat/">Xem tất cả →</Link></div>
-              <div className="product-grid">{faceTA.map((p) => <ProductCard key={p.slug} p={p} />)}</div>
-            </div>
-          )}
         </div>
       </section>
 
-      {/* 6. Cam kết */}
-      <section className="nh-cm">
+      {/* 6. Vì sao chọn CPSTECH */}
+      <section className="nh-why">
         <div className="wrap">
-          <h2 className="big rv">Cam kết của CPSTECH</h2>
-          <div className="cmrow">
-            {CAMKET.map(([t, d], k) => (
-              <div key={t} className="cmi rv">{svg(CM_ICONS[k], 'cic')}<b>{t}</b><span className="d">{d}</span></div>
-            ))}
+          <div className="band rv">
+            <h2>Vì sao chọn CPSTECH</h2>
+            <div className="wgrid">
+              {WHY.map(([t, d, p]) => <div key={t} className="wi">{svg(ico(p), 'wic')}<b>{t}</b><span>{d}</span></div>)}
+            </div>
           </div>
         </div>
       </section>
@@ -221,11 +233,11 @@ export default async function Home() {
         </section>
       )}
 
-      {/* 8. Hướng dẫn công nghệ, giải pháp mới */}
+      {/* 8. Kiến thức chọn thiết bị */}
       {posts.length > 0 && (
         <section className="nh-guide">
           <div className="wrap">
-            <div className="head-row rv"><h2 className="big">Hướng dẫn công nghệ, giải pháp mới</h2><Link href="/tin-tuc/">Xem tất cả bài viết →</Link></div>
+            <div className="head-row rv"><h2 className="big">Kiến thức chọn thiết bị</h2><Link href={guides.length >= 3 ? '/tu-van-chon-mua/' : '/tin-tuc/'}>Xem tất cả bài viết →</Link></div>
             <div className="g-grid">
               {posts.map((p) => (
                 <Link key={p.slug} href={href(p.slug)} className="gcard lift rv">
@@ -238,24 +250,13 @@ export default async function Home() {
         </section>
       )}
 
-      {/* 9. Câu hỏi thường gặp */}
-      <section className="wrap nh-faq">
-        <div className="l rv"><h2 className="big" style={{ marginBottom: 12 }}>Câu hỏi thường gặp</h2><p className="sd" style={{ fontSize: 15 }}>Chưa thấy câu trả lời? Gọi kỹ thuật {SITE.hotline}.</p></div>
-        <div className="r">
-          {FAQ.map(([q, a]) => <details key={q} className="rv"><summary>{q}</summary><p>{a}</p></details>)}
-        </div>
-      </section>
-
-      {/* Form khảo sát (form thật, gửi về hệ thống như cũ) */}
-      <section className="nh-cta" id="tu-van">
+      {/* 9. Câu hỏi thường gặp: tiêu đề giữa, câu hỏi chia 2 cột cân nhau */}
+      <section className="nh-faq">
         <div className="wrap">
-          <div className="panel rv">
-            <div className="l">
-              <p className="t1 serif">Sắp triển khai công trình?</p>
-              <h2>Nhận khảo sát và báo giá miễn phí</h2>
-              <p className="ph">Hà Nội 0944.343.868 · TP.HCM 0931.783.111</p>
-            </div>
-            <div className="r"><ContactForm compact sourceNote="Trang chủ – form khảo sát" /></div>
+          <h2 className="big rv" style={{ textAlign: 'center', marginBottom: 8 }}>Câu hỏi thường gặp</h2>
+          <p className="sd rv" style={{ textAlign: 'center', fontSize: 15, margin: '0 0 28px' }}>Chưa thấy câu trả lời? Gọi kỹ thuật <a href={`tel:${SITE.hotlineTel}`} style={{ color: '#8A6508', fontWeight: 700 }}>{SITE.hotline}</a>.</p>
+          <div className="fgrid">
+            {FAQ.map(([q, a]) => <details key={q} className="rv"><summary>{q}</summary><p>{a}</p></details>)}
           </div>
         </div>
       </section>
