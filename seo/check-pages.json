@@ -1,0 +1,29 @@
+{
+  "_ghi_chu": "Danh sách trang để script scripts/seo-check.mjs so sánh bản preview với cpstech.vn. Sửa tự do: thêm/bớt đường dẫn (bắt đầu và kết thúc bằng /). Lập 15/12/2026: trang chủ + danh mục chính + trang có nhiều lượt hiển thị nhất Search Console 90 ngày.",
+  "live": "https://cpstech.vn",
+  "pages": [
+    "/",
+    "/may-cham-cong/",
+    "/he-thong-thiet-bi-kiem-soat-ra-vao/",
+    "/khoa-dien-tu-thong-minh/",
+    "/khoa-tu-ca-nhan-locker-thong-minh/",
+    "/may-cham-cong-bang-khuon-mat/",
+    "/tin-tuc/",
+    "/gioi-thieu-cpstech/",
+    "/lien-he/",
+    "/may-cham-cong-bang-van-tay-ronald-jack-x-88/",
+    "/quy-trinh-lap-dat-he-thong-kiem-soat-ra-vao/",
+    "/huong-dan-su-dung-khoa-tu-locker/",
+    "/khoa-tu-locker-the-tu-ma-so-uni-607-s-g/",
+    "/khoa-tu-locker-thong-minh-la-gi/",
+    "/may-cham-cong-bi-loi/",
+    "/he-thong-may-cham-cong-van-tay-tong-cong-ty-giay-viet-nam-bai-bang-phu-tho/",
+    "/vong-deo-tay-the-tu/",
+    "/khoa-tu-locker-dung-the-tu-dsm-5500/",
+    "/khoa-tu-locker-van-tay-ma-so-m-1703/",
+    "/the-tu-nhua-deo-tay-cho-tu-locker/",
+    "/mat-the-quen-ma-tu-locker-quy-trinh-mo-tu/",
+    "/kich-thuoc-tu-locker-va-cach-chon-khoa-tu/",
+    "/khoa-tu-locker-the-tu-rfid/"
+  ]
+}
