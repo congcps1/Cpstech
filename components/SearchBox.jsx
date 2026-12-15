@@ -6,7 +6,7 @@ import { formatVND, href } from '@/lib/site';
 const SB_URL = process.env.NEXT_PUBLIC_SUPABASE_URL;
 const SB_KEY = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
 // Ảnh thu nhỏ qua bộ tối ưu ảnh của Next (ảnh gốc 500–800px quá nặng cho ô 44px)
-const thumb = (src) => `/_next/image/?url=${encodeURIComponent(src)}&w=96&q=70`;
+const thumb = (src) => `/_next/image/?url=${encodeURIComponent(src)}&w=128&q=70`;
 
 // Ô tìm kiếm có gợi ý ngay khi gõ: danh mục, sản phẩm (ảnh + giá), bài viết.
 // Không phân biệt dấu, hiểu viết tắt (mcc, kvt, ksrv), gõ sai chính tả vẫn ra gợi ý gần đúng (hàm cps_search_suggest).
