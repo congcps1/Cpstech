@@ -1,5 +1,6 @@
 import { getCategories, getProducts, getPostSlugs, getPostCategories } from '@/lib/db';
 import { SITE, href, imgAbs } from '@/lib/site';
+import { SOLUTIONS } from '@/lib/solutions';
 
 export const revalidate = 86400;
 
@@ -31,6 +32,7 @@ export default async function sitemap() {
       })
       .filter(({ tree }) => products.some((p) => (p.category_slugs || []).some((s) => tree.has(s))))
       .map(({ c, tree }) => ({ url: u(c.slug), images: catImgs(tree, c.slug) })),
+    ...SOLUTIONS.map((x) => ({ url: u(`giai-phap/${x.slug}`) })),
     ...postCats.filter((c) => c.slug !== 'tin-tuc').map((c) => ({ url: u(c.slug) })),
     ...products.map((p) => ({ url: u(p.slug), lastModified: p.created_at, images: imgsOf(p) })),
     ...posts.map((p) => ({ url: u(p.slug), lastModified: p.updated_at || p.published_at })),

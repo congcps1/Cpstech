@@ -6,7 +6,8 @@ import { SITE, STATIC_SEO, og, href } from '@/lib/site';
 import JsonLd from '@/components/JsonLd';
 import { organization, website } from '@/lib/schema';
 import HomeReveal from '@/components/home/HomeReveal';
-import QuoteForm from '@/components/home/QuoteForm';
+import FlowSection from '@/components/home/FlowSection';
+import WhyBand from '@/components/home/WhyBand';
 import { HERO_SVG, SOL_ICONS } from '@/components/home/art';
 import './home.css';
 
@@ -23,28 +24,14 @@ const ROT = ['văn phòng, tòa nhà', 'nhà máy, khu công nghiệp', 'chung c
 const TICK = ['Hàng chính hãng 100%', 'Lắp đặt, bảo hành tận nơi', 'Khảo sát, tư vấn miễn phí', 'Báo giá đúng nhu cầu', 'Hỗ trợ kỹ thuật 24/7', 'Hơn 10 năm kinh nghiệm', 'Hơn 1.000 khách hàng', 'Thi công toàn quốc'];
 
 const SOLS = [
-  ['Văn phòng, tòa nhà', 'Khuôn mặt, thẻ, phân quyền tầng', '/he-thong-thiet-bi-kiem-soat-ra-vao/'],
-  ['Nhà trọ, chung cư mini', 'Cửa từ mỗi phòng một thẻ', '/kiem-soat-ra-vao-nha-tro-chung-cu-mini/'],
-  ['Gym, spa, bể bơi', 'Khóa tủ locker vòng đeo tay', '/khoa-tu-ca-nhan-locker-thong-minh/'],
+  ['Văn phòng, tòa nhà', 'Khuôn mặt, thẻ, phân quyền tầng', '/giai-phap/van-phong-toa-nha/'],
+  ['Nhà trọ, chung cư mini', 'Cửa từ mỗi phòng một thẻ', '/giai-phap/nha-tro-chung-cu-mini/'],
+  ['Gym, spa, bể bơi', 'Khóa tủ locker vòng đeo tay', '/giai-phap/gym-spa-be-boi/'],
   ['Nhà máy, KCN', 'Chấm công ca đông người', '/may-cham-cong-bang-khuon-mat/'],
-  ['Khách sạn, homestay', 'Khóa thẻ phòng, thang máy', '/khoa-khach-san/'],
-  ['Cửa kính, showroom', 'Khóa cửa kính, thả chốt', '/khoa-cua-kinh/'],
+  ['Khách sạn, homestay', 'Khóa thẻ phòng, thang máy', '/giai-phap/khach-san-homestay/'],
+  ['Cửa kính, showroom', 'Khóa cửa kính, thả chốt', '/giai-phap/cua-kinh-showroom/'],
 ];
 
-const STEPS = [
-  ['Gửi nhu cầu', 'Điền mẫu bên cạnh, hoặc gửi ảnh mặt bằng, danh sách thiết bị qua Zalo, email.'],
-  ['Khảo sát, tư vấn miễn phí', 'Kỹ thuật khảo sát tận nơi, đề xuất thiết bị theo ngân sách, kèm phương án tương đương nếu cần.'],
-  ['Nhận báo giá', 'Báo giá ghi rõ mã hàng, hãng, số lượng từng thiết bị.'],
-  ['Lắp đặt, bàn giao tận nơi', 'Thi công, cài đặt, hướng dẫn sử dụng; bảo hành chính hãng.'],
-];
-
-const WHY = [
-  ['Hơn 10 năm kinh nghiệm', 'Thi công cho doanh nghiệp, công trình trên toàn quốc.', '<path d="M4 21V5l8-2v18M12 9h8v12M7 8h2M7 12h2M7 16h2M15 13h2M15 17h2"/>'],
-  ['Khảo sát, lắp đặt tận nơi', 'Kỹ thuật đến tận công trình ở Hà Nội, TP.HCM và các tỉnh.', '<path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/>'],
-  ['Chính hãng, đủ CO, CQ', 'Đúng mã hàng của hãng.', '<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/>'],
-  ['Miễn phí giao hàng', 'Đơn từ 500.000đ, giao toàn quốc.', '<path d="M3 6h11v10H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/>'],
-  ['Đổi trả trong 7 ngày', 'Với hàng lỗi nhà sản xuất hoặc giao sai mẫu.', '<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>'],
-];
 
 const TILES = [
   ['may-cham-cong-bang-van-tay', 'Máy chấm công vân tay'],
@@ -67,7 +54,6 @@ const FAQ = [
 ];
 
 const svg = (s, cls) => <span className={cls} dangerouslySetInnerHTML={{ __html: s }} />;
-const ico = (p) => `<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#E8B931" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
 
 function Proj({ p, main }) {
   return (
@@ -123,7 +109,7 @@ export default async function Home() {
       </section>
 
       {/* 2. Giải pháp: 1 hàng */}
-      <section className="nh-sol">
+      <section className="nh-sol" id="giai-phap">
         <div className="wrap rv">
           <p className="eyebrow-c">Giải pháp theo công trình</p>
           <h2 className="big" style={{ textAlign: 'center' }}>Bạn đang cần giải pháp cho công trình nào?</h2>
@@ -140,22 +126,7 @@ export default async function Home() {
       </section>
 
       {/* 3. Từ yêu cầu tới bàn giao + form báo giá */}
-      <section className="nh-flow" id="tu-van">
-        <div className="wrap flow-in">
-          <div className="steps rv">
-            <h2 className="big">Từ yêu cầu tới bàn giao</h2>
-            <p className="sd" style={{ fontSize: 16, margin: '6px 0 28px' }}>Bốn bước để có hệ thống chạy ổn định cho công trình.</p>
-            <ol>
-              {STEPS.map(([t, d], k) => <li key={t}><span className="no">{k + 1}</span><div><b>{t}</b><p>{d}</p></div></li>)}
-            </ol>
-          </div>
-          <div className="qcard rv">
-            <h3>Gửi yêu cầu báo giá công trình</h3>
-            <p className="sd" style={{ fontSize: 15, margin: '0 0 18px' }}>Kỹ thuật sẽ liên hệ lại qua số điện thoại anh/chị để lại.</p>
-            <QuoteForm />
-          </div>
-        </div>
-      </section>
+      <FlowSection />
 
       {/* 4. Đã biết cần mua gì: vào thẳng nhóm hàng (thay khối Nhóm sản phẩm chính) + Sản phẩm bán chạy 2 hàng */}
       <section className="nh-tiles">
@@ -187,16 +158,7 @@ export default async function Home() {
       </section>
 
       {/* 6. Vì sao chọn CPSTECH */}
-      <section className="nh-why">
-        <div className="wrap">
-          <div className="band rv">
-            <h2>Vì sao chọn CPSTECH</h2>
-            <div className="wgrid">
-              {WHY.map(([t, d, p]) => <div key={t} className="wi">{svg(ico(p), 'wic')}<b>{t}</b><span>{d}</span></div>)}
-            </div>
-          </div>
-        </div>
-      </section>
+      <WhyBand />
 
       {/* 7. Công trình tiêu biểu */}
       {projects.length > 0 && (

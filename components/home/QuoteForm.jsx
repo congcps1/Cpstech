@@ -5,7 +5,7 @@ import { SITE } from '@/lib/site';
 const TYPES = ['Văn phòng, tòa nhà', 'Nhà trọ, chung cư mini', 'Gym, spa, bể bơi', 'Nhà máy, khu công nghiệp', 'Khách sạn, homestay', 'Cửa hàng, showroom', 'Khác'];
 
 // Form báo giá công trình ở trang chủ: gửi vào cps_contact_requests như form liên hệ cũ.
-export default function QuoteForm() {
+export default function QuoteForm({ defaultType = TYPES[0] }) {
   const [state, setState] = useState('idle');
   const [error, setError] = useState('');
 
@@ -53,7 +53,7 @@ export default function QuoteForm() {
       <div className="qf-grid">
         <label><span>Họ và tên <i>*</i></span><input name="name" required maxLength={120} autoComplete="name" /></label>
         <label><span>Số điện thoại <i>*</i></span><input name="phone" required inputMode="tel" maxLength={20} autoComplete="tel" /></label>
-        <label><span>Loại công trình</span><select name="type" defaultValue={TYPES[0]}>{TYPES.map((t) => <option key={t}>{t}</option>)}</select></label>
+        <label><span>Loại công trình</span><select name="type" defaultValue={TYPES.includes(defaultType) ? defaultType : TYPES[0]}>{TYPES.map((t) => <option key={t}>{t}</option>)}</select></label>
         <label><span>Email (không bắt buộc)</span><input name="email" type="email" maxLength={200} autoComplete="email" /></label>
       </div>
       <label><span>Nhu cầu <i>*</i></span><textarea name="need" rows={3} required maxLength={3000} placeholder="Ví dụ: văn phòng 2 tầng, 5 cửa, khoảng 60 nhân viên cần chấm công khuôn mặt" /></label>

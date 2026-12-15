@@ -332,3 +332,21 @@
 .sol:hover .sgo { color: #E8B931; border-color: rgba(255,255,255,.12); }
 .sol:hover .sar { background: #E8B931; color: #0F1B2D; transform: translateX(4px); }
 @media (max-width: 760px) { .sol b { min-height: 0; } .sol .sd { min-height: 0; } }
+
+/* ===== Trang giải pháp /giai-phap/<slug>/ (16/12) ===== */
+.sp-hero { background: #0F1B2D; color: #fff; padding: 40px 0 64px; }
+.sp-crumb { font-size: 14px; color: #9FB0C6; margin-bottom: 28px; }
+.sp-crumb a { color: #DCE3EC; }
+.sp-hero h1 { margin: 0 0 18px; max-width: 860px; font-size: clamp(1.8rem, 3.6vw, 2.8rem); line-height: 1.2; font-weight: 800; color: #fff; }
+.sp-intro { margin: 0 0 28px; max-width: 760px; font-size: 17px; color: #C9D3E0; line-height: 1.7; }
+.sp-cta { display: flex; flex-wrap: wrap; gap: 12px; }
+.nhome .pill-dark { border: 1px solid rgba(255,255,255,.5); color: #fff; font-weight: 600; }
+.sp-groups { padding: 64px 0 24px; }
+.sp-groups .tgrid { grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); }
+.sp-prods { padding: 48px 0 16px; }
+.sp-others { padding: 8px 0 56px; }
+.sp-olist { display: flex; flex-wrap: wrap; gap: 12px; }
+.sp-o { display: flex; align-items: center; gap: 12px; background: #fff; border: 1px solid #E5E1D6; border-radius: 999px; padding: 12px 22px; font-weight: 600; color: #0F1B2D; transition: border-color .25s, color .25s; }
+.sp-o span { color: #8A6508; }
+.sp-o:hover { border-color: #E8B931; color: #8A6508; }
+@media (max-width: 760px) { .sp-hero { padding: 28px 0 44px; } .sp-groups .tgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
