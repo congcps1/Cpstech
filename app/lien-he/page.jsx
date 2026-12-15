@@ -1,4 +1,6 @@
 import ContactForm from '@/components/ContactForm';
+import JsonLd from '@/components/JsonLd';
+import { organization } from '@/lib/schema';
 import { SITE, STATIC_SEO, og } from '@/lib/site';
 
 export const metadata = {
@@ -11,6 +13,7 @@ export const metadata = {
 export default function Contact() {
   return (
     <div className="container page">
+      <JsonLd data={organization()} />
       <h1>Liên hệ CPSTECH</h1>
       <p className="lead">{SITE.company}</p>
       <div className="contact-grid">
