@@ -466,3 +466,19 @@
 /* 16/12: các khối nền tối trang chủ cùng tông xanh với banner, sáng hơn chút */
 .nhome .pill-navy, .nh-why .band, .nh-flow .no, .sol .ici, .gcard .gcov, .cmi { background: #0A0840; }
 .sol:hover { background: #0A0840; border-color: #0A0840; }
+/* 16/12: "Đã biết cần mua gì" gọn lại kiểu thietbimang – 8 ô nhỏ 1 hàng (máy tính), 2 cột ngang (điện thoại) */
+.nh-tiles .tgrid { grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 14px; }
+.nh-tiles .tile { flex-direction: column; align-items: center; text-align: center; gap: 4px; padding: 12px 10px 14px; border-radius: 14px; }
+.nh-tiles .tile .timg { width: 100%; max-width: 110px; aspect-ratio: 1 / 1; height: auto; border-radius: 10px; background: #fff; }
+.nh-tiles .tile .timg img { width: 100%; height: 100%; object-fit: contain; }
+.nh-tiles .tile b { font-size: 14px; line-height: 1.35; margin-top: 6px; }
+.nh-tiles .tile .sd { font-size: 12px; }
+.nh-tiles .tile .sx { display: none; }
+@media (max-width: 1100px) { .nh-tiles .tgrid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media (max-width: 760px) {
+  .nh-tiles .tgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .nh-tiles .tile { flex-direction: row; text-align: left; gap: 10px; padding: 8px 10px; }
+  .nh-tiles .tile .timg { flex: 0 0 56px; width: 56px; max-width: 56px; }
+  .nh-tiles .tile b { margin-top: 0; font-size: 13px; }
+  .nh-tiles .tile .sd { display: none; }
+}
