@@ -42,7 +42,7 @@ export default async function SolutionPage({ params }) {
   const seen = new Set();
   const products = [];
   for (let i = 0; i < 8 && products.length < 8; i++)
-    for (const l of lists) { const p = l[i]; if (p && !seen.has(p.slug) && products.length < 8) { seen.add(p.slug); products.push(p); } }
+    for (const l of lists) { const p = l[i]; if (p && !p.discontinued && !seen.has(p.slug) && products.length < 8) { seen.add(p.slug); products.push(p); } }
   const others = SOLUTIONS.filter((x) => x.slug !== s.slug);
   // Mỗi nhóm một ảnh khác nhau (1 SP có thể nằm ở 2 nhóm)
   const used = new Set();
