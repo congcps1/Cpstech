@@ -41,6 +41,12 @@
 - Bản xem trước dùng bộ đệm dữ liệu riêng: sửa DB rồi xem preview có thể thấy dữ liệu cũ; kiểm tra trang SP chưa mở lần nào hoặc kiểm tra trên web thật sau khi lên.
 - Đo lượt bấm Gọi/Zalo: bảng contact_clicks + GA4 G-XEJ5T3M8F3. Vercel Analytics và tawk.to đếm lẫn bot (20–50 lượt/ngày nước ngoài); số đáng tin là Search Console và contact_clicks.
 
+## Trang chủ hướng giải pháp (lên 16/12, anh duyệt)
+- app/page.jsx + app/home.css (mọi lớp trong .nhome). Banner: components/home/art.js HERO_SVG (cảnh động CSS) + HERO_BG (nền sóng #0A0840). Khối: giải pháp (6 thẻ ảnh) → FlowSection (#tu-van, form báo giá → cps_contact_requests) → nhóm hàng TILES (ảnh anh chọn) + SP bán chạy + Máy chấm công khuôn mặt (giữ link nội bộ cũ) → WhyBand → công trình → Kiến thức (tư vấn chọn mua + 3 bài mới nhất) → FAQ.
+- 6 trang /giai-phap/<slug>/ từ lib/solutions.js (title dạng "Giải pháp [x] cho [công trình]"; KHÔNG dùng chữ "trọn gói", KHÔNG đặt title trùng từ khóa danh mục đang có hạng).
+- Header: bỏ thanh trên cùng, tìm kiếm thành icon, nút hotline + "Yêu cầu báo giá" (/#tu-van); menu bỏ Dịch vụ, Giới thiệu (còn ở chân trang). Điện thoại: thanh .mbar dưới cùng (Giải pháp, Zalo, Báo giá, Gọi). Chân trang + khối tối trang chủ màu #0A0840.
+- Trước khi lên: rà 868 URL sitemap cũ đều còn, trang chủ giữ đủ link nội bộ cũ; trang chủ GSC chỉ có từ khóa thương hiệu.
+
 ## Chi phí Vercel (giảm 13/12, anh duyệt)
 - Cache trang + fetch Supabase 1 ngày (86400). Làm mới khi sửa: trigger DB theo dòng → bảng cps_revalidate_queue → pg_cron `cps-flush-revalidate` mỗi phút POST /api/revalidate/ {paths} (sửa danh mục/redirect/thêm-ẩn SP → {all:true}). KHÔNG đổi lại thành revalidatePath('/', 'layout') mỗi lần sửa.
 - Deploy chỉ dựng sẵn danh mục + cps_pages; preview không dựng sẵn. Ảnh chỉ WebP, deviceSizes 384–1200.
