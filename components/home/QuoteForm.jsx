@@ -51,12 +51,12 @@ export default function QuoteForm() {
   return (
     <form className="qf" onSubmit={onSubmit}>
       <div className="qf-grid">
-        <label>Họ và tên <i>*</i><input name="name" required maxLength={120} autoComplete="name" /></label>
-        <label>Số điện thoại <i>*</i><input name="phone" required inputMode="tel" maxLength={20} autoComplete="tel" /></label>
-        <label>Loại công trình<select name="type" defaultValue={TYPES[0]}>{TYPES.map((t) => <option key={t}>{t}</option>)}</select></label>
-        <label>Email (không bắt buộc)<input name="email" type="email" maxLength={200} autoComplete="email" /></label>
+        <label><span>Họ và tên <i>*</i></span><input name="name" required maxLength={120} autoComplete="name" /></label>
+        <label><span>Số điện thoại <i>*</i></span><input name="phone" required inputMode="tel" maxLength={20} autoComplete="tel" /></label>
+        <label><span>Loại công trình</span><select name="type" defaultValue={TYPES[0]}>{TYPES.map((t) => <option key={t}>{t}</option>)}</select></label>
+        <label><span>Email (không bắt buộc)</span><input name="email" type="email" maxLength={200} autoComplete="email" /></label>
       </div>
-      <label>Nhu cầu <i>*</i><textarea name="need" rows={4} required maxLength={3000} placeholder="Ví dụ: văn phòng 2 tầng, 5 cửa, khoảng 60 nhân viên cần chấm công khuôn mặt" /></label>
+      <label><span>Nhu cầu <i>*</i></span><textarea name="need" rows={3} required maxLength={3000} placeholder="Ví dụ: văn phòng 2 tầng, 5 cửa, khoảng 60 nhân viên cần chấm công khuôn mặt" /></label>
       <div className="qf-file">
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5M4 20h16" /></svg>
         <div><b>Có ảnh mặt bằng hoặc danh sách thiết bị?</b><br />Gửi qua <a href={SITE.zalo} target="_blank" rel="noopener">Zalo {SITE.hotline}</a> hoặc <a href={`mailto:${SITE.email}`}>{SITE.email}</a></div>

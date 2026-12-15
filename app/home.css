@@ -275,3 +275,25 @@
   .nh-why .band { padding: 40px 20px; }
   .wgrid { gap: 22px; }
 }
+
+/* (16/12) Cân 2 cột: hai cột rộng bằng nhau, cao bằng nhau, 4 bước dàn đều theo chiều cao form */
+.flow-in { align-items: stretch; gap: 56px; }
+.nh-flow .steps { flex: 1 1 0; min-width: 300px; display: flex; flex-direction: column; padding-top: 36px; }
+.qcard { flex: 1 1 0; min-width: 300px; }
+.nh-flow .steps h2 { font-weight: 600; }
+.nh-flow ol { flex: 1; display: flex; flex-direction: column; justify-content: space-between; }
+.nh-flow li { padding-bottom: 0; }
+.nh-flow li:not(:last-child)::before { bottom: -100%; }
+.nh-flow ol { position: relative; }
+.nh-flow ol::before { content: ''; position: absolute; left: 31px; top: 32px; bottom: 32px; width: 2px; background: #D9D5C9; }
+.nh-flow li:not(:last-child)::before { display: none; }
+.nh-flow .no { position: relative; z-index: 1; }
+.qf label span i { color: #C2410C; font-style: normal; }
+@media (max-width: 1000px) {
+  .nh-flow .steps { flex-basis: 100%; padding-top: 0; }
+  .qcard { flex-basis: 100%; }
+  .nh-flow ol { gap: 26px; justify-content: flex-start; }
+}
+@media (max-width: 760px) {
+  .nh-flow ol::before { left: 23px; top: 24px; bottom: 24px; }
+}
