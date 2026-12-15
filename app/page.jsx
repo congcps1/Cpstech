@@ -92,7 +92,7 @@ export default async function Home() {
             <div className="shade" />
             <div className="txt">
               <p className="lead1 serif u1">Giải pháp trọn gói</p>
-              <h1 className="u2">Hệ thống kiểm soát ra vào, máy chấm công &amp; khóa cửa điện tử thông minh</h1>
+              <h1>Hệ thống kiểm soát ra vào, máy chấm công &amp; khóa cửa điện tử thông minh</h1>
               <p className="rot u3">Thi công cho
                 <span className="rot-win"><span className="rot-list">{[...ROT, ROT[0]].map((w, k) => <span key={k}>{w}</span>)}</span></span>
               </p>

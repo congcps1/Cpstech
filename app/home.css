@@ -37,7 +37,7 @@
 .nh-hero .tick-in span { padding: 16px 28px; font-size: 15px; white-space: nowrap; color: #DCE3EC; }
 .nh-hero .tick-in b { color: #E8B931; margin-right: 8px; }
 @keyframes nh-marq { from { transform: translateX(0); } to { transform: translateX(-50%); } }
-@keyframes nh-up { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: none; } }
+@keyframes nh-up { from { opacity: .2; transform: translateY(30px); } to { opacity: 1; transform: none; } }
 .nh-hero .u1 { animation: nh-up .8s .2s ease-out both; } .nh-hero .u2 { animation: nh-up .8s .45s ease-out both; } .nh-hero .u3 { animation: nh-up .8s .7s ease-out both; } .nh-hero .u4 { animation: nh-up .8s .95s ease-out both; } .nh-hero .u5 { animation: nh-up .8s 1.2s ease-out both; }
 
 /* Cảnh động trong banner (12 giây một vòng) */
