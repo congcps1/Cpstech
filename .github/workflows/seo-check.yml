@@ -1,5 +1,5 @@
 # Kiểm tra SEO tự động mỗi khi Vercel tạo xong bản preview. Chạy trên GitHub (không nằm trong build Vercel),
-# chỉ đọc trang, không chặn deploy. Lệch thì báo đỏ + ghi bình luận vào commit (GitHub gửi email cho chủ repo).
+# chỉ đọc trang, không chặn deploy. Cần GitHub secret VERCEL_AUTOMATION_BYPASS_SECRET (đã tạo 15/12). Lệch thì báo đỏ + ghi bình luận vào commit (GitHub gửi email cho chủ repo).
 name: Kiểm tra SEO preview
 on:
   deployment_status:
