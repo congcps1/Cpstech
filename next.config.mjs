@@ -5,6 +5,8 @@ const STORAGE = 'https://4hahhr1qlrehla11.public.blob.vercel-storage.com/cpstech
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   trailingSlash: true,
+  // Dựng sẵn ~870 trang khi deploy: mỗi lần chỉ 4 trang song song, lỗi mạng thì thử lại (tránh dồn tải Supabase gói miễn phí).
+  experimental: { staticGenerationMaxConcurrency: 4, staticGenerationRetryCount: 2 },
   images: {
     // Chỉ WebP (bỏ AVIF) và ít cỡ ảnh hơn để giảm số lượt biến đổi ảnh (Image Optimization) của Vercel.
     formats: ['image/webp'],

@@ -27,10 +27,12 @@ export const dynamicParams = true;
 const RESERVED = new Set(['lien-he', 'tin-tuc', 'video', 'tim-kiem', 'quan-tri', 'api', 'chinh-sach-doi-tra', 'chinh-sach-van-chuyen-doi-tra', 'giai-phap']);
 
 export async function generateStaticParams() {
-  // Chỉ bản chính dựng sẵn, và chỉ danh mục + trang tĩnh (khoảng 150 trang) để mỗi lần deploy không ghi lại cả nghìn trang.
-  // Sản phẩm, bài viết dựng khi có người/bot vào lần đầu rồi giữ cache 1 ngày (làm mới ngay khi sửa).
+  // Bản chính: dựng sẵn MỌI trang (danh mục, trang tĩnh, sản phẩm, bài viết – khoảng 870 trang) khi deploy,
+  // để cả lần mở đầu tiên sau mỗi lần deploy cũng lấy trang có sẵn (trước 16/12 chỉ dựng sẵn danh mục → SP/bài
+  // lần đầu chậm ~3s). Số trang dựng song song bị giới hạn trong next.config (staticGenerationMaxConcurrency)
+  // để không dồn tải Supabase. Bản xem trước không dựng sẵn.
   if (process.env.VERCEL_ENV !== 'production') return [];
-  const slugs = await getAllPageSlugs({ light: true });
+  const slugs = await getAllPageSlugs();
   return slugs.filter((slug) => !RESERVED.has(slug)).map((slug) => ({ slug, q: [] }));
 }
 
