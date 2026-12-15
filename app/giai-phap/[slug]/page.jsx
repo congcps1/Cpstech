@@ -44,6 +44,9 @@ export default async function SolutionPage({ params }) {
   for (let i = 0; i < 8 && products.length < 8; i++)
     for (const l of lists) { const p = l[i]; if (p && !seen.has(p.slug) && products.length < 8) { seen.add(p.slug); products.push(p); } }
   const others = SOLUTIONS.filter((x) => x.slug !== s.slug);
+  // Mỗi nhóm một ảnh khác nhau (1 SP có thể nằm ở 2 nhóm)
+  const used = new Set();
+  const imgs = tiles.map((t) => { const i = (t.images || []).find((x) => !used.has(x)) || t.image; if (i) used.add(i); return i; });
 
   return (
     <div className="nhome">
@@ -70,12 +73,12 @@ export default async function SolutionPage({ params }) {
             {s.groups.map(([c, name, d], k) => {
               const t = tiles[k] || {};
               return (
-                <Link key={c} href={`/${c}/`} className="tile rv">
-                  <span className="timg">{t.image && <Image src={t.image} alt={name} width={256} height={256} sizes="(max-width: 760px) 40vw, 256px" />}</span>
-                  <b>{name}</b>
+                <Link key={c} href={`/${c}/`} className="tile tile-h rv">
+                  <span className="timg">{imgs[k] && <Image src={imgs[k]} alt={name} width={256} height={256} sizes="(max-width: 760px) 40vw, 256px" />}</span>
+                  <span className="tbody"><b>{name}</b>
                   <span className="sd">{d}</span>
                   {t.total > 0 && <span className="sd" style={{ fontWeight: 600 }}>{t.total} sản phẩm</span>}
-                  <span className="sx">Xem nhóm hàng →</span>
+                  <span className="sx">Xem nhóm hàng →</span></span>
                 </Link>
               );
             })}

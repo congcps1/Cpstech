@@ -350,3 +350,9 @@
 .sp-o span { color: #8A6508; }
 .sp-o:hover { border-color: #E8B931; color: #8A6508; }
 @media (max-width: 760px) { .sp-hero { padding: 28px 0 44px; } .sp-groups .tgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.sp-groups .tgrid { grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); }
+.tile.tile-h { flex-direction: row; align-items: center; gap: 22px; padding: 18px; }
+.tile-h .timg { flex: 0 0 150px; width: 150px; aspect-ratio: 1 / 1; }
+.tile-h .tbody { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.tile-h b { margin-top: 0; font-size: 20px; }
+@media (max-width: 760px) { .sp-groups .tgrid { grid-template-columns: 1fr; } .tile-h .timg { flex-basis: 110px; width: 110px; } .tile-h b { font-size: 17px; } }
