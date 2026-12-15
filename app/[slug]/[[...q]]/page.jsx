@@ -276,7 +276,7 @@ export default async function SlugPage({ params }) {
             {p.brand && <span className="brand">{p.brand}</span>}
             <h1>{p.name}</h1>
             <div className="price price-lg">
-              {p.discontinued ? <strong className="contact-price">Ngừng kinh doanh</strong> : p.sale_price || p.price ? (
+              {p.discontinued ? <span className="muted">Ngừng kinh doanh</span> : p.sale_price || p.price ? (
                 <>
                   <strong>{formatVND(p.sale_price || p.price)}</strong>
                   {hasSale && <del>{formatVND(p.price)}</del>}
