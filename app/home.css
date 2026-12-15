@@ -332,3 +332,22 @@
 .sol:hover .sgo { color: #E8B931; border-color: rgba(255,255,255,.12); }
 .sol:hover .sar { background: #E8B931; color: #0F1B2D; transform: translateX(4px); }
 @media (max-width: 760px) { .sol b { min-height: 0; } .sol .sd { min-height: 0; } }
+
+/* (16/12) Ô giải pháp có ảnh công trình làm mờ phía sau (kiểu ecobamboo) */
+.sol.sol-ph { min-height: 260px; padding: 26px 22px 22px; gap: 10px; background: #fff; border: 1px solid #E8E3D8; }
+.sol-ph .sbg { object-fit: cover; transform: scale(1.02); transition: transform .8s ease; z-index: 0; }
+.sol-ph .sveil { position: absolute; inset: 0; z-index: 0; background: linear-gradient(180deg, rgba(250,249,246,.95) 0%, rgba(250,249,246,.88) 45%, rgba(250,249,246,.7) 100%); transition: background .45s ease; }
+.sol-ph b, .sol-ph .sd, .sol-ph .sgo2 { position: relative; z-index: 1; }
+.sol-ph b { font-size: 19px; min-height: 0; display: block; color: #0F1B2D; }
+.sol-ph .sd { font-size: 14px; color: #4A5565; min-height: 0; line-height: 1.55; }
+.sol-ph .sgo2 { margin-top: auto; padding-bottom: 6px; border-bottom: 2px solid rgba(138,101,8,.35); font-size: 14px; font-weight: 700; color: #8A6508; align-self: stretch; }
+.sol-ph .sgo2 span { display: inline-block; margin-left: 6px; transition: transform .3s ease; }
+.sol-ph::before { content: ''; position: absolute; left: 0; top: 18px; bottom: 18px; width: 4px; border-radius: 0 4px 4px 0; background: #E8B931; z-index: 1; opacity: 0; transition: opacity .3s ease; }
+.sol.sol-ph:hover { background: #fff; color: #0F1B2D; border-color: #E8B931; box-shadow: 0 22px 44px rgba(15,27,45,.14); }
+.sol-ph:hover .sbg { transform: scale(1.08); }
+.sol-ph:hover .sveil { background: linear-gradient(180deg, rgba(250,249,246,.92) 0%, rgba(250,249,246,.72) 45%, rgba(250,249,246,.35) 100%); }
+.sol-ph:hover::before { opacity: 1; }
+.sol-ph:hover .sd { color: #2F3A4A; }
+.sol-ph:hover .sgo2 { border-color: #8A6508; }
+.sol-ph:hover .sgo2 span { transform: translateX(4px); }
+@media (max-width: 760px) { .sol.sol-ph { min-height: 220px; } }

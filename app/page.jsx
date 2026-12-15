@@ -7,7 +7,7 @@ import JsonLd from '@/components/JsonLd';
 import { organization, website } from '@/lib/schema';
 import HomeReveal from '@/components/home/HomeReveal';
 import QuoteForm from '@/components/home/QuoteForm';
-import { HERO_SVG, SOL_ICONS } from '@/components/home/art';
+import { HERO_SVG } from '@/components/home/art';
 import './home.css';
 
 export const revalidate = 86400;
@@ -22,13 +22,15 @@ export const metadata = {
 const ROT = ['văn phòng, tòa nhà', 'nhà máy, khu công nghiệp', 'chung cư mini, nhà trọ', 'phòng gym, spa, bể bơi', 'khách sạn, homestay'];
 const TICK = ['Hàng chính hãng 100%', 'Lắp đặt, bảo hành tận nơi', 'Khảo sát, tư vấn miễn phí', 'Báo giá đúng nhu cầu', 'Hỗ trợ kỹ thuật 24/7', 'Hơn 10 năm kinh nghiệm', 'Hơn 1.000 khách hàng', 'Thi công toàn quốc'];
 
+const BLOB = 'https://4hahhr1qlrehla11.public.blob.vercel-storage.com/';
+// Ảnh nền mờ cho từng ô giải pháp: lấy từ ảnh công trình / bài viết đã có trên web
 const SOLS = [
-  ['Văn phòng, tòa nhà', 'Khuôn mặt, thẻ, phân quyền tầng', '/he-thong-thiet-bi-kiem-soat-ra-vao/'],
-  ['Nhà trọ, chung cư mini', 'Cửa từ mỗi phòng một thẻ', '/kiem-soat-ra-vao-nha-tro-chung-cu-mini/'],
-  ['Gym, spa, bể bơi', 'Khóa tủ locker vòng đeo tay', '/khoa-tu-ca-nhan-locker-thong-minh/'],
-  ['Nhà máy, KCN', 'Chấm công ca đông người', '/may-cham-cong-bang-khuon-mat/'],
-  ['Khách sạn, homestay', 'Khóa thẻ phòng, thang máy', '/khoa-khach-san/'],
-  ['Cửa kính, showroom', 'Khóa cửa kính, thả chốt', '/khoa-cua-kinh/'],
+  ['Văn phòng, tòa nhà', 'Ra vào bằng khuôn mặt, thẻ; phân quyền theo tầng, phòng.', '/he-thong-thiet-bi-kiem-soat-ra-vao/', BLOB + 'cpstech/wm5/2017/12/keangnam-hanoi-landmark-tower-office-for-lease-in-pham-hung6.webp'],
+  ['Nhà trọ, chung cư mini', 'Cửa từ mỗi phòng một thẻ, mất thẻ khóa ngay.', '/kiem-soat-ra-vao-nha-tro-chung-cu-mini/', BLOB + 'cpstech/wm5/2025/06/ocean-park-1.webp'],
+  ['Gym, spa, bể bơi', 'Khóa tủ locker dùng vòng đeo tay, không cần chìa.', '/khoa-tu-ca-nhan-locker-thong-minh/', '/cong-trinh/san-golf-song-gia/khoa-tu-do-dung-the-san-golf-song-gia-1.webp'],
+  ['Nhà máy, KCN', 'Chấm công khuôn mặt cho ca đông người, tủ đồ công nhân.', '/may-cham-cong-bang-khuon-mat/', BLOB + 'cpstech/wm5/2017/06/matsuo-slide.webp'],
+  ['Khách sạn, homestay', 'Khóa thẻ phòng, phần mềm lễ tân, thẻ thang máy.', '/khoa-khach-san/', BLOB + 'cpstech/wm5/2017/09/khoa-the-tu-2.webp'],
+  ['Cửa kính, showroom', 'Khóa cửa kính dùng pin hoặc khóa thả chốt kèm đầu đọc.', '/khoa-cua-kinh/', BLOB + 'cpstech/wm5/2025/06/315b5a7c-98e1-47a1-a418-90378128a4f5.webp'],
 ];
 
 const STEPS = [
@@ -128,11 +130,12 @@ export default async function Home() {
           <p className="eyebrow-c">Giải pháp theo công trình</p>
           <h2 className="big" style={{ textAlign: 'center' }}>Bạn đang cần giải pháp cho công trình nào?</h2>
           <div className="solrow">
-            {SOLS.map(([t, d, u], k) => (
-              <Link key={t} href={u} className="sol lift">
-                <span className="snum" aria-hidden="true">{String(k + 1).padStart(2, '0')}</span>
-                {svg(SOL_ICONS[k], 'ici')}<b>{t}</b><span className="sd">{d}</span>
-                <span className="sgo"><span>Xem giải pháp</span><span className="sar" aria-hidden="true">→</span></span>
+            {SOLS.map(([t, d, u, img]) => (
+              <Link key={t} href={u} className="sol sol-ph lift">
+                <Image src={img} alt="" fill sizes="(max-width: 760px) 62vw, 384px" className="sbg" />
+                <span className="sveil" aria-hidden="true" />
+                <b>{t}</b><span className="sd">{d}</span>
+                <span className="sgo2">Xem giải pháp <span aria-hidden="true">→</span></span>
               </Link>
             ))}
           </div>
