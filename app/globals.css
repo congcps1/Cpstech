@@ -598,3 +598,5 @@ h1 { font-size: clamp(1.7rem, 3.5vw, 2.4rem); }
   body { padding-bottom: calc(66px + env(safe-area-inset-bottom)); }
 }
 @media (max-width: 760px) { .mbar-i.mbar-zalo { background: #0068FF; color: #fff; } }
+/* 16/12: chân trang cùng tông xanh đậm với banner trang chủ */
+.footer { background: #0A0840; }

@@ -12,6 +12,7 @@ export default function Footer() {
             <span className="logo-text"><strong><span className="lw-a">CPS</span><span className="lw-b">TECH</span></strong><small>{SITE.tagline}</small></span>
           </div>
           <p className="muted-light">{SITE.description}</p>
+          <p className="muted-light">Giờ làm việc: {SITE.hours}</p>
           <p className="footer-social">
             <a href={SITE.facebook} target="_blank" rel="noopener">Facebook</a> ·{' '}
             <a href={SITE.youtube} target="_blank" rel="noopener">YouTube</a> ·{' '}

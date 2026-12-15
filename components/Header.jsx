@@ -30,14 +30,6 @@ export default function Header({ menu = MAIN_MENU }) {
 
   return (
     <header className="header">
-      <div className="topbar">
-        <div className="container topbar-inner">
-          <span>{SITE.hours}</span>
-          <span>
-            Hotline: <a href={`tel:${SITE.hotlineTel}`}>{SITE.hotline}</a> · <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
-          </span>
-        </div>
-      </div>
       <div className="container nav-row">
         <Link href="/" className="logo" aria-label="CPSTECH – Trang chủ">
           <LogoMark />

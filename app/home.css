@@ -463,3 +463,6 @@
 .nh-hero .lead1, .nh-hero .lead1.serif { font-style: normal; }
 /* 16/12: máy tính – tủ dịch sát phải, mép tủ cách nút Zalo khoảng 15px */
 @media (min-width: 761px) { .nh-hero .hsc { right: 82px; } }
+/* 16/12: các khối nền tối trang chủ cùng tông xanh với banner, sáng hơn chút */
+.nhome .pill-navy, .nh-why .band, .nh-flow .no, .sol .ici, .gcard .gcov, .cmi { background: #16137A; }
+.sol:hover { background: #16137A; border-color: #16137A; }
