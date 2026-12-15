@@ -36,6 +36,7 @@
 - Phụ kiện xếp cuối danh mục (15/12, log 639/642): lib/db.js ACC_CATS (phu-kien-khoa-dien-tu, phu-kien-may-cham-cong, phu-kien-an-ninh-cong, phu-kien-kiem-soat-ra-vao); getCategoryProductsPage phân trang 3 nhóm: chính → phụ → phụ kiện. Thêm danh mục phụ kiện mới thì bổ sung ACC_CATS. Danh mục /phu-kien-khoa-dien-tu/ (3 SP Solity).
 - Kiểm tra SEO tự động (15/12, log 640–643): seo/check-pages.json (23 trang, sửa được), scripts/seo-check.mjs (chỉ đọc), .github/workflows/seo-check.yml chạy khi Vercel gắn status ✔ cho nhánh ≠ main; lệch → GitHub báo đỏ + bình luận commit. Dùng secret VERCEL_AUTOMATION_BYPASS_SECRET (Vercel Protection Bypass, ghi chú "GitHub Action kiem tra SEO"). Xem kết quả: gh api repos/congcps1/cpstech/actions/runs (log tải được qua /runs/<id>/logs). Chạy tay: Vercel sandbox + VERCEL_SHARE.
 - Anh không rành kỹ thuật (15/12): báo kết quả bằng lời dễ hiểu; việc an toàn, tốt cho SEO/web thì cứ làm; có rủi ro mới hỏi.
+- Ảnh qua /_next/image chỉ dùng cỡ w trong imageSizes [64,128,256] hoặc deviceSizes [384..1200]; cỡ khác lỗi 400 (gợi ý tìm kiếm từng mất ảnh vì w=96, sửa 15/12 log 660).
 - Đo lượt bấm Gọi/Zalo: bảng contact_clicks + GA4 G-XEJ5T3M8F3. Vercel Analytics và tawk.to đếm lẫn bot (20–50 lượt/ngày nước ngoài); số đáng tin là Search Console và contact_clicks.
 
 ## Chi phí Vercel (giảm 13/12, anh duyệt)
@@ -49,7 +50,7 @@
 - Ảnh dựng bằng canvas trong trình duyệt trên trang nhánh xem trước + route tạm POST /api/tmp-up (lưu Blob), ảnh gá/exit để ở public/tmp-combo/ của nhánh tmp-combo. Xong gỡ.
 
 ## Việc còn treo
-- Nhánh đã gộp, nhờ anh xóa khi rảnh: phu-kien-cuoi, seo-check, postcat-seo, thu-seo-check, schema-ship (giữ tmp-combo).
+- Nhánh đã gộp, nhờ anh xóa khi rảnh: phu-kien-cuoi, seo-check, postcat-seo, thu-seo-check, schema-ship, search-thumb (giữ tmp-combo).
 - Mỗi lần đẩy nhánh preview: xem kết quả kiểm tra SEO tự động (gh api .../actions/runs) trước khi xin anh duyệt merge.
 - 16/12 9h13: báo anh chi phí Vercel/ngày trước–sau (đã hẹn lịch nhắc).
 - Bing Webmaster: vài ngày sau 14/12 xem cảnh báo "trang không gửi qua IndexNow" đã hết chưa (đã gửi bù 115 trang, trả 200).
