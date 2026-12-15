@@ -453,3 +453,6 @@
   .nh-hero .box { background: #082A6B; }
   .nh-hero .hbg { height: 100%; }
 }
+/* Nền banner dạng sóng xanh đậm (16/12, anh chọn thử) */
+.nh-hero .box { background: #0A0840; }
+.nh-hero .shade { background: linear-gradient(90deg, rgba(4,3,30,.7) 0%, rgba(4,3,30,.35) 38%, rgba(4,3,30,0) 55%); }
