@@ -52,6 +52,7 @@
 - Banner: KHÔNG dùng filter blur (feGaussianBlur) trong SVG động – làm điện thoại giật (sửa 16/12, commit e1d6f82: vầng sáng = radialGradient #hglow; .hsc/.hbg translateZ(0); tắt nhấp nháy nền trên mobile).
 - Người trong cảnh: quét mặt → cửa mở → quẹt tủ 04 (cánh tủ có số 04) → đi thẳng qua trước tủ ra khỏi khung. Máy tính: .hsc right 82px (mép tủ cách nút Zalo ~15px). Chữ trên H1: "Giải pháp theo công trình" (đứng thẳng).
 - Ô nhóm hàng (TILES, app/page.jsx): [danh mục, tên, ảnh anh chọn]: UA300 ZKTeco, AI07F, Kiểm soát thang máy (EC10) thay Máy chấm công thẻ từ, bộ SF200, cổng xoay, Solity GP-6000BK, khóa khách sạn, EMP118. Ẩn số SP khi <5. Máy tính 8 ô 1 hàng, điện thoại 2 cột.
+- Ảnh nền mờ khối "Từ yêu cầu tới bàn giao" (lên 16/12 18h10, log 764; hiện ở trang chủ + 6 trang giải pháp): ảnh kỹ thuật viên cầm sổ khảo sát (anh gửi, tạo bằng AI, em in chữ CPSTECH lên mũ). .nh-flow::before opacity .2. Máy tính ≥1100: public/tu-van-bg-wide.webp (ảnh nối dài 2 bên mờ về màu nền #F6F5F1, cao 860, vị trí calc(50vw - 2206px) để người nằm sau cột 4 bước, không bị form che, màn rộng không thấy cạnh cắt); 761–1099: tu-van-bg-1344.webp cover; điện thoại: tu-van-bg-800.webp cao 460, mép dưới mờ dần. Anh chê tranh vẽ kỹ thuật viên; KHÔNG dùng ảnh mẫu có logo Smartech/SmartLife (ảnh công ty khác).
 - WhyBand Đổi trả: chỉ ghi "Hàng lỗi hoặc giao nhầm mẫu được đổi miễn phí." (anh bỏ câu hoàn 85% ở trang chủ; trang chính sách + Merchant Center vẫn giữ 85%).
 - Theo dõi GSC 2 tuần sau 16/12 (nhóm khóa tủ locker, trang chủ thương hiệu, 6 trang /giai-phap/ đã được lập chỉ mục chưa).
 
@@ -66,7 +67,7 @@
 - Ảnh dựng bằng canvas trong trình duyệt trên trang nhánh xem trước + route tạm POST /api/tmp-up (lưu Blob), ảnh gá/exit để ở public/tmp-combo/ của nhánh tmp-combo. Xong gỡ.
 
 ## Việc còn treo
-- Nhánh: chỉ còn main + tmp-combo. 16/12 đã xóa trang-chu-giai-phap, trang-chu-giai-phap-v2, banner-muot, banner-anh-that, cache-dung-san, banner-ve-dep. Xóa bằng JS trên trang branches (bấm nút có aria-labelledby 'Delete branch' trong hàng) vì khung trình duyệt hẹp không bấm được. Xóa nhánh: git/gh bị proxy chặn → dùng trình duyệt tích hợp (đã đăng nhập GitHub congcps1) tại github.com/congcps1/cpstech/branches/all, nút "Delete branch"; chỉ xóa nhánh đã gộp (gh api compare main...<nhánh> ahead_by=0) và phải được anh đồng ý (auto mode chặn nếu chưa hỏi).
+- Nhánh: main + tmp-combo + nen-mo-tu-van (đã gộp 16/12, chờ anh đồng ý xóa). 16/12 đã xóa trang-chu-giai-phap, trang-chu-giai-phap-v2, banner-muot, banner-anh-that, cache-dung-san, banner-ve-dep. Xóa bằng JS trên trang branches (bấm nút có aria-labelledby 'Delete branch' trong hàng) vì khung trình duyệt hẹp không bấm được. Xóa nhánh: git/gh bị proxy chặn → dùng trình duyệt tích hợp (đã đăng nhập GitHub congcps1) tại github.com/congcps1/cpstech/branches/all, nút "Delete branch"; chỉ xóa nhánh đã gộp (gh api compare main...<nhánh> ahead_by=0) và phải được anh đồng ý (auto mode chặn nếu chưa hỏi).
 - Mỗi lần đẩy nhánh preview: xem kết quả kiểm tra SEO tự động (gh api .../actions/runs) trước khi xin anh duyệt merge.
 - 16/12 9h13: báo anh chi phí Vercel/ngày trước–sau (đã hẹn lịch nhắc).
 - Bing Webmaster: vài ngày sau 14/12 xem cảnh báo "trang không gửi qua IndexNow" đã hết chưa (đã gửi bù 115 trang, trả 200).
