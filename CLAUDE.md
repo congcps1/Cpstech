@@ -47,6 +47,8 @@
 - 6 trang /giai-phap/<slug>/ từ lib/solutions.js (title dạng "Giải pháp [x] cho [công trình]"; KHÔNG dùng chữ "trọn gói", KHÔNG đặt title trùng từ khóa danh mục đang có hạng).
 - Header: bỏ thanh trên cùng, tìm kiếm thành icon, nút hotline + "Yêu cầu báo giá" (/#tu-van); menu bỏ Dịch vụ, Giới thiệu (còn ở chân trang). Điện thoại: thanh .mbar dưới cùng (Giải pháp, Zalo, Báo giá, Gọi). Chân trang + khối tối trang chủ màu #0A0840.
 - Trước khi lên: rà 868 URL sitemap cũ đều còn, trang chủ giữ đủ link nội bộ cũ; trang chủ GSC chỉ có từ khóa thương hiệu. Sau khi lên: 874/874 URL trả 200.
+- Banner vẽ chi tiết (lên 16/12 12h36, log 763, anh duyệt): HERO_SVG sinh bằng script (người vest + thẻ NV, máy quét mặt trên trụ, cửa kính khung nhôm, tủ gỗ + khóa thẻ từ thu nhỏ 0,65, camera, cây, sàn bóng). Người đứng sát tủ x 424, tay ngang khóa 04. Dáng đi mềm: .la/.lb (đùi) chứa .ka/.kb (cẳng chân, gập gối), .pb nhún, .sw bọc .ar vung tay trước, .aa tay sau – keyframes wLA/wLB/wKA/wKB/wAF/wAB/wBob cuối app/home.css. KHÔNG dùng transform scale/rotate trong thuộc tính SVG (vì .hsc * transform-box: fill-box làm lệch) – tính sẵn tọa độ.
+- Bộ lọc deploy: nếu đẩy CLAUDE.md khi bản code trước CHƯA dựng xong, Vercel so với mốc cũ → vẫn deploy (an toàn, chỉ tốn 1 lần build). Đẩy ghi chú sau khi deploy code xong.
 - Banner: KHÔNG dùng filter blur (feGaussianBlur) trong SVG động – làm điện thoại giật (sửa 16/12, commit e1d6f82: vầng sáng = radialGradient #hglow; .hsc/.hbg translateZ(0); tắt nhấp nháy nền trên mobile).
 - Người trong cảnh: quét mặt → cửa mở → quẹt tủ 04 (cánh tủ có số 04) → đi thẳng qua trước tủ ra khỏi khung. Máy tính: .hsc right 82px (mép tủ cách nút Zalo ~15px). Chữ trên H1: "Giải pháp theo công trình" (đứng thẳng).
 - Ô nhóm hàng (TILES, app/page.jsx): [danh mục, tên, ảnh anh chọn]: UA300 ZKTeco, AI07F, Kiểm soát thang máy (EC10) thay Máy chấm công thẻ từ, bộ SF200, cổng xoay, Solity GP-6000BK, khóa khách sạn, EMP118. Ẩn số SP khi <5. Máy tính 8 ô 1 hàng, điện thoại 2 cột.
@@ -75,6 +77,6 @@
 - Khoảng 15–17/12: kiểm tra Merchant Center (số SP được duyệt; nếu bị hạn chế vì nhãn trên ảnh thì đề xuất bật "tự động cải thiện hình ảnh").
 
 ## Đã bỏ (13/12) – không đề xuất lại
-- 16/12: anh KHÔNG duyệt banner ảnh công trình thật (3 ảnh chuyển + hiệu ứng, nhánh banner-anh-that) – chê xấu. Giữ banner hoạt hình. Nhánh banner-anh-that, cache-dung-san chờ anh đồng ý xóa.
+- 16/12: anh KHÔNG duyệt banner ảnh công trình thật (3 ảnh chuyển + hiệu ứng, nhánh banner-anh-that) – chê xấu. Giữ banner hoạt hình. Nhánh banner-anh-that, cache-dung-san, banner-ve-dep (đã gộp) chờ anh đồng ý xóa.
 - Anh không gửi nữa: ảnh X-88, catalogue 8 mẫu máy chấm công, số vân tay D800G, ảnh lớn Kaadas 5011, nhân viên tawk property "C".
 - Anh không duyệt: khối "Khách hàng tiêu biểu" trang chủ; thêm link bài công trình vào trang giải pháp.
