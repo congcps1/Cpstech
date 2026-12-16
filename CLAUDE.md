@@ -66,7 +66,7 @@
 - Ảnh dựng bằng canvas trong trình duyệt trên trang nhánh xem trước + route tạm POST /api/tmp-up (lưu Blob), ảnh gá/exit để ở public/tmp-combo/ của nhánh tmp-combo. Xong gỡ.
 
 ## Việc còn treo
-- Nhánh: chỉ còn main + tmp-combo. 16/12 đã xóa trang-chu-giai-phap, trang-chu-giai-phap-v2, banner-muot. Xóa nhánh: git/gh bị proxy chặn → dùng trình duyệt tích hợp (đã đăng nhập GitHub congcps1) tại github.com/congcps1/cpstech/branches/all, nút "Delete branch"; chỉ xóa nhánh đã gộp (gh api compare main...<nhánh> ahead_by=0) và phải được anh đồng ý (auto mode chặn nếu chưa hỏi).
+- Nhánh: chỉ còn main + tmp-combo. 16/12 đã xóa trang-chu-giai-phap, trang-chu-giai-phap-v2, banner-muot, banner-anh-that, cache-dung-san, banner-ve-dep. Xóa bằng JS trên trang branches (bấm nút có aria-labelledby 'Delete branch' trong hàng) vì khung trình duyệt hẹp không bấm được. Xóa nhánh: git/gh bị proxy chặn → dùng trình duyệt tích hợp (đã đăng nhập GitHub congcps1) tại github.com/congcps1/cpstech/branches/all, nút "Delete branch"; chỉ xóa nhánh đã gộp (gh api compare main...<nhánh> ahead_by=0) và phải được anh đồng ý (auto mode chặn nếu chưa hỏi).
 - Mỗi lần đẩy nhánh preview: xem kết quả kiểm tra SEO tự động (gh api .../actions/runs) trước khi xin anh duyệt merge.
 - 16/12 9h13: báo anh chi phí Vercel/ngày trước–sau (đã hẹn lịch nhắc).
 - Bing Webmaster: vài ngày sau 14/12 xem cảnh báo "trang không gửi qua IndexNow" đã hết chưa (đã gửi bù 115 trang, trả 200).
@@ -77,6 +77,6 @@
 - Khoảng 15–17/12: kiểm tra Merchant Center (số SP được duyệt; nếu bị hạn chế vì nhãn trên ảnh thì đề xuất bật "tự động cải thiện hình ảnh").
 
 ## Đã bỏ (13/12) – không đề xuất lại
-- 16/12: anh KHÔNG duyệt banner ảnh công trình thật (3 ảnh chuyển + hiệu ứng, nhánh banner-anh-that) – chê xấu. Giữ banner hoạt hình. Nhánh banner-anh-that, cache-dung-san, banner-ve-dep (đã gộp) chờ anh đồng ý xóa.
+- 16/12: anh KHÔNG duyệt banner ảnh công trình thật (3 ảnh chuyển + hiệu ứng, nhánh banner-anh-that) – chê xấu. Giữ banner hoạt hình. 3 nhánh banner-anh-that, cache-dung-san, banner-ve-dep đã xóa 16/12 (anh đồng ý).
 - Anh không gửi nữa: ảnh X-88, catalogue 8 mẫu máy chấm công, số vân tay D800G, ảnh lớn Kaadas 5011, nhân viên tawk property "C".
 - Anh không duyệt: khối "Khách hàng tiêu biểu" trang chủ; thêm link bài công trình vào trang giải pháp.
