@@ -507,4 +507,4 @@
 /* 16/12 (anh yêu cầu): ảnh nền mờ khối "Từ yêu cầu tới bàn giao" – tranh vẽ kỹ thuật viên CPSTECH lắp khóa cửa + máy tính bảng bản vẽ khảo sát (public/flow-bg.svg, ~6 KB, tải riêng, có bộ đệm) */
 .nh-flow { position: relative; isolation: isolate; overflow: hidden; }
 .nh-flow::before { content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: url(/flow-bg.svg) left bottom / auto 100% no-repeat; opacity: .17; }
-@media (max-width: 760px) { .nh-flow::before { background-size: auto 520px; background-position: 30% top; opacity: .14; } }
+@media (max-width: 760px) { .nh-flow::before { background-size: auto 520px; background-position: 30% top; opacity: .11; } }
