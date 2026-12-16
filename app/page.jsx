@@ -26,12 +26,12 @@ const TICK = ['Hàng chính hãng 100%', 'Lắp đặt, bảo hành tận nơi',
 const BLOB = 'https://4hahhr1qlrehla11.public.blob.vercel-storage.com/';
 // Ảnh nền mờ cho từng ô giải pháp: lấy từ ảnh công trình / bài viết đã có trên web
 const SOLS = [
-  ['Văn phòng, tòa nhà', 'Ra vào bằng khuôn mặt, thẻ; phân quyền theo tầng, phòng.', '/giai-phap/van-phong-toa-nha/', BLOB + 'cpstech/wm5/2017/12/keangnam-hanoi-landmark-tower-office-for-lease-in-pham-hung6.webp'],
-  ['Nhà trọ, chung cư mini', 'Cửa từ mỗi phòng một thẻ, mất thẻ khóa ngay.', '/giai-phap/nha-tro-chung-cu-mini/', BLOB + 'cpstech/wm5/2025/06/ocean-park-1.webp'],
-  ['Gym, spa, bể bơi', 'Khóa tủ locker dùng vòng đeo tay, không cần chìa.', '/giai-phap/gym-spa-be-boi/', '/cong-trinh/san-golf-song-gia/khoa-tu-do-dung-the-san-golf-song-gia-1.webp'],
-  ['Nhà máy, KCN', 'Chấm công khuôn mặt cho ca đông người, tủ đồ công nhân.', '/giai-phap/nha-may-kcn/', BLOB + 'cpstech/wm5/2017/06/matsuo-slide.webp'],
-  ['Khách sạn, homestay', 'Khóa thẻ phòng, phần mềm lễ tân, thẻ thang máy.', '/giai-phap/khach-san-homestay/', BLOB + 'cpstech/wm5/2017/09/khoa-the-tu-2.webp'],
-  ['Cửa kính, showroom', 'Khóa cửa kính dùng pin hoặc khóa thả chốt kèm đầu đọc.', '/giai-phap/cua-kinh-showroom/', BLOB + 'cpstech/wm5/2025/06/315b5a7c-98e1-47a1-a418-90378128a4f5.webp'],
+  ['Văn phòng, tòa nhà', 'Chấm công, kiểm soát ra vào bằng vân tay, khuôn mặt. Phân quyền ra vào theo từng cửa, từng máy.', '/giai-phap/van-phong-toa-nha/', BLOB + 'cpstech/wm5/2017/12/keangnam-hanoi-landmark-tower-office-for-lease-in-pham-hung6.webp'],
+  ['Nhà trọ, chung cư mini', 'Kiểm soát cổng chung bằng vân tay, thẻ từ. Thêm, xóa người dùng ngay trên điện thoại.', '/giai-phap/nha-tro-chung-cu-mini/', BLOB + 'cpstech/wm5/2025/06/ocean-park-1.webp'],
+  ['Phòng gym, spa, bể bơi', 'Khóa tủ locker dùng mã số, thẻ từ sang trọng, hiện đại. Có thể kết hợp cổng xoay kiểm soát ra vào, dùng chung một thẻ.', '/giai-phap/gym-spa-be-boi/', '/cong-trinh/san-golf-song-gia/khoa-tu-do-dung-the-san-golf-song-gia-1.webp'],
+  ['Nhà máy, KCN', 'Chấm công vân tay, khuôn mặt dung lượng lớn, cổng cửa tự động, tủ đồ công nhân.', '/giai-phap/nha-may-kcn/', BLOB + 'cpstech/wm5/2017/06/matsuo-slide.webp'],
+  ['Khách sạn, nhà nghỉ', 'Khóa phòng khách sạn kết hợp phần mềm lễ tân, kiểm soát thang máy.', '/giai-phap/khach-san-homestay/', BLOB + 'cpstech/wm5/2017/09/khoa-the-tu-2.webp'],
+  ['Cửa kính, showroom', 'Khóa cửa kính dùng pin hoặc khóa thả chốt kèm đầu đọc, không khoan đục lên kính.', '/giai-phap/cua-kinh-showroom/', BLOB + 'cpstech/wm5/2025/06/315b5a7c-98e1-47a1-a418-90378128a4f5.webp'],
 ];
 
 
