@@ -488,3 +488,6 @@
 @media (max-width: 760px) {
   .nh-hero .hbg * { animation: none !important; }
 }
+
+/* 16/12: banner vẽ chi tiết (người vest, máy quét mặt, cửa kính, tủ gỗ) – tay sau vung khi đi */
+.hsc .aa{transform-origin:50% 4%;animation:lgA 12s linear infinite}
