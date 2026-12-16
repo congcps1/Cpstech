@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import Image from 'next/image';
 import ProductCard from '@/components/ProductCard';
-import { getCategoryShowcase, getFeaturedProducts, getLatestPosts, getRandomLockers, getPostsPage, getHomeCategoryTiles } from '@/lib/db';
+import { getCategoryUnderPrice, getProductsBySlugs, getLatestPosts, getRandomLockers, getPostsPage, getHomeCategoryTiles } from '@/lib/db';
 import { SITE, STATIC_SEO, og, href } from '@/lib/site';
 import JsonLd from '@/components/JsonLd';
 import { organization, website } from '@/lib/schema';
@@ -25,6 +25,10 @@ const TICK = ['Hàng chính hãng 100%', 'Lắp đặt, bảo hành tận nơi',
 
 const BLOB = 'https://4hahhr1qlrehla11.public.blob.vercel-storage.com/';
 // Ảnh nền mờ cho từng ô giải pháp: lấy từ ảnh công trình / bài viết đã có trên web
+// Sản phẩm bán chạy trên trang chủ – anh có thể đổi mẫu bằng cách sửa slug ở đây.
+const BEST_TA = ['may-cham-cong-van-tay-ronald-jack-x628-c', 'may-cham-cong-van-tay-zkteco-ua300', 'may-cham-cong-van-tay-wise-eye-wse-808', 'ronald-jack-dg-600-may-cham-cong-van-tay'];
+const BEST_LOCKS = ['khoa-hut-nam-cham-ym-280nled', 'khoa-tha-chot-yb-600b-led'];
+
 const SOLS = [
   ['Văn phòng, tòa nhà', 'Chấm công, kiểm soát ra vào bằng vân tay, khuôn mặt. Phân quyền ra vào theo từng cửa, từng máy.', '/giai-phap/van-phong-toa-nha/', BLOB + 'cpstech/wm5/2017/12/keangnam-hanoi-landmark-tower-office-for-lease-in-pham-hung6.webp'],
   ['Nhà trọ, chung cư mini', 'Kiểm soát cổng chung bằng vân tay, thẻ từ. Thêm, xóa người dùng ngay trên điện thoại.', '/giai-phap/nha-tro-chung-cu-mini/', BLOB + 'cpstech/wm5/2025/06/ocean-park-1.webp'],
@@ -68,20 +72,23 @@ function Proj({ p, main }) {
 }
 
 export default async function Home() {
-  const [featuredAll, lockers, projects, guides, latest, tiles, faceTA] = await Promise.all([
-    getFeaturedProducts(8),
-    getRandomLockers(4),
+  const [bestTop, bestLocks, lockers, projects, guides, latest, tiles, faceTA, more] = await Promise.all([
+    getProductsBySlugs(BEST_TA),
+    getProductsBySlugs(BEST_LOCKS),
+    getRandomLockers(2),
     getPostsPage(1, 'cong-trinh-da-thi-cong').then((r) => r.items.slice(0, 3)),
     getPostsPage(1, 'tu-van-chon-mua').then((r) => r.items.slice(0, 3)),
     getLatestPosts(3, 'cong-trinh-da-thi-cong'),
     getHomeCategoryTiles(TILES.map((t) => t[0])),
-    getCategoryShowcase('may-cham-cong-bang-khuon-mat', 8, ['suprema']), // giữ như trang chủ cũ: 8 máy chấm công khuôn mặt (link nội bộ tới SP)
+    getCategoryUnderPrice('may-cham-cong-bang-khuon-mat', 10000000, 8), // 16/12 anh dặn: chỉ máy dưới 10 triệu
+    getPostsPage(1, 'kien-thuc-thiet-bi').then((r) => r.items.slice(0, 6)),
   ]);
-  // Giữ đủ bài trang chủ cũ đang trỏ tới (3 bài mới nhất) + bài tư vấn chọn mua, không trùng
+  // Giữ đủ bài trang chủ cũ đang trỏ tới (3 bài mới nhất) + bài tư vấn chọn mua; thiếu thì lấp bằng bài kiến thức thiết bị cho đủ 6 ô (2 hàng x 3)
   const seen = new Set();
-  const posts = [...guides, ...latest].filter((p) => !seen.has(p.slug) && seen.add(p.slug)).slice(0, 6);
-  const lockerSlugs = new Set(lockers.map((p) => p.slug));
-  const featured = [...lockers, ...featuredAll.filter((p) => !lockerSlugs.has(p.slug))].slice(0, 8);
+  const posts = [...guides, ...latest, ...more].filter((p) => !seen.has(p.slug) && seen.add(p.slug)).slice(0, 6);
+  // Sản phẩm bán chạy (16/12 anh dặn): hàng trên 4 máy chấm công; hàng dưới khóa hút, khóa thả chốt, 2 khóa tủ locker.
+  // Điện thoại chỉ hiện 4 ô: máy chấm công 1–2, khóa hút, khóa locker (ẩn ô 3,4,6,8 bằng CSS .bestg).
+  const featured = [...bestTop.slice(0, 4), ...bestLocks.slice(0, 2), ...lockers.slice(0, 2)];
 
   return (
     <div className="nhome">
@@ -165,12 +172,12 @@ export default async function Home() {
           {featured.length > 0 && (
             <div className="nh-best rv">
               <div className="head-row" style={{ marginBottom: 16 }}><h3 style={{ margin: 0 }}>Sản phẩm bán chạy</h3><Link href="/khoa-tu-ca-nhan-locker-thong-minh/">Xem khóa tủ locker →</Link></div>
-              <div className="product-grid">{featured.map((p) => <ProductCard key={p.slug} p={p} />)}</div>
+              <div className="product-grid bestg">{featured.map((p) => <ProductCard key={p.slug} p={p} />)}</div>
             </div>
           )}
           {faceTA.length > 0 && (
             <div className="nh-best rv">
-              <div className="head-row" style={{ marginBottom: 16 }}><h2 style={{ margin: 0, fontSize: 20 }}>Máy chấm công khuôn mặt</h2><Link href="/may-cham-cong-bang-khuon-mat/">Xem tất cả →</Link></div>
+              <div className="head-row" style={{ marginBottom: 16 }}><h2 style={{ margin: 0, fontSize: 20 }}>Máy chấm công khuôn mặt dưới 10 triệu</h2><Link href="/may-cham-cong-bang-khuon-mat/">Xem tất cả →</Link></div>
               <div className="product-grid">{faceTA.map((p) => <ProductCard key={p.slug} p={p} />)}</div>
             </div>
           )}
@@ -216,7 +223,7 @@ export default async function Home() {
           <h2 className="big rv" style={{ textAlign: 'center', marginBottom: 8 }}>Câu hỏi thường gặp</h2>
           <p className="sd rv" style={{ textAlign: 'center', fontSize: 15, margin: '0 0 28px' }}>Chưa thấy câu trả lời? Gọi kỹ thuật <a href={`tel:${SITE.hotlineTel}`} style={{ color: '#8A6508', fontWeight: 700 }}>{SITE.hotline}</a>.</p>
           <div className="fgrid">
-            {FAQ.map(([q, a]) => <details key={q} className="rv"><summary>{q}</summary><p>{a}</p></details>)}
+            {FAQ.map(([q, a]) => <details key={q} className="rv fq"><summary>{q}</summary><p>{a}</p></details>)}
           </div>
         </div>
       </section>

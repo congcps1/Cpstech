@@ -510,3 +510,22 @@
 /* máy tính rộng: dịch ảnh sang trái để người cầm sổ nằm sau cột 4 bước, không bị form che (anh góp ý 16/12) */
 @media (min-width: 1100px) { .nh-flow::before { background-image: url(/tu-van-bg-wide.webp); background-size: auto 860px; background-position: calc(50vw - 2206px) center; } } /* ảnh đã nối dài 2 bên, mờ dần về màu nền #F6F5F1 → màn rộng cỡ nào cũng không thấy cạnh cắt */
 @media (max-width: 760px) { .nh-flow::before { bottom: auto; height: 460px; background-image: url(/tu-van-bg-800.webp); background-size: auto 460px; background-position: 40% top; opacity: .16; -webkit-mask-image: linear-gradient(#000 60%, transparent); mask-image: linear-gradient(#000 60%, transparent); } }
+/* 16/12 (anh dặn): Sản phẩm bán chạy – điện thoại chỉ 4 ô: máy chấm công 1, 2, khóa hút (ô 5), khóa locker (ô 7) */
+@media (max-width: 560px) { .nh-best .bestg > :nth-child(n) { display: revert; } .nh-best .bestg > :nth-child(3), .nh-best .bestg > :nth-child(4), .nh-best .bestg > :nth-child(6), .nh-best .bestg > :nth-child(8) { display: none; } }
+/* 16/12: Câu hỏi thường gặp có hiệu ứng – số thứ tự, viền vàng khi rê chuột, nút +/× xoay, mở ra nền vàng nhạt + câu trả lời trượt xuống */
+.nh-faq .fgrid { counter-reset: fq; }
+.nh-faq details.fq { counter-increment: fq; position: relative; padding: 20px 64px 20px 72px; border: 1px solid #ECE6D6; transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease, background-color .25s ease; }
+.nh-faq details.fq::before { content: counter(fq, decimal-leading-zero); position: absolute; left: 20px; top: 16px; width: 36px; height: 36px; border-radius: 11px; background: #0A0840; color: #E8B931; font-weight: 800; font-size: 14px; display: grid; place-items: center; transition: background-color .25s, color .25s, transform .3s; }
+.nh-faq details.fq::after { content: ''; position: absolute; left: 0; top: 18px; bottom: 18px; width: 4px; border-radius: 0 4px 4px 0; background: #E8B931; transform: scaleY(0); transition: transform .3s ease; }
+.nh-faq details.fq summary { position: relative; line-height: 1.45; }
+.nh-faq details.fq summary::after { content: '+'; position: absolute; right: -44px; top: 50%; width: 30px; height: 30px; margin-top: -15px; border-radius: 50%; background: #F3EFE3; color: #8A6508; font-size: 22px; font-weight: 400; line-height: 30px; text-align: center; transition: transform .3s ease, background-color .25s, color .25s; }
+.nh-faq details.fq:hover { transform: translateY(-3px); box-shadow: 0 14px 34px rgba(10, 8, 64, .09); border-color: #E8B931; }
+.nh-faq details.fq:hover::before { transform: rotate(-6deg) scale(1.06); }
+.nh-faq details.fq[open] { background: linear-gradient(135deg, #FFFFFF 0%, #FFF8E4 100%); border-color: #E8B931; box-shadow: 0 16px 40px rgba(232, 185, 49, .18); }
+.nh-faq details.fq[open]::before { background: #E8B931; color: #0A0840; }
+.nh-faq details.fq[open]::after { transform: scaleY(1); }
+.nh-faq details.fq[open] summary::after { transform: rotate(45deg); background: #0A0840; color: #E8B931; }
+.nh-faq details.fq[open] p { animation: fq-in .4s ease both; }
+@keyframes fq-in { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
+@media (max-width: 760px) { .nh-faq details.fq { padding: 16px 52px 16px 60px; } .nh-faq details.fq::before { left: 14px; top: 14px; width: 32px; height: 32px; font-size: 13px; } .nh-faq details.fq summary::after { right: -38px; } }
+@media (prefers-reduced-motion: reduce) { .nh-faq details.fq, .nh-faq details.fq::before, .nh-faq details.fq::after, .nh-faq details.fq summary::after { transition: none; } .nh-faq details.fq[open] p { animation: none; } }
