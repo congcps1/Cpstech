@@ -20,6 +20,7 @@
 - Trình duyệt tích hợp đã đăng nhập Google congpv.cps@gmail.com (Merchant Center, Search Console) và Ahrefs (project 10785678). Chưa đăng nhập tawk.to.
 
 ## Cấu trúc đáng nhớ
+- Menu "Giải pháp" (16/12, log 761, thay "Phần mềm"): lib/site.js SOLUTION_MENU từ lib/solutions.js → 6 trang /giai-phap/; mục gốc href /#giai-phap. /phan-mem/ (1 SP) chỉ còn link ở chân trang "Phần mềm chấm công".
 - Menu: lib/db.js `getMainMenu()` đọc cps_categories (parent_slug, sort, ẩn danh mục chưa có SP đã đăng); cấp 1 ở `MENU_ROOTS`, nhãn ngắn ở `MENU_LABELS` (lib/site.js); `MAIN_MENU` là dự phòng.
 - Menu nhiều cột: Header.jsx `splitCols` chia nhóm thành 2 cột cân dòng theo sort. Trang danh mục chỉ hiện nút danh mục con có SP.
 - Kiểm soát thang máy chỉ còn 1 danh mục (4 danh mục con đã xóa, 301 qua cps_redirects).
@@ -54,7 +55,7 @@
 
 ## Chi phí Vercel (giảm 13/12, anh duyệt)
 - Cache trang + fetch Supabase 1 ngày (86400). Làm mới khi sửa: trigger DB theo dòng → bảng cps_revalidate_queue → pg_cron `cps-flush-revalidate` mỗi phút POST /api/revalidate/ {paths} (sửa danh mục/redirect/thêm-ẩn SP → {all:true}). KHÔNG đổi lại thành revalidatePath('/', 'layout') mỗi lần sửa.
-- Deploy chỉ dựng sẵn danh mục + cps_pages; preview không dựng sẵn. Ảnh chỉ WebP, deviceSizes 384–1200.
+- (16/12, log 760) Deploy web chính dựng sẵn MỌI trang (~883: danh mục, SP, bài, cps_pages) để lần mở đầu cũng nhanh; next.config staticGenerationMaxConcurrency 4 (đỡ tải Supabase). Preview không dựng sẵn. vercel.json ignoreCommand scripts/vercel-ignore.sh: commit chỉ sửa CLAUDE.md/README.md/seo/*.md thì Vercel BỎ QUA deploy (trước đây mỗi lần sửa ghi chú là xóa cache SP/bài). Ảnh chỉ WebP, deviceSizes 384–1200.
 - Bot: middleware trả 403 cho baiduspider/dataforseobot/petalbot/mj12bot/dotbot; robots crawl-delay 3 cho Ahrefs/Semrush; firewall rule UA chứa "meta-" 10 lượt/phút/IP (API firewall báo 403, sửa qua dashboard trong trình duyệt tích hợp). Giữ Google, Bing, Cốc Cốc, Facebook, Zalo.
 - Mốc trước sửa: ~$0,65/ngày, ISR writes ~6.700/ngày, ảnh ~1.150 lượt/ngày. Đã hẹn báo lại 16/12.
 
@@ -74,5 +75,6 @@
 - Khoảng 15–17/12: kiểm tra Merchant Center (số SP được duyệt; nếu bị hạn chế vì nhãn trên ảnh thì đề xuất bật "tự động cải thiện hình ảnh").
 
 ## Đã bỏ (13/12) – không đề xuất lại
+- 16/12: anh KHÔNG duyệt banner ảnh công trình thật (3 ảnh chuyển + hiệu ứng, nhánh banner-anh-that) – chê xấu. Giữ banner hoạt hình. Nhánh banner-anh-that, cache-dung-san chờ anh đồng ý xóa.
 - Anh không gửi nữa: ảnh X-88, catalogue 8 mẫu máy chấm công, số vân tay D800G, ảnh lớn Kaadas 5011, nhân viên tawk property "C".
 - Anh không duyệt: khối "Khách hàng tiêu biểu" trang chủ; thêm link bài công trình vào trang giải pháp.
