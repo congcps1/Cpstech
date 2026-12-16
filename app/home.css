@@ -491,3 +491,7 @@
 
 /* 16/12: banner vẽ chi tiết (người vest, máy quét mặt, cửa kính, tủ gỗ) – tay sau vung khi đi */
 .hsc .aa{transform-origin:50% 4%;animation:lgA 12s linear infinite}
+/* 16/12 (anh góp ý): người đứng sát tủ hơn (x 424 thay 388), đưa tay ngang tầm khóa tủ 04 để vòng đeo tay chạm đúng khóa; túi cất gọn vào ô 04 */
+@keyframes pm{0%{transform:translateX(20px);opacity:0}3%{opacity:1}16.7%,37.5%{transform:translateX(170px)}58.3%,81%{transform:translateX(424px);opacity:1}99%{transform:translateX(640px);opacity:1}100%{transform:translateX(640px);opacity:0}}
+@keyframes arm{0%,62%,84%,100%{transform:rotate(0)}66%,74%{transform:rotate(-88deg)}79%{transform:rotate(-55deg)}}
+@keyframes bag{0%,73%{transform:translate(0,0);opacity:1}79%{transform:translate(8px,-34px);opacity:1}84%,100%{transform:translate(8px,-34px);opacity:0}}
