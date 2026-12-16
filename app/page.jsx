@@ -177,7 +177,7 @@ export default async function Home() {
           )}
           {faceTA.length > 0 && (
             <div className="nh-best rv">
-              <div className="head-row" style={{ marginBottom: 16 }}><h2 style={{ margin: 0, fontSize: 20 }}>Máy chấm công khuôn mặt dưới 10 triệu</h2><Link href="/may-cham-cong-bang-khuon-mat/">Xem tất cả →</Link></div>
+              <div className="head-row" style={{ marginBottom: 16 }}><h2 style={{ margin: 0, fontSize: 20 }}>Máy chấm công khuôn mặt</h2><Link href="/may-cham-cong-bang-khuon-mat/">Xem tất cả →</Link></div>
               <div className="product-grid">{faceTA.map((p) => <ProductCard key={p.slug} p={p} />)}</div>
             </div>
           )}
