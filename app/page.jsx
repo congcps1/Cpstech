@@ -29,6 +29,9 @@ const BLOB = 'https://4hahhr1qlrehla11.public.blob.vercel-storage.com/';
 const BEST_TA = ['may-cham-cong-van-tay-ronald-jack-x628-c', 'may-cham-cong-van-tay-zkteco-ua300', 'may-cham-cong-van-tay-wise-eye-wse-808', 'ronald-jack-dg-600-may-cham-cong-van-tay'];
 const BEST_LOCKS = ['khoa-hut-nam-cham-ym-280nled', 'khoa-tha-chot-yb-600b-led'];
 
+// Dòng tên hãng (khối nhóm hàng) – mỗi hãng link tới danh mục máy chấm công của hãng (17/12 anh yêu cầu)
+const BRANDS = [['ZKTeco', 'may-cham-cong-zkteco'], ['Ronald Jack', 'may-cham-cong-ronald-jack'], ['Suprema', 'may-cham-cong-suprema'], ['Soyal', 'may-cham-cong-soyal'], ['Virdi', 'may-cham-cong-virdi'], ['Wise Eye', 'may-cham-cong-wise-eye']];
+
 const SOLS = [
   ['Văn phòng, tòa nhà', 'Chấm công, kiểm soát ra vào bằng vân tay, khuôn mặt. Phân quyền ra vào theo từng cửa, từng máy.', '/giai-phap/van-phong-toa-nha/', BLOB + 'cpstech/wm5/2017/12/keangnam-hanoi-landmark-tower-office-for-lease-in-pham-hung6.webp'],
   ['Nhà trọ, chung cư mini', 'Kiểm soát cổng chung bằng vân tay, thẻ từ. Thêm, xóa người dùng ngay trên điện thoại.', '/giai-phap/nha-tro-chung-cu-mini/', BLOB + 'cpstech/wm5/2025/06/ocean-park-1.webp'],
@@ -154,7 +157,7 @@ export default async function Home() {
         <div className="wrap">
           <div className="head-row rv">
             <div><p className="t1 serif">Thiết bị chính hãng</p><h2 className="big">Đã biết cần mua gì? Vào thẳng nhóm hàng</h2></div>
-            <span className="sd">ZKTeco · Ronald Jack · Suprema · Soyal · Virdi · Wise Eye</span>
+            <span className="sd brands">{BRANDS.map(([n, slug], i) => <span key={slug}>{i > 0 && ' · '}<Link href={`/${slug}/`}>{n}</Link></span>)}</span>
           </div>
           <div className="tgrid">
             {TILES.map(([slug, name, pic], k) => {
