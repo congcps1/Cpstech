@@ -70,6 +70,10 @@
 - Mỗi SP danh mục nhà trọ là 1 "bộ", ảnh ghép kiểu idmart SF200: ô lớn trái = đầu đọc; 4 ô phải CỐ ĐỊNH: "Khóa hút nam châm 280kg", "Giá đỡ cho cửa sắt" (ảnh anh gửi), "Nút nhấn exit" (ảnh anh gửi), "Bộ nguồn lưu điện 12V" (ảnh ZKTeco P1205 nền trắng). Chỉ thay đầu đọc. Chữ ghi chung chung, không ghi mã phụ kiện. Mục khóa luôn ghi: 1 khóa cho cửa 1 cánh; cửa 2 cánh chốt 1 cánh, hoặc thêm 1 khóa + 1 giá đỡ = +1.200.000đ để 2 cánh cùng mở. Đã đăng: CP-HF3 (692) 4.999.000đ, CP-HF1 (696) 4.990.000đ, CP-TF1 (697) 4.990.000đ, CP-SF200 (698) 5.500.000đ, CP-F18 (699) 6.500.000đ; các bộ link chéo nhau + link máy đơn. Đã xin lập chỉ mục GSC cả 5.
 - Ảnh dựng bằng canvas trong trình duyệt trên trang nhánh xem trước + route tạm POST /api/tmp-up (lưu Blob), ảnh gá/exit để ở public/tmp-combo/ của nhánh tmp-combo. Xong gỡ.
 
+## Đếm lượt bấm Gọi/Zalo (19/12, commit 0ba9ac6, yêu cầu chat SEO, anh duyệt)
+- components/Analytics.jsx → /api/track → bảng contact_clicks (dùng chung idmart, cột host). Vị trí: thanh-duoi-dt (.mbar), nut-noi, dau-trang, chan-trang, trang-san-pham… Ghi cả lượt CHÉP số (kind copy, place sao-chep-so; kind_check đã cho phép). Bỏ qua ?test=1 (cả phiên, ?test=0 bật lại), /quan-tri, /admin, UA bot. Bản xem trước cũng ghi (host khác).
+- Báo cáo: view contact_clicks_report (web idmart/cpstech/xem-truoc, trang, trang_vao_dau, nut goi_hn/goi_hcm/zalo/chep_so, vi_tri, nguon, thiet_bi). Thử xong nhớ xóa dòng thử.
+
 ## Lọc loại trên trang hãng (18/12, log 807, anh duyệt lên thẳng)
 - 6 trang /may-cham-cong-<hãng>/ có nút lọc Khuôn mặt / Vân tay / Thẻ cảm ứng / Thẻ giấy / Kiểm soát cửa: lib/site.js TA_TYPES (lọc theo TÊN SP, all/none) trong CATEGORY_FILTERS; số đếm lib/db.js getCategoryFilterCounts (thay getCategoryLoaiCounts, dùng được cả loai lẫn tên). Nút 0 máy tự ẩn. ?loai= noindex. Cột category_slugs của máy chấm công gắn sai nhiều (89/89 RJ nằm ở "vân tay") nên KHÔNG lọc theo danh mục.
 - Anh (18/12): dùng chữ "báo giá trọn gói" cũng được (chỉ tránh gọi sản phẩm/giải pháp là trọn gói).
@@ -82,7 +86,7 @@
 
 ## Việc còn treo
 - (18/12) Nhánh tmp-anh-hang đã xóa (anh đồng ý). Ảnh trong mô tả 67 SP cũng đã đổi sang ảnh hãng v5 (log 806, sao lưu bk_content_hang_20261218).
-- Nhánh loc-loai đã gộp + xóa (18/12).
+- Nhánh loc-loai đã gộp + xóa (18/12). Nhánh do-luot-goi đã gộp (19/12), chờ anh cho xóa.
 - Nhánh: chỉ còn main + tmp-combo (17/12 đã xóa link-hang; 16/12 tối đã xóa nen-mo-tu-van, chu-the-giai-phap, anh đồng ý). 16/12 đã xóa trang-chu-giai-phap, trang-chu-giai-phap-v2, banner-muot, banner-anh-that, cache-dung-san, banner-ve-dep. Xóa bằng JS trên trang branches (bấm nút có aria-labelledby 'Delete branch' trong hàng) vì khung trình duyệt hẹp không bấm được. Xóa nhánh: git/gh bị proxy chặn → dùng trình duyệt tích hợp (đã đăng nhập GitHub congcps1) tại github.com/congcps1/cpstech/branches/all, nút "Delete branch"; chỉ xóa nhánh đã gộp (gh api compare main...<nhánh> ahead_by=0) và phải được anh đồng ý (auto mode chặn nếu chưa hỏi).
 - Mỗi lần đẩy nhánh preview: xem kết quả kiểm tra SEO tự động (gh api .../actions/runs) trước khi xin anh duyệt merge.
 - 16/12 9h13: báo anh chi phí Vercel/ngày trước–sau (đã hẹn lịch nhắc).
