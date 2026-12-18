@@ -81,7 +81,7 @@
 
 ## Việc còn treo
 - (18/12) Nhánh tmp-anh-hang đã xóa (anh đồng ý). Ảnh trong mô tả 67 SP cũng đã đổi sang ảnh hãng v5 (log 806, sao lưu bk_content_hang_20261218).
-- Nhánh loc-loai đã gộp vào main (18/12), chờ anh cho xóa.
+- Nhánh loc-loai đã gộp + xóa (18/12).
 - Nhánh: chỉ còn main + tmp-combo (17/12 đã xóa link-hang; 16/12 tối đã xóa nen-mo-tu-van, chu-the-giai-phap, anh đồng ý). 16/12 đã xóa trang-chu-giai-phap, trang-chu-giai-phap-v2, banner-muot, banner-anh-that, cache-dung-san, banner-ve-dep. Xóa bằng JS trên trang branches (bấm nút có aria-labelledby 'Delete branch' trong hàng) vì khung trình duyệt hẹp không bấm được. Xóa nhánh: git/gh bị proxy chặn → dùng trình duyệt tích hợp (đã đăng nhập GitHub congcps1) tại github.com/congcps1/cpstech/branches/all, nút "Delete branch"; chỉ xóa nhánh đã gộp (gh api compare main...<nhánh> ahead_by=0) và phải được anh đồng ý (auto mode chặn nếu chưa hỏi).
 - Mỗi lần đẩy nhánh preview: xem kết quả kiểm tra SEO tự động (gh api .../actions/runs) trước khi xin anh duyệt merge.
 - 16/12 9h13: báo anh chi phí Vercel/ngày trước–sau (đã hẹn lịch nhắc).
