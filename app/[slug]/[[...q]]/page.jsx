@@ -8,7 +8,7 @@ import Pagination from '@/components/Pagination';
 import JsonLd from '@/components/JsonLd';
 import { extractFaq } from '@/lib/faq';
 import {
-  getCategories, getCategory, getProduct, getPostProducts, getRelatedPosts, getCategoryLoaiCounts, getCategoryProductsPage, getCategoryBrands, getRelatedProducts,
+  getCategories, getCategory, getProduct, getPostProducts, getRelatedPosts, getCategoryFilterCounts, getCategoryProductsPage, getCategoryBrands, getRelatedProducts,
   getPost, getPage, getLatestPosts, getPostCategory, getPostsPage, getRedirect, guessSlug, descendants,
   getAllPageSlugs, getUsedCategorySlugs,
 } from '@/lib/db';
@@ -186,7 +186,7 @@ export default async function SlugPage({ params }) {
     // Lọc kết hợp loại + hãng: số đếm của mỗi thanh tính theo lựa chọn ở thanh kia.
     const [brands, brandsIn] = await Promise.all([getCategoryBrands(catSlugs), filter ? getCategoryBrands(catSlugs, filter) : null]);
     const brand = brands.find((b) => b.key === sp.hang) || null;
-    const loaiCount = filters.some((f) => f.loai) ? await getCategoryLoaiCounts(catSlugs, brand?.name || null) : {};
+    const loaiCount = filters.length ? await getCategoryFilterCounts(catSlugs, filters, brand?.name || null) : {};
     const brandN = Object.fromEntries((brandsIn || brands).map((b) => [b.key, b.n]));
     const shownBrands = brands.filter((b) => brandN[b.key] || b.key === brand?.key);
     const qs = (loai, hang) => {
@@ -212,8 +212,8 @@ export default async function SlugPage({ params }) {
           <nav className="filter-bar filter-wrap" aria-label="Lọc sản phẩm">
             <span className="filter-label">Lọc theo loại:</span>
             <Link href={qs(null, brand?.key)} className={`chip ${!filter ? 'chip-on' : ''}`} scroll={false} rel={brand ? 'nofollow' : undefined}>Tất cả</Link>
-            {filters.filter((f) => !f.loai || loaiCount[f.loai] || filter?.key === f.key).map((f) => (
-              <Link key={f.key} href={qs(f.key, brand?.key)} className={`chip ${filter?.key === f.key ? 'chip-on' : ''}`} scroll={false} rel="nofollow">{f.label}{f.loai ? <> <span className="chip-n">{loaiCount[f.loai] || 0}</span></> : null}</Link>
+            {filters.filter((f) => loaiCount[f.key] || filter?.key === f.key).map((f) => (
+              <Link key={f.key} href={qs(f.key, brand?.key)} className={`chip ${filter?.key === f.key ? 'chip-on' : ''}`} scroll={false} rel="nofollow">{f.label} <span className="chip-n">{loaiCount[f.key] || 0}</span></Link>
             ))}
           </nav>
         )}
