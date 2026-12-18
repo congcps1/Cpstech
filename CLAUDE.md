@@ -71,12 +71,12 @@
 
 ## Ảnh hãng thay ảnh mờ (18/12, log 805)
 - 162 SP có ảnh sp/v3 gốc <500px (phóng lên 640px → mờ; đo bằng cách thu nhỏ rồi phóng lại, so lệch). Đã thay 141 SP: YLI 126 (yli.cn 1000px), Algatec 13 (algateclocks.com 500px), ZKTeco FBL4200 Pro + FBL6000 Pro (zkteco.com 500px). Ảnh mới: Blob .../cpstech/wm5/sp/v5/<slug>-<n>.webp, dấu CPSTECH.VN (labels5), không phóng ảnh nhỏ. Chỉ đổi image_url + images (bỏ v3, giữ bản vẽ v4). Sao lưu bk_img_hang_20261218.
-- Cách làm: yli.cn chặn máy chủ Vercel → trình duyệt tích hợp mở yli.cn, fetch ảnh (cùng nguồn) → RPC tạm có khóa bí mật lưu vào bảng tạm → route tạm trên nhánh preview đóng dấu + put Blob; ảnh zkteco (CDN s3.zktecoip.com) route tự tải. Bảng/hàm tạm đã DROP, route đã gỡ khỏi nhánh tmp-anh-hang (nhánh chờ anh cho xóa).
+- Cách làm: yli.cn chặn máy chủ Vercel → trình duyệt tích hợp mở yli.cn, fetch ảnh (cùng nguồn) → RPC tạm có khóa bí mật lưu vào bảng tạm → route tạm trên nhánh preview đóng dấu + put Blob; ảnh zkteco (CDN s3.zktecoip.com) route tự tải. Bảng/hàm tạm đã DROP, nhánh tmp-anh-hang đã xóa.
 - yli.cn: gallery là nền CSS `.p_roll .swiper-slide`; mã cũ ↔ mã mới cùng dạng: MBK-280ZL→280NZL, YM-70→YM-70N, YM-280D(LED)→YM-280ND(LED), YM-350D→YM-350ND, YM-750(LED)→YM-750N(LED), YS-130NC→YS-130NO/NC, BBK-500N→BBK-500, PBK-812D→PBK-812, DLK-404→DLK-404-WH, YAD-121DT→YAD-121DTL.
 - Còn chưa có ảnh hãng (đã báo anh): YLI CPK-860D, MBK-280UL, MBK-70UL, YM-180-S, YM-180D-S, YD-608, BBK-500U, ABK-703B-ID-RC, WBK-400A, WBK-400B, CPK-860C; Algatec LS-275 (hãng chỉ 400px), ZLC-275; Guardian GDS-EB17-1/EB17-2/EB19; ZKTeco FBL500/520 (không còn trên zkteco.com); MR300, P05, CP02 (không hãng); AI08T ảnh chính 492px.
 
 ## Việc còn treo
-- Nhánh tmp-anh-hang (route tạm ảnh hãng, đã gỡ route) – chờ anh đồng ý xóa.
+- (18/12) Nhánh tmp-anh-hang đã xóa (anh đồng ý). Ảnh trong mô tả 67 SP cũng đã đổi sang ảnh hãng v5 (log 806, sao lưu bk_content_hang_20261218).
 - Nhánh: chỉ còn main + tmp-combo (17/12 đã xóa link-hang; 16/12 tối đã xóa nen-mo-tu-van, chu-the-giai-phap, anh đồng ý). 16/12 đã xóa trang-chu-giai-phap, trang-chu-giai-phap-v2, banner-muot, banner-anh-that, cache-dung-san, banner-ve-dep. Xóa bằng JS trên trang branches (bấm nút có aria-labelledby 'Delete branch' trong hàng) vì khung trình duyệt hẹp không bấm được. Xóa nhánh: git/gh bị proxy chặn → dùng trình duyệt tích hợp (đã đăng nhập GitHub congcps1) tại github.com/congcps1/cpstech/branches/all, nút "Delete branch"; chỉ xóa nhánh đã gộp (gh api compare main...<nhánh> ahead_by=0) và phải được anh đồng ý (auto mode chặn nếu chưa hỏi).
 - Mỗi lần đẩy nhánh preview: xem kết quả kiểm tra SEO tự động (gh api .../actions/runs) trước khi xin anh duyệt merge.
 - 16/12 9h13: báo anh chi phí Vercel/ngày trước–sau (đã hẹn lịch nhắc).
