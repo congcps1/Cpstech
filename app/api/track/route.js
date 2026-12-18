@@ -11,7 +11,7 @@ export async function POST(req) {
   } catch {
     return new Response(null, { status: 400 });
   }
-  if (!b || !['call', 'zalo'].includes(b.kind) || typeof b.page !== 'string') return new Response(null, { status: 400 });
+  if (!b || !['call', 'zalo', 'copy'].includes(b.kind) || typeof b.page !== 'string') return new Response(null, { status: 400 });
   const ua = req.headers.get('user-agent') || '';
   if (/bot|crawl|spider|lighthouse|headless/i.test(ua)) return new Response(null, { status: 204 });
   const row = {
