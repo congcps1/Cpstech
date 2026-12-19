@@ -532,3 +532,14 @@
 /* 17/12: tên hãng bấm được (link danh mục máy chấm công theo hãng) – giữ màu chữ cũ, rê chuột hiện gạch chân vàng */
 .nhome .brands a { color: inherit; text-decoration: none; border-bottom: 1px dashed rgba(90, 100, 115, .45); padding-bottom: 1px; transition: color .2s, border-color .2s; }
 .nhome .brands a:hover { color: #8A6508; border-bottom: 1px solid #E8B931; }
+
+/* Khối giải thích thêm trên trang giải pháp (19/12) */
+.sp-extra-intro { font-size: 16px; line-height: 1.7; margin: 8px 0 22px; max-width: 860px; }
+.sp-extra-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+.sp-extra-card { background: #fff; border: 1px solid #E5E1D6; border-radius: 18px; padding: 22px 24px; }
+.sp-extra-card h3 { margin: 0 0 6px; font-size: 19px; color: #0F1B2D; }
+.sp-extra-lock { margin: 0 0 10px; font-weight: 700; color: #8A6508; }
+.sp-extra-card ul { margin: 0 0 12px; padding-left: 20px; line-height: 1.7; color: #33404F; }
+.sp-extra-links a { font-weight: 600; color: #0F1B2D; }
+.sp-extra-links a:hover { color: #8A6508; }
+@media (max-width: 760px) { .sp-extra-grid { grid-template-columns: 1fr; } .sp-extra-card { padding: 18px; } }
