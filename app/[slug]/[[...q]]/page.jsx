@@ -8,7 +8,7 @@ import Pagination from '@/components/Pagination';
 import JsonLd from '@/components/JsonLd';
 import { extractFaq } from '@/lib/faq';
 import {
-  getCategories, getCategory, getProduct, getPostProducts, getRelatedPosts, getCategoryFilterCounts, getCategoryProductsPage, getCategoryBrands, getRelatedProducts,
+  getCategories, getCategory, getProduct, getPostProducts, getRelatedPosts, getCategoryFilterCounts, getCategoryProductsPage, getCategoryBrands, getRelatedProducts, getRotatingProducts,
   getPost, getPage, getLatestPosts, getPostCategory, getPostsPage, getRedirect, guessSlug, descendants,
   getAllPageSlugs, getUsedCategorySlugs,
 } from '@/lib/db';
@@ -265,9 +265,12 @@ export default async function SlugPage({ params }) {
     const hasSale = p.sale_price && p.price && p.sale_price < p.price;
     // SP liên quan: chỉ lấy trong danh mục con SÂU NHẤT của SP (19/12, anh yêu cầu), vd UNI 607 → khoa-tu-locker-the-tu.
     const depth = (slug) => { let d = 0, c = all.find((x) => x.slug === slug); while (c && c.parent_slug && d < 10) { d++; c = all.find((x) => x.slug === c.parent_slug); } return c ? d : -1; };
-    const deepest = [...(p.category_slugs || []), p.category_slug].filter(Boolean).sort((a, b) => depth(b) - depth(a))[0] || p.category_slug;
+    const deepestOf = (x) => [...(x.category_slugs || []), x.category_slug].filter(Boolean).sort((a, b) => depth(b) - depth(a))[0] || x.category_slug;
+    const deepest = deepestOf(p);
     let related = await getRelatedProducts(p.slug, deepest);
-    if (!related.length && deepest !== p.category_slug) related = await getRelatedProducts(p.slug, p.category_slug);
+    let relCat = deepest;
+    if (!related.length && deepest !== p.category_slug) { relCat = p.category_slug; related = await getRelatedProducts(p.slug, relCat); }
+    related = [...related, ...await getRotatingProducts(p, relCat, deepestOf, related.map((x) => x.slug))];
     const images = p.images?.length ? p.images : p.image_url ? [p.image_url] : [];
     const trail = [...trailOf(all, p.category_slug), { slug: p.slug, name: p.name }];
     return (
