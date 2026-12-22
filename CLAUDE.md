@@ -88,16 +88,14 @@
 - /giai-phap/cua-kinh-showroom/: khối "Khóa cửa kính dùng điện" (lib/solutions.js `extra`, app/giai-phap/[slug]/page.jsx .sp-extra), nhóm có override href/img, `picks` đưa SP lên đầu. 2 bộ SP id 713 (1 cánh CP-GF18, 8.150.000đ) và 714 (2 cánh CP-GF18-2, 10.550.000đ): F18 + YB-500A + BBK-700N + BBK-600 + PBK-810A + YP-902-12-3.
 - Trang SP: SP liên quan lấy danh mục con SÂU NHẤT (fallback category_slug); JSON-LD WebPage có primaryImageOfPage.
 - Schema: organizationBrief() in ở app/layout.jsx (mọi trang, có alternateName); bản đầy đủ 2 Store vẫn ở trang chủ + liên hệ; Product.offers.seller chỉ {"@id":"/#organization"}. Log 933.
-- Bảng tạm tmp_img_in + hàm tmp_img_put/tmp_img_get CHƯA xóa (chờ anh cho phép). Nhánh do-luot-goi, cua-kinh-sp đã gộp, chờ anh cho xóa.
 
 ## Link nội bộ cho SP Google chưa đọc (lên 23/12, commit 7a3de76, anh duyệt, log 978/979)
 - GSC 18/12: 713 trang lập chỉ mục (1/12: 415), 214 "đã phát hiện – chưa lập chỉ mục", 398 "đã thu thập – chưa" (rác WP cũ). Khối SP liên quan trước đây luôn lấy 4 SP đầu danh mục → 551 SP không được dẫn tới. Nay: 4 SP cũ + 4 SP cùng nhóm xoay vòng theo id (lib/db.js getRotatingProducts, bỏ SP ngừng KD). KHÔNG đổi lại thành danh sách cố định.
 - Hàng chờ 20 URL xin lập chỉ mục: log 979 (chat SEO gửi). Xem lại số 214 khoảng 6–13/1/2027.
-- Nhánh sp-lien-quan đã gộp, chờ anh cho xóa.
 
 ## Việc còn treo
 - (18/12) Nhánh tmp-anh-hang đã xóa (anh đồng ý). Ảnh trong mô tả 67 SP cũng đã đổi sang ảnh hãng v5 (log 806, sao lưu bk_content_hang_20261218).
-- Nhánh loc-loai đã gộp + xóa (18/12). Nhánh do-luot-goi đã gộp (19/12), chờ anh cho xóa.
+- Nhánh loc-loai đã gộp + xóa (18/12). 23/12 đã xóa do-luot-goi, cua-kinh-sp, sp-lien-quan và bảng/hàm tạm tmp_img_* (anh đồng ý).
 - Nhánh: chỉ còn main + tmp-combo (17/12 đã xóa link-hang; 16/12 tối đã xóa nen-mo-tu-van, chu-the-giai-phap, anh đồng ý). 16/12 đã xóa trang-chu-giai-phap, trang-chu-giai-phap-v2, banner-muot, banner-anh-that, cache-dung-san, banner-ve-dep. Xóa bằng JS trên trang branches (bấm nút có aria-labelledby 'Delete branch' trong hàng) vì khung trình duyệt hẹp không bấm được. Xóa nhánh: git/gh bị proxy chặn → dùng trình duyệt tích hợp (đã đăng nhập GitHub congcps1) tại github.com/congcps1/cpstech/branches/all, nút "Delete branch"; chỉ xóa nhánh đã gộp (gh api compare main...<nhánh> ahead_by=0) và phải được anh đồng ý (auto mode chặn nếu chưa hỏi).
 - Mỗi lần đẩy nhánh preview: xem kết quả kiểm tra SEO tự động (gh api .../actions/runs) trước khi xin anh duyệt merge.
 - 16/12 9h13: báo anh chi phí Vercel/ngày trước–sau (đã hẹn lịch nhắc).
