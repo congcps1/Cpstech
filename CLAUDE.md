@@ -84,6 +84,12 @@
 - yli.cn: gallery là nền CSS `.p_roll .swiper-slide`; mã cũ ↔ mã mới cùng dạng: MBK-280ZL→280NZL, YM-70→YM-70N, YM-280D(LED)→YM-280ND(LED), YM-350D→YM-350ND, YM-750(LED)→YM-750N(LED), YS-130NC→YS-130NO/NC, BBK-500N→BBK-500, PBK-812D→PBK-812, DLK-404→DLK-404-WH, YAD-121DT→YAD-121DTL.
 - Còn chưa có ảnh hãng (đã báo anh): YLI CPK-860D, MBK-280UL, MBK-70UL, YM-180-S, YM-180D-S, YD-608, BBK-500U, ABK-703B-ID-RC, WBK-400A, WBK-400B, CPK-860C; Algatec LS-275 (hãng chỉ 400px), ZLC-275; Guardian GDS-EB17-1/EB17-2/EB19; ZKTeco FBL500/520 (không còn trên zkteco.com); MR300, P05, CP02 (không hãng); AI08T ảnh chính 492px.
 
+## Lên 22/12 (commit 355cf5e, anh duyệt)
+- /giai-phap/cua-kinh-showroom/: khối "Khóa cửa kính dùng điện" (lib/solutions.js `extra`, app/giai-phap/[slug]/page.jsx .sp-extra), nhóm có override href/img, `picks` đưa SP lên đầu. 2 bộ SP id 713 (1 cánh CP-GF18, 8.150.000đ) và 714 (2 cánh CP-GF18-2, 10.550.000đ): F18 + YB-500A + BBK-700N + BBK-600 + PBK-810A + YP-902-12-3.
+- Trang SP: SP liên quan lấy danh mục con SÂU NHẤT (fallback category_slug); JSON-LD WebPage có primaryImageOfPage.
+- Schema: organizationBrief() in ở app/layout.jsx (mọi trang, có alternateName); bản đầy đủ 2 Store vẫn ở trang chủ + liên hệ; Product.offers.seller chỉ {"@id":"/#organization"}. Log 933.
+- Bảng tạm tmp_img_in + hàm tmp_img_put/tmp_img_get CHƯA xóa (chờ anh cho phép). Nhánh do-luot-goi, cua-kinh-sp đã gộp, chờ anh cho xóa.
+
 ## Việc còn treo
 - (18/12) Nhánh tmp-anh-hang đã xóa (anh đồng ý). Ảnh trong mô tả 67 SP cũng đã đổi sang ảnh hãng v5 (log 806, sao lưu bk_content_hang_20261218).
 - Nhánh loc-loai đã gộp + xóa (18/12). Nhánh do-luot-goi đã gộp (19/12), chờ anh cho xóa.
