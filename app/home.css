@@ -543,3 +543,61 @@
 .sp-extra-links a { font-weight: 600; color: #0F1B2D; }
 .sp-extra-links a:hover { color: #8A6508; }
 @media (max-width: 760px) { .sp-extra-grid { grid-template-columns: 1fr; } .sp-extra-card { padding: 18px; } }
+
+/* ===== THIẾT KẾ V2 (23/12) ===== */
+/* Một kiểu tiêu đề khối: đậm 700, 32px máy tính / 24px điện thoại (trước: chỗ mảnh 300, chỗ đậm 600) */
+.nhome h2.big, .nh-why h2, .nh-flow .steps h2 { font-size: clamp(1.5rem, 2.4vw, 2rem); font-weight: 700; letter-spacing: -.015em; line-height: 1.25; }
+.nh-best .head-row h3 { font-size: 1.375rem; font-weight: 700; margin: 0; letter-spacing: -.01em; }
+.nhome .eyebrow-c, .nh-tiles .t1, .nh-tiles .t1.serif { font-size: 13px; font-style: normal; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: #8A6508; margin: 0 0 8px; }
+.nhome .head-row { align-items: end; margin-bottom: 24px; }
+/* Chữ phụ tối thiểu 14px */
+.nhome .sd, .nhome .sx, .nh-tiles .tile .sd { font-size: 14px; line-height: 1.5; }
+.nh-tiles .tile .sd { font-size: 13px; }
+.sol-ph .sveil { background: linear-gradient(180deg, rgba(250,249,246,.96) 0%, rgba(250,249,246,.92) 60%, rgba(250,249,246,.8) 100%); }
+/* Banner: cảnh động thu lại ở laptop để không chồng lên chữ */
+@media (min-width: 761px) {
+  .nh-hero .hsc { top: auto; bottom: 118px; height: auto; width: min(50vw, 752px); max-width: none; right: 72px; }
+  .nh-hero .txt { max-width: calc(max(4vw, 50vw - 620px) + min(40vw, 560px)); padding-left: max(4vw, calc(50vw - 620px)); padding-right: 0; }
+  .nh-hero h1 { font-size: clamp(1.9rem, 3.1vw, 3rem); letter-spacing: -.02em; }
+  .nh-hero .lead1 { font-size: 24px; font-weight: 600; }
+  .nh-hero .sub { font-weight: 400; max-width: min(36vw, 480px); line-height: 1.65; }
+}
+/* Khối "Từ yêu cầu tới bàn giao": có khoảng thở trên + dưới, form không còn dính mép */
+.nhome > section.nh-flow:not(.nh-hero):not(.sp-hero) { margin-top: 64px !important; padding: 72px 0 !important; }
+.nhome > section.nh-flow .steps { padding-top: 8px; }
+.nh-flow li b { margin-top: 4px; }
+.nh-flow .no { flex-basis: 52px; height: 52px; font-size: 19px; }
+.nh-flow ol::before { left: 25px; top: 26px; bottom: 52px; }
+.qf-btn { background: #c93a1c; color: #fff; border-radius: 999px; font-size: 16px; padding: 15px; }
+.qf-btn:hover { background: #b0311a; }
+.qf input, .qf select, .qf textarea { border-color: #C3CAD5; font-size: 16px; }
+.qf-note { font-size: 14px; }
+/* Một màu xanh đậm duy nhất: banner, đầu trang giải pháp, dải "Vì sao", chân trang */
+.sp-hero, .nh-dia .panel, .nh-tech .panel, .nh-cta .panel { background: #0A0840; }
+.sp-groups .tgrid:has(> :nth-child(4):last-child) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.tile-h .timg { background: #fff; border: 1px solid #ECE8DE; }
+.tile-h .timg img { width: 92%; height: 92%; }
+/* Ảnh công trình: nền tối phủ hết vùng chữ */
+.pj .cap { padding: 88px 26px 24px; background: linear-gradient(0deg, rgba(10,8,64,.94) 0%, rgba(10,8,64,.82) 45%, rgba(10,8,64,0) 100%); }
+.pj .cap small { font-size: 13px; letter-spacing: 1px; font-weight: 600; margin-bottom: 4px; }
+.nhome .pj { background: #0A0840; }
+@media (max-width: 760px) {
+  .nhome > section.nh-flow:not(.nh-hero):not(.sp-hero) { margin-top: 40px !important; padding: 40px 0 !important; }
+  .nh-flow .no { flex-basis: 44px; height: 44px; font-size: 17px; }
+  .nh-flow ol::before { left: 21px; top: 22px; bottom: 60px; }
+  .nh-flow li { gap: 16px; }
+  .nh-hero .lead1 { font-size: 18px; font-weight: 600; }
+  .sol-ph b { font-size: 16px; }
+  .sol-ph .sd { font-size: 13.5px; }
+  .sol-ph .sgo2 { font-size: 13.5px; }
+  .hfeat b { font-size: 14px; } .hfeat span { font-size: 13px; }
+  .nh-tiles .tile b { font-size: 14px; }
+  .wgrid > :last-child:nth-child(odd) { grid-column: 1 / -1; }
+  .pj .cap { padding: 72px 18px 18px; }
+  .pj.main .cap span { font-size: 20px; } .pj .cap span { font-size: 17px; }
+  .g-grid { gap: 12px; }
+  .gcard { display: grid; grid-template-columns: 116px 1fr; grid-template-rows: 1fr auto; }
+  .gcard .gcov { grid-row: 1 / 3; aspect-ratio: auto; min-height: 104px; }
+  .gcard b { font-size: 15px; padding: 14px 14px 4px; } .gcard .sx { padding: 0 14px 14px; }
+}
+@media (prefers-reduced-motion: reduce) { .hsc .c1 { display: none; } }

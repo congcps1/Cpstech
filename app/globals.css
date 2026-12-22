@@ -1,11 +1,11 @@
 :root {
-  --navy: #0b1f3a;
-  --navy-2: #12305a;
+  --navy: #0A0840;
+  --navy-2: #1B1A66;
   --accent: #c93a1c;
   --accent-2: #ff6a3d;
   --accent-hover: #b0311a;
-  --ink: #1b2430;
-  --muted: #5d6b7c;
+  --ink: #0F1B2D;
+  --muted: #566273;
   --line: #e4e8ee;
   --bg: #f5f7fa;
   --radius: 14px;
@@ -14,7 +14,7 @@
 * { box-sizing: border-box; }
 html, body { margin: 0; }
 body {
-  font-family: 'Be Vietnam Pro', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  font-family: var(--font-ui, 'Inter'), 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
   color: var(--ink); background: #fff; line-height: 1.6; -webkit-font-smoothing: antialiased;
 }
 a { color: inherit; text-decoration: none; }
@@ -600,3 +600,92 @@ h1 { font-size: clamp(1.7rem, 3.5vw, 2.4rem); }
 @media (max-width: 760px) { .mbar-i.mbar-zalo { background: #0068FF; color: #fff; } }
 /* 16/12: chân trang cùng tông xanh đậm với banner trang chủ */
 .footer { background: #0A0840; }
+
+/* ===== THIẾT KẾ V2 (23/12) – 10 cải tiến sau rà soát ===== */
+.ico { flex: none; display: block; }
+/* Khung nội dung 1240px như trang chủ: logo, menu, nội dung, chân trang thẳng một hàng dọc */
+.container { width: min(1240px, 92%); }
+.container.narrow { max-width: 820px; }
+/* Đầu trang: vừa khung ở mọi cỡ máy tính, không tràn mép phải */
+@media (max-width: 1440px) and (min-width: 1101px) { .hd-ic { display: none; } .nav-row { gap: .75rem; } .hd-cta { gap: 12px; } }
+@media (max-width: 1300px) and (min-width: 1101px) { .nav { gap: .6rem; font-size: .84rem; } .logo-text small { display: none; } }
+@media (max-width: 1200px) and (min-width: 1101px) { .hd-quote { display: none; } }
+.nav-burger { display: none; place-items: center; }
+@media (max-width: 1100px) { .nav-burger { display: grid; } }
+/* Nút nổi: nhỏ hơn để không đè lên nội dung */
+@media (min-width: 761px) { .float-contact { right: 10px; } .float-btn { width: 48px; height: 48px; font-size: .76rem; } }
+/* Thẻ sản phẩm: chỉ GIÁ dùng màu đỏ; tên hãng màu xám; giá luôn nằm đáy thẻ */
+.brand { color: var(--muted); font-size: .75rem; letter-spacing: .06em; }
+.product-body { flex: 1; display: flex; flex-direction: column; }
+.product-body h3, .nh-best .product-body h3 { font-size: .9375rem; line-height: 1.4; font-weight: 600; margin: 2px 0 8px; min-height: 2.8em; }
+.product-body .price { margin-top: auto; gap: 2px 8px; }
+.price strong { font-size: 1.0625rem; }
+.price del { font-size: .84rem; }
+.product-card, .card { box-shadow: 0 1px 2px rgba(10,8,64,.05), 0 4px 16px rgba(10,8,64,.05); }
+.section-title { font-size: 1.5rem; letter-spacing: -.01em; }
+h1 { letter-spacing: -.015em; }
+.page > h1 + .lead { margin-top: -.2rem; max-width: 900px; font-size: 1.0625rem; margin-bottom: 24px; }
+/* Trang sản phẩm: giá nổi nhất, form không bị kéo cao, icon nét thay emoji */
+.pd-info h1 { font-size: clamp(1.4rem, 2.4vw, 2rem); margin: 6px 0 10px; }
+.pd-info .brand { font-size: .82rem; }
+.price-lg strong { font-size: 1.9rem; letter-spacing: -.01em; }
+.pd-offer { display: flex; align-items: flex-start; gap: 10px; margin: 14px 0 6px; padding: 10px 14px; border: 0; border-radius: 10px; background: #FFF6DC; color: #5C4306; }
+.pd-offer .ico { margin-top: 2px; color: #8A6508; }
+.pd-offer strong { color: #5C4306; }
+.pd-quote { flex: 0 0 auto; }
+.pd-quote .form { display: grid; }
+.pd-quote .form textarea { min-height: 104px; }
+.pd-perk { background: #fff; align-items: center; }
+.pd-perk-ico { background: #EEEEF8; color: var(--navy); }
+.pd-perk small { font-size: .84rem; }
+.form input, .form textarea { border-color: #C9D0DA; background: #fff; }
+.form input::placeholder, .form textarea::placeholder { color: #667284; opacity: 1; }
+/* Phần đọc: dòng dài tối đa ~85 ký tự, bảng rộng bằng cột chữ */
+.page > .card.prose, .page > .cat-content, .page > .cat-faq { max-width: 920px; margin-left: auto; margin-right: auto; padding: 36px 48px; line-height: 1.7; }
+@media (min-width: 761px) { .prose table, .cat-content table { display: table; } .prose td, .prose th, .cat-content td, .cat-content th { padding: 10px 14px; } }
+.prose h2, .cat-content h2, .cat-faq h2 { font-size: 1.5rem; letter-spacing: -.01em; }
+.prose h3 { font-size: 1.1875rem; }
+.prose li { margin: .3em 0; }
+.prose a:not(.btn) { text-decoration: underline; text-decoration-color: rgba(201,58,28,.35); text-underline-offset: 3px; }
+.prose a:not(.btn):hover { text-decoration-color: currentColor; }
+.post-side { top: 88px; }
+.side-related a { color: var(--ink); font-weight: 500; }
+.side-related a:hover { color: var(--accent); }
+.post-cta-row .btn { display: inline-flex; align-items: center; gap: 8px; }
+/* Hỏi đáp danh mục: nút + giống trang chủ, cả dòng bấm được */
+.cat-faq details { padding: 0; }
+.cat-faq summary { list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 16px 0; line-height: 1.45; }
+.cat-faq summary::-webkit-details-marker { display: none; }
+.cat-faq summary::after { content: '+'; flex: 0 0 28px; height: 28px; border-radius: 50%; background: #EEEEF8; color: var(--navy); font-size: 20px; font-weight: 400; line-height: 27px; text-align: center; transition: transform .25s; }
+.cat-faq details[open] summary::after { transform: rotate(45deg); }
+.cat-faq details .prose { margin: 0; padding-bottom: 16px; }
+.footer-bottom { font-size: .875rem; }
+.muted-light, .footer-bottom { color: #A9B4CC; }
+:focus-visible { outline: 3px solid #E8B931; outline-offset: 2px; }
+@media (max-width: 760px) {
+  .page { padding: 16px 0 48px; }
+  .breadcrumb { white-space: nowrap; overflow-x: auto; scrollbar-width: none; font-size: .84rem; margin-bottom: 12px; }
+  .breadcrumb::-webkit-scrollbar { display: none; }
+  .product-detail { gap: 16px; }
+  .product-detail-img { aspect-ratio: 4 / 3; }
+  .product-detail-img > img { padding: 12px; }
+  .thumbs button { width: 56px; height: 56px; }
+  .price-lg strong { font-size: 1.65rem; }
+  .product-body { padding: 10px 12px 14px; }
+  .product-body h3, .nh-best .product-body h3 { font-size: .875rem; }
+  .price strong { font-size: 1rem; }
+  .price del { font-size: .78rem; }
+  .price { gap: 0 6px; }
+  .page > .card.prose, .page > .cat-content, .page > .cat-faq { padding: 22px 18px; }
+  .prose h2, .cat-content h2, .cat-faq h2 { font-size: 1.3125rem; }
+  .prose h3 { font-size: 1.125rem; }
+  .mbar-i { font-size: .78rem; }
+  .footer-links li { margin: 0; }
+  .footer-links a { display: block; padding: 7px 0; }
+  .footer-grid { gap: 20px; }
+}
+  /* giữ sau cùng: đè cỡ chữ thẻ sản phẩm */
+.price.price-lg strong { font-size: 1.9rem; }
+.pd-offer a { text-decoration: underline; text-underline-offset: 3px; font-weight: 600; }
+@media (max-width: 760px) { .price.price-lg strong { font-size: 1.7rem; } }
+@media (max-width: 560px) { .pd-perk { align-items: flex-start; } }

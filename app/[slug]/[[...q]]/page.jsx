@@ -36,6 +36,20 @@ export async function generateStaticParams() {
   return slugs.filter((slug) => !RESERVED.has(slug)).map((slug) => ({ slug, q: [] }));
 }
 
+// Icon nét mảnh cho trang sản phẩm / bài viết (thay emoji: mỗi máy vẽ emoji một kiểu).
+const ICONS = {
+  shield: 'M12 3l7 3v5c0 4.6-3 8.3-7 10-4-1.7-7-5.4-7-10V6l7-3zM9 12l2 2 4-4',
+  swap: 'M4 9h13l-3-3M20 15H7l3 3',
+  truck: 'M3 6h11v10H3zM14 10h4l3 3v3h-7M7 19a2 2 0 100-4 2 2 0 000 4zM17 19a2 2 0 100-4 2 2 0 000 4z',
+  tool: 'M14.5 6.5a4 4 0 015-1l-2.6 2.6 1.9 1.9 2.6-2.6a4 4 0 01-5.3 4.9L9 19.4A2 2 0 116.1 16.5l7.1-7.1a4 4 0 011.3-2.9z',
+  cash: 'M3 7h18v10H3zM12 14.5a2.5 2.5 0 100-5 2.5 2.5 0 000 5M6 12h.01M18 12h.01',
+  phone: 'M6 3h3l2 5-2.5 1.5a11 11 0 006 6L16 13l5 2v3a3 3 0 01-3 3A15 15 0 013 6a3 3 0 013-3z',
+  chat: 'M4 5h16v11H9l-5 4z',
+  note: 'M6 3h9l4 4v14H6zM9 11h7M9 15h7',
+  tag: 'M3 12V4h8l10 10-8 8L3 12zM7.5 8.5h.01',
+};
+const Ico = ({ n, s = 20 }) => <svg className="ico" width={s} height={s} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={ICONS[n]} /></svg>;
+
 const clean = (s) => { try { return decodeURIComponent(s); } catch { return s; } };
 const strip = (h = '') => h.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
 const pageNo = (sp) => Math.max(1, Number(sp?.trang) || 1);
@@ -304,10 +318,10 @@ export default async function SlugPage({ params }) {
               ) : <strong className="contact-price">Liên hệ báo giá</strong>}
             </div>
             {p.discontinued && (
-              <p className="pd-offer"><span aria-hidden="true">ℹ️</span> Mẫu này đã ngừng kinh doanh. Xem các mẫu đang bán tại{' '}
-                <Link href={href(p.category_slug)}>{trail.length > 1 ? trail[trail.length - 2].name : 'danh mục'}</Link> hoặc gọi {SITE.hotline} để được tư vấn mẫu thay thế.</p>
+              <p className="pd-offer"><Ico n="note" s={18} /> <span>Mẫu này đã ngừng kinh doanh. Xem các mẫu đang bán tại{' '}
+                <Link href={href(p.category_slug)}>{trail.length > 1 ? trail[trail.length - 2].name : 'danh mục'}</Link> hoặc gọi {SITE.hotline} để được tư vấn mẫu thay thế.</span></p>
             )}
-            {!p.discontinued && <p className="pd-offer"><span aria-hidden="true">🎁</span> Ưu đãi: <strong>Giảm 30% phí lắp đặt</strong> khi mua kèm lắp đặt</p>}
+            {!p.discontinued && <p className="pd-offer"><Ico n="tag" s={18} /> <span>Ưu đãi: <strong>Giảm 30% phí lắp đặt</strong> khi mua kèm lắp đặt</span></p>}
             {p.short_html ? <div className="prose short" dangerouslySetInnerHTML={{ __html: p.short_html }} /> : null}
             <div className="hero-cta">
               <a className="btn" href={`tel:${SITE.hotlineTel}`}>Gọi đặt hàng {SITE.hotline}</a>
@@ -320,15 +334,15 @@ export default async function SlugPage({ params }) {
           </div>
           <div className="pd-perks">
             {[
-              ['🛡️', 'Chính hãng 100%', 'Đầy đủ hóa đơn VAT, CO/CQ'],
-              ['🔄', 'Đổi mới trong 1 tuần', 'Nếu có lỗi của nhà sản xuất'],
-              ['🚚', 'Giao nhanh 2 giờ', 'Nội thành Hà Nội, TP.HCM; ship toàn quốc'],
-              ['🔧', 'Lắp đặt tận nơi', 'Kỹ thuật hỗ trợ 24/24'],
-              ['💵', 'Kiểm tra rồi thanh toán', 'Xem hàng trước khi trả tiền'],
-              ['📞', 'Tư vấn miễn phí', `Hotline/Zalo ${SITE.hotline}`],
+              ['shield', 'Chính hãng 100%', 'Đầy đủ hóa đơn VAT, CO/CQ'],
+              ['swap', 'Đổi mới trong 1 tuần', 'Nếu có lỗi của nhà sản xuất'],
+              ['truck', 'Giao nhanh 2 giờ', 'Nội thành Hà Nội, TP.HCM; ship toàn quốc'],
+              ['tool', 'Lắp đặt tận nơi', 'Kỹ thuật hỗ trợ 24/24'],
+              ['cash', 'Kiểm tra rồi thanh toán', 'Xem hàng trước khi trả tiền'],
+              ['phone', 'Tư vấn miễn phí', `Hotline/Zalo ${SITE.hotline}`],
             ].map(([i, t, d]) => (
               <div key={t} className="pd-perk">
-                <span className="pd-perk-ico" aria-hidden="true">{i}</span>
+                <span className="pd-perk-ico" aria-hidden="true"><Ico n={i} /></span>
                 <span><strong>{t}</strong><small>{d}</small></span>
               </div>
             ))}
@@ -422,9 +436,9 @@ export default async function SlugPage({ params }) {
             </section>
           )}
           <div className="post-cta-row">
-            <a className="btn" href={`tel:${SITE.hotlineTel}`}>📞 Gọi {SITE.hotline}</a>
-            <a className="btn btn-zalo" href={SITE.zalo} target="_blank" rel="noopener">💬 Chat Zalo</a>
-            <a className="btn btn-ghost-dark" href="#bao-gia">📝 Yêu cầu báo giá</a>
+            <a className="btn" href={`tel:${SITE.hotlineTel}`}><Ico n="phone" s={18} /> Gọi {SITE.hotline}</a>
+            <a className="btn btn-zalo" href={SITE.zalo} target="_blank" rel="noopener"><Ico n="chat" s={18} /> Chat Zalo</a>
+            <a className="btn btn-ghost-dark" href="#bao-gia"><Ico n="note" s={18} /> Yêu cầu báo giá</a>
           </div>
         </article>
         <aside className="post-side" aria-label="Tư vấn và bài viết liên quan">

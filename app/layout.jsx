@@ -1,4 +1,5 @@
 import './globals.css';
+import { Inter } from 'next/font/google';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import Analytics from '@/components/Analytics';
@@ -9,6 +10,9 @@ import { SITE } from '@/lib/site';
 import { getMainMenu } from '@/lib/db';
 import JsonLd from '@/components/JsonLd';
 import { organizationBrief } from '@/lib/schema';
+
+// Phông chữ thật của web (23/12): trước đây CSS ghi 'Be Vietnam Pro' nhưng không tải → mỗi máy hiện một phông. Next tự tải về và phục vụ từ cpstech.vn.
+const inter = Inter({ subsets: ['latin', 'vietnamese'], display: 'swap', variable: '--font-ui' });
 
 export const metadata = {
   metadataBase: new URL(SITE.url),
@@ -26,7 +30,7 @@ export const metadata = {
 export default async function RootLayout({ children }) {
   const menu = await getMainMenu();
   return (
-    <html lang="vi">
+    <html lang="vi" className={inter.variable}>
       <head>
         <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png" />
       </head>
