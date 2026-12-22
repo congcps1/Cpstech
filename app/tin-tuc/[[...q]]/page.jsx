@@ -13,8 +13,9 @@ export async function generateStaticParams() { return [{ q: [] }]; }
 export async function generateMetadata({ params }) {
   const { sp } = parseQ((await params).q);
   const n = Math.max(1, Number(sp.trang) || 1);
+  if (n > 1 && n > (await getPostsPage(sp.trang, null, sp.loai)).pages) notFound();
   // Lấy từ cps_post_categories (slug tin-tuc); trống thì dùng STATIC_SEO.news như cũ.
-  const c = await getPostCategory('tin-tuc').catch(() => null);
+  const c = await getPostCategory('tin-tuc');
   const full = (c?.seo_title || STATIC_SEO.news.title) + (n > 1 ? ` – Trang ${n}` : '');
   const description = c?.seo_description || STATIC_SEO.news.description;
   const url = '/tin-tuc/' + (n > 1 ? `?trang=${n}` : '');
@@ -32,6 +33,7 @@ export default async function News({ params }) {
   const { ok, sp } = parseQ((await params).q);
   if (!ok || sp.hang || !isPostTopic(sp.loai)) notFound();
   const { items, hasNext, page, pages } = await getPostsPage(sp.trang, null, sp.loai);
+  if (page > pages || page % 1) notFound();
   return (
     <div className="container page">
       <h1>Tin tức &amp; hướng dẫn</h1>

@@ -1,5 +1,6 @@
 import { revalidatePath, revalidateTag } from 'next/cache';
 import { submitIndexNow } from '@/lib/indexnow';
+import { asciiTag } from '@/lib/db';
 
 const SB = process.env.NEXT_PUBLIC_SUPABASE_URL;
 const KEY = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
@@ -52,8 +53,8 @@ export async function POST(req) {
     if (p === '/merchant-feed.xml') { revalidateTag('feed'); continue; }
     const slug = bare.slice(1);
     if (slug && !slug.includes('/') && !slug.includes('.')) {
-      revalidateTag(`s:${slug}`);
-      revalidateTag(`c:${slug}`);
+      revalidateTag(asciiTag(`s:${slug}`));
+      revalidateTag(asciiTag(`c:${slug}`));
     }
   }
   const ix = await submitIndexNow(pageUrls, 'indexnow-edit');

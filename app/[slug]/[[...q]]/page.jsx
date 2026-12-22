@@ -10,7 +10,7 @@ import { extractFaq } from '@/lib/faq';
 import {
   getCategories, getCategory, getProduct, getPostProducts, getRelatedPosts, getCategoryFilterCounts, getCategoryProductsPage, getCategoryBrands, getRelatedProducts, getRotatingProducts,
   getPost, getPage, getLatestPosts, getPostCategory, getPostsPage, getRedirect, guessSlug, descendants,
-  getAllPageSlugs, getUsedCategorySlugs,
+  getAllPageSlugs, getUsedCategorySlugs, isPlainSlug,
 } from '@/lib/db';
 import { SITE, formatVND, href, CATEGORY_FILTERS, og, absUrl, tw, imgAbs, mainImg, firstImgInHtml, POST_TYPES, isPostTopic } from '@/lib/site';
 import PostFilters from '@/components/PostFilters';
@@ -52,6 +52,11 @@ const POST_CAT_NAMES = {
 };
 
 async function resolve(slug) {
+  // Địa chỉ có dấu/ký tự lạ: chỉ tra bảng chuyển hướng, không có thì 404.
+  if (!isPlainSlug(slug)) {
+    const to = await getRedirect(slug);
+    return to ? { type: 'redirect', to } : null;
+  }
   // Tra cứu song song thay vì lần lượt (trước đây tới 6 truy vấn nối tiếp cho 1 bài viết).
   const [redirect, cat, product, post, pcat, page] = await Promise.all([
     getRedirect(slug), getCategory(slug), getProduct(slug), getPost(slug), getPostCategory(slug), getPage(slug),
@@ -86,7 +91,8 @@ export async function generateMetadata({ params }) {
   if (r.type === 'category') {
     const c = r.cat;
     const all = await getCategories();
-    const { items } = await getCategoryProductsPage(descendants(all, c.slug), 1, null, null, c.slug);
+    const { items, pages } = await getCategoryProductsPage(descendants(all, c.slug), 1, null, null, c.slug);
+    if (n > pages) notFound();
     const img = mainImg(items.find((x) => x.image_url || x.images?.length));
     return {
       robots: items.length && !sp?.loai && !sp?.hang ? undefined : { index: false, follow: true },
@@ -119,6 +125,7 @@ export async function generateMetadata({ params }) {
   }
   if (r.type === 'postcat') {
     const c = r.pcat;
+    if (n > 1 && n > (await getPostsPage(sp.trang, c.slug, sp.loai)).pages) notFound();
     // Tiêu đề/mô tả lấy từ cps_post_categories.seo_title/seo_description (chat SEO viết); trống thì tạo mặc định.
     const title = paged(titleOf(c.seo_title, c.name));
     const description = c.seo_description || c.description || `${c.name} – bài viết từ CPSTECH, chuyên thiết bị an ninh, máy chấm công, kiểm soát ra vào.`;
@@ -173,6 +180,8 @@ export default async function SlugPage({ params }) {
   const r = await resolve(slug);
   if (!r) notFound();
   if (r.type === 'redirect') permanentRedirect(r.to);
+  // SP, bài viết, trang tĩnh không có phân trang: ?trang=2 trở lên → về địa chỉ gốc.
+  if (pageNo(sp) > 1 && ['product', 'post', 'page'].includes(r.type)) permanentRedirect(href(slug));
 
   if (r.type === 'category') {
     const [all, used] = await Promise.all([getCategories(), getUsedCategorySlugs()]);
@@ -194,6 +203,7 @@ export default async function SlugPage({ params }) {
       return p ? `${base}?${p}` : base;
     };
     const { items, hasNext, page, pages } = await getCategoryProductsPage(catSlugs, sp.trang, filter, brand?.name || null, cat.slug);
+    if (page > pages || page % 1) notFound();
     const trail = trailOf(all, cat.slug);
     const filtered = filter || brand;
     return (
@@ -345,6 +355,7 @@ export default async function SlugPage({ params }) {
     const isType = POST_TYPES.some((t) => t.slug === c.slug);
     if (sp.hang || !isPostTopic(sp.loai) || (sp.loai && !isType)) notFound();
     const { items, hasNext, page, pages } = await getPostsPage(sp.trang, c.slug, sp.loai);
+    if (page > pages || page % 1) notFound();
     return (
       <div className="container page">
         <JsonLd data={breadcrumb([{ slug: c.slug, name: c.name }])} />

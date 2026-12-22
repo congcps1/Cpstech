@@ -21,7 +21,10 @@ export default async function SearchPage({ searchParams }) {
   const sp = (await searchParams) || {};
   const q = String(sp.q || '').trim().slice(0, 100);
   const [{ items, hasNext, page, total }, posts] = q
-    ? await Promise.all([searchProducts(q, sp.trang), Number(sp.trang) > 1 ? [] : searchPosts(q)])
+    ? await Promise.all([
+      searchProducts(q, sp.trang).catch(() => ({ items: [], hasNext: false, page: 1 })),
+      Number(sp.trang) > 1 ? [] : searchPosts(q).catch(() => []),
+    ])
     : [{ items: [], hasNext: false, page: 1 }, []];
 
   return (
