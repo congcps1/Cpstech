@@ -7,6 +7,8 @@ import Clarity from '@/components/Clarity';
 import { Analytics as VercelAnalytics } from '@vercel/analytics/next';
 import { SITE } from '@/lib/site';
 import { getMainMenu } from '@/lib/db';
+import JsonLd from '@/components/JsonLd';
+import { organizationBrief } from '@/lib/schema';
 
 export const metadata = {
   metadataBase: new URL(SITE.url),
@@ -29,6 +31,7 @@ export default async function RootLayout({ children }) {
         <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png" />
       </head>
       <body>
+        <JsonLd data={organizationBrief()} />
         <Header menu={menu} />
         <main>{children}</main>
         <Footer />
