@@ -90,6 +90,11 @@
 - Schema: organizationBrief() in ở app/layout.jsx (mọi trang, có alternateName); bản đầy đủ 2 Store vẫn ở trang chủ + liên hệ; Product.offers.seller chỉ {"@id":"/#organization"}. Log 933.
 - Bảng tạm tmp_img_in + hàm tmp_img_put/tmp_img_get CHƯA xóa (chờ anh cho phép). Nhánh do-luot-goi, cua-kinh-sp đã gộp, chờ anh cho xóa.
 
+## Link nội bộ cho SP Google chưa đọc (lên 23/12, commit 7a3de76, anh duyệt, log 978/979)
+- GSC 18/12: 713 trang lập chỉ mục (1/12: 415), 214 "đã phát hiện – chưa lập chỉ mục", 398 "đã thu thập – chưa" (rác WP cũ). Khối SP liên quan trước đây luôn lấy 4 SP đầu danh mục → 551 SP không được dẫn tới. Nay: 4 SP cũ + 4 SP cùng nhóm xoay vòng theo id (lib/db.js getRotatingProducts, bỏ SP ngừng KD). KHÔNG đổi lại thành danh sách cố định.
+- Hàng chờ 20 URL xin lập chỉ mục: log 979 (chat SEO gửi). Xem lại số 214 khoảng 6–13/1/2027.
+- Nhánh sp-lien-quan đã gộp, chờ anh cho xóa.
+
 ## Việc còn treo
 - (18/12) Nhánh tmp-anh-hang đã xóa (anh đồng ý). Ảnh trong mô tả 67 SP cũng đã đổi sang ảnh hãng v5 (log 806, sao lưu bk_content_hang_20261218).
 - Nhánh loc-loai đã gộp + xóa (18/12). Nhánh do-luot-goi đã gộp (19/12), chờ anh cho xóa.
