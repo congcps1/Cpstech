@@ -689,3 +689,5 @@ h1 { letter-spacing: -.015em; }
 .pd-offer a { text-decoration: underline; text-underline-offset: 3px; font-weight: 600; }
 @media (max-width: 760px) { .price.price-lg strong { font-size: 1.7rem; } }
 @media (max-width: 560px) { .pd-perk { align-items: flex-start; } }
+h1, h2 { text-wrap: balance; }
+@media (max-width: 760px) { .post-recs-all { white-space: normal; } } /* trang bài viết từng rộng hơn màn hình 17px */
