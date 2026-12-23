@@ -578,7 +578,7 @@
 .tile-h .timg { background: #fff; border: 1px solid #ECE8DE; }
 .tile-h .timg img { width: 92%; height: 92%; }
 /* Ảnh công trình: nền tối phủ hết vùng chữ */
-.pj .cap { padding: 88px 26px 24px; background: linear-gradient(0deg, rgba(10,8,64,.94) 0%, rgba(10,8,64,.82) 45%, rgba(10,8,64,0) 100%); }
+.pj .cap { padding: 88px 26px 24px; background: linear-gradient(0deg, rgba(10,8,64,.96) 0%, rgba(10,8,64,.9) 55%, rgba(10,8,64,0) 100%); }
 .pj .cap small { font-size: 13px; letter-spacing: 1px; font-weight: 600; margin-bottom: 4px; }
 .nhome .pj { background: #0A0840; }
 @media (max-width: 760px) {

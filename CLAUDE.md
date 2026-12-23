@@ -93,6 +93,13 @@
 - GSC 18/12: 713 trang lập chỉ mục (1/12: 415), 214 "đã phát hiện – chưa lập chỉ mục", 398 "đã thu thập – chưa" (rác WP cũ). Khối SP liên quan trước đây luôn lấy 4 SP đầu danh mục → 551 SP không được dẫn tới. Nay: 4 SP cũ + 4 SP cùng nhóm xoay vòng theo id (lib/db.js getRotatingProducts, bỏ SP ngừng KD). KHÔNG đổi lại thành danh sách cố định.
 - Hàng chờ 20 URL xin lập chỉ mục: log 979 (chat SEO gửi). Xem lại số 214 khoảng 6–13/1/2027.
 
+## Thiết kế v2 + chống lỗi 500 (lên 23/12 trưa, anh duyệt, log 987/990/993/997)
+- Chữ Inter qua next/font (--font-ui), icon SVG thay emoji (ICONS/Ico trong app/[slug]/page.jsx), mục "THIẾT KẾ V2" cuối app/globals.css + app/home.css. H1/H2, link, title giữ nguyên.
+- lib/db.js q(): thử 3 lần, lỗi 5xx/429/mạng thì NÉM LỖI để ISR giữ trang cũ (không trả trang rỗng). URL có dấu không có trang → 404 (trước là 500). ?trang vượt quá → 404; SP/bài/trang tĩnh có ?trang>1 → về URL gốc.
+- cps_rel_cache_refresh bản nhanh 1,5 giây (trước ~48 giây), bản cũ giữ tên cps_rel_cache_refresh_old; SQL ở db/rel-cache-refresh.sql.
+- Quy tắc 23/12: mỗi ngày chỉ đưa lên web chính 1 lần, trừ khi anh bảo làm luôn.
+- UPS mini (23/12, log 1000/1001): 5V + 12V trên cả 2 web, 780k, bảo hành 6 tháng, chỉ danh mục phụ kiện máy chấm công. Pin lưu điện 1.000.000đ (idmart 308) không bán nữa.
+
 ## Việc còn treo
 - (18/12) Nhánh tmp-anh-hang đã xóa (anh đồng ý). Ảnh trong mô tả 67 SP cũng đã đổi sang ảnh hãng v5 (log 806, sao lưu bk_content_hang_20261218).
 - Nhánh loc-loai đã gộp + xóa (18/12). 23/12 đã xóa do-luot-goi, cua-kinh-sp, sp-lien-quan và bảng/hàm tạm tmp_img_* (anh đồng ý).
