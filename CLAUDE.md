@@ -11,6 +11,8 @@
 - Trước khi đề xuất việc SEO/web: xem seo_work_log để khỏi trùng chat khác.
 - Chat dài khoảng 80 lượt thì nhắc anh "tóm tắt để mở chat mới" và cập nhật file này.
 
+- Ảnh sản phẩm (anh dặn 26/12): ảnh HÃNG đặt đầu, sau đó chỉ ảnh công trình của CPSTECH. KHÔNG lấy ảnh công trình của đại lý/công ty khác, kể cả link anh gửi (chỉ lấy ảnh sản phẩm của hãng).
+
 ## Kỹ thuật
 - Next.js 15 trên Vercel: project prj_uw1E1bdb4CmsaYNlQFDfg24OGfLX, team team_AZi639Ql2FUCA53YIH9uOaEN. Đẩy nhánh → bản xem trước cpstech-git-<nhánh>-cps-edc7.vercel.app (mở bằng link từ mcp__Vercel__get_access_to_vercel_url); đẩy main → web chính; build khoảng 3,5 phút. Đẩy code: `git -c push.negotiate=true push`.
 - Bash không ra mạng, chỉ git được. Proxy chặn XÓA nhánh (git push --delete, gh api 403) → xóa qua trình duyệt tích hợp (xem mục Việc còn treo).
